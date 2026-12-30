@@ -33,7 +33,7 @@ pub async fn run_collect(
         println!("\nCollecting crates.io statistics...");
         for crate_name in config.crates_sources() {
             println!("  {}", crate_name);
-            collect_crates_stats(&conn, crate_name).await?;
+            collect_crates_stats(&conn, today, crate_name).await?;
         }
     }
 
@@ -65,6 +65,12 @@ async fn collect_github_stats(
 
     println!("  Found {} releases", releases.len());
 
+    // A partial snapshot would make the missing assets look new the next time we collect, so
+    // store either the whole snapshot or none of it.
+    let tx = conn
+        .unchecked_transaction()
+        .context("failed to start transaction")?;
+
     let mut total_assets = 0;
     let mut total_downloads = 0;
 
@@ -76,7 +82,7 @@ async fn collect_github_stats(
 
         for asset in release.assets {
             db::insert_github_snapshot(
-                conn,
+                &tx,
                 today,
                 &release.tag_name,
                 &asset.name,
@@ -87,6 +93,8 @@ async fn collect_github_stats(
         }
     }
 
+    tx.commit().context("failed to commit GitHub snapshot")?;
+
     println!(
         "  Recorded {} assets with {} total downloads",
         total_assets, total_downloads
@@ -94,19 +102,14 @@ async fn collect_github_stats(
     Ok(())
 }
 
-async fn collect_crates_stats(conn: &rusqlite::Connection, crate_name: &str) -> Result<()> {
+async fn collect_crates_stats(
+    conn: &rusqlite::Connection,
+    today: chrono::NaiveDate,
+    crate_name: &str,
+) -> Result<()> {
     let metadata = crates_io::fetch_crate_metadata(crate_name)
         .await
         .with_context(|| format!("failed to fetch metadata for '{}'", crate_name))?;
-
-    let today = Utc::now().date_naive();
-    db::insert_crates_metadata(
-        conn,
-        today,
-        crate_name,
-        metadata.downloads,
-        metadata.recent_downloads,
-    )?;
 
     println!(
         "    Total: {} downloads ({} recent)",
@@ -118,22 +121,37 @@ async fn collect_crates_stats(conn: &rusqlite::Connection, crate_name: &str) -> 
         .await
         .with_context(|| format!("failed to fetch downloads for '{}'", crate_name))?;
 
-    let mut records_inserted = 0;
-
+    let mut records = Vec::new();
     for vd in downloads.version_downloads {
-        let date = crates_io::parse_date(&vd.date)?;
-        let version_str = vd.version.to_string();
-        db::insert_crates_download(conn, date, crate_name, Some(&version_str), vd.downloads)?;
-        records_inserted += 1;
+        records.push(db::CratesDownload {
+            date: crates_io::parse_date(&vd.date)?,
+            version: Some(vd.version),
+            downloads: vd.downloads,
+        });
     }
-
     for ed in downloads.meta.extra_downloads {
-        let date = crates_io::parse_date(&ed.date)?;
-        db::insert_crates_download(conn, date, crate_name, None, ed.downloads)?;
-        records_inserted += 1;
+        records.push(db::CratesDownload {
+            date: crates_io::parse_date(&ed.date)?,
+            version: None,
+            downloads: ed.downloads,
+        });
     }
 
-    println!("    Inserted {} daily records", records_inserted);
+    let tx = conn
+        .unchecked_transaction()
+        .context("failed to start transaction")?;
+    db::insert_crates_metadata(
+        &tx,
+        today,
+        crate_name,
+        metadata.downloads,
+        metadata.recent_downloads,
+    )?;
+    db::replace_crates_downloads(&tx, crate_name, &records)?;
+    tx.commit()
+        .context("failed to commit crates.io downloads")?;
+
+    println!("    Inserted {} daily records", records.len());
     Ok(())
 }
 

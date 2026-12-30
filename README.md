@@ -7,7 +7,7 @@ Automated collection of download statistics for nextest across multiple sources.
 This tool collects and aggregates download statistics from:
 
 - **GitHub Releases**: Binary download counts for cargo-nextest releases
-- **crates.io**: Daily download counts for all nextest crates
+- **crates.io**: Daily download counts for `cargo-nextest`
 
 Data is stored in a SQLite database and automatically aggregated into weekly statistics for easy visualization and trend analysis.
 
@@ -17,17 +17,19 @@ Data is stored in a SQLite database and automatically aggregated into weekly sta
 
 #### GitHub releases API
 - Provides **cumulative** download counts per release asset
-- Limited to most recent 100 releases
-- Sampled daily to compute download deltas over time
+- Sampled weekly to compute download deltas over time
 
 #### crates.io API
 - Provides **daily** download counts (native time-series)
-- Returns last year of historical data
-- Tracked crates:
-  - `cargo-nextest`
-  - `nextest-runner`
-  - `nextest-metadata`
-  - `nextest-filtering`
+- Returns the last 90 days of historical data
+- Lists the most recent versions individually, and combines the downloads of all other versions. When a version stops being listed, its past downloads move into the combined count, so each collection replaces all the records for the dates it covers.
+- The tracked crates are listed in `config.toml`. Currently, this is only `cargo-nextest`.
+
+### Weekly aggregates
+
+Weeks run from Monday to Sunday. `weekly_stats` only has weeks with complete data, so the current week isn't included until it's over.
+
+GitHub's counts are cumulative, so the increase between two snapshots is spread evenly over the days between them. For example, no snapshots were taken between 2025-11-20 and 2026-01-24, so the weekly numbers for that period are averages.
 
 ### Database schema
 
@@ -45,7 +47,7 @@ CREATE TABLE github_snapshots (
 CREATE TABLE crates_downloads (
     date TEXT NOT NULL,              -- ISO8601 date (YYYY-MM-DD)
     crate_name TEXT NOT NULL,
-    version TEXT NOT NULL DEFAULT '', -- Empty string for aggregate stats
+    version TEXT NOT NULL DEFAULT '', -- Empty string for all versions not listed individually
     downloads INTEGER NOT NULL,
     PRIMARY KEY (date, crate_name, version)
 );
@@ -115,12 +117,10 @@ The workflow can also be triggered manually via the Actions tab.
 
 ### GitHub releases
 - API only provides cumulative counts (not time-series)
-- Limited to most recent 100 releases
 - Historical trends only available from when collection started
-- No breakdown by platform/architecture
 
 ### crates.io
-- Only provides last year of data
+- Only provides the last 90 days of data
 - Version field is a numeric ID, not semantic version
 - Rate limit: 1 request per second
 

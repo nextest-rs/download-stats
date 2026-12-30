@@ -7,6 +7,7 @@ use anyhow::{Context, Result};
 use camino::Utf8Path;
 use chrono::NaiveDate;
 use rusqlite::{Connection, params};
+use std::collections::BTreeSet;
 
 /// Initialize the database schema.
 pub fn init_db(path: &Utf8Path) -> Result<Connection> {
@@ -100,21 +101,62 @@ pub fn insert_github_snapshot(
     Ok(())
 }
 
-/// Insert a crates.io download record.
-pub fn insert_crates_download(
+/// Downloads of a crate on a single day.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CratesDownload {
+    pub date: NaiveDate,
+    /// The numeric version ID from crates.io, or `None` for the combined downloads of
+    /// all versions that crates.io doesn't list individually.
+    pub version: Option<u64>,
+    pub downloads: u64,
+}
+
+/// Replace a crate's download records for every date in `records`.
+///
+/// `records` must hold everything that crates.io reported for each of its dates. Dates that
+/// aren't in `records` are left alone, because crates.io only reports the last 90 days and
+/// we keep older data.
+///
+/// Call this inside a transaction, so that a failure can't leave a date without its records.
+pub fn replace_crates_downloads(
     conn: &Connection,
-    date: NaiveDate,
     crate_name: &str,
-    version: Option<&str>,
-    downloads: u64,
+    records: &[CratesDownload],
 ) -> Result<()> {
-    let version_str = version.unwrap_or("");
-    conn.execute(
-        "INSERT OR REPLACE INTO crates_downloads (date, crate_name, version, downloads)
-         VALUES (?1, ?2, ?3, ?4)",
-        params![date.to_string(), crate_name, version_str, downloads as i64],
-    )
-    .context("failed to insert crates.io download")?;
+    // crates.io lists only the most recent versions individually, and combines the rest. When
+    // a version stops being listed, its past downloads move into the combined count. The old
+    // records for that version must be deleted, or its downloads would be counted twice.
+    let dates: BTreeSet<NaiveDate> = records.iter().map(|record| record.date).collect();
+    for date in dates {
+        conn.execute(
+            "DELETE FROM crates_downloads WHERE crate_name = ?1 AND date = ?2",
+            params![crate_name, date.to_string()],
+        )
+        .with_context(|| format!("failed to delete old downloads of '{crate_name}' on {date}"))?;
+    }
+
+    for record in records {
+        let version = record
+            .version
+            .map(|version| version.to_string())
+            .unwrap_or_default();
+        conn.execute(
+            "INSERT INTO crates_downloads (date, crate_name, version, downloads)
+             VALUES (?1, ?2, ?3, ?4)",
+            params![
+                record.date.to_string(),
+                crate_name,
+                version,
+                record.downloads as i64
+            ],
+        )
+        .with_context(|| {
+            format!(
+                "failed to insert downloads of '{crate_name}' on {}",
+                record.date
+            )
+        })?;
+    }
     Ok(())
 }
 
@@ -137,6 +179,13 @@ pub fn insert_crates_metadata(
         ],
     )
     .context("failed to insert crates.io metadata")?;
+    Ok(())
+}
+
+/// Delete all weekly aggregates for a source.
+pub fn delete_weekly_stats(conn: &Connection, source: &str) -> Result<()> {
+    conn.execute("DELETE FROM weekly_stats WHERE source = ?1", [source])
+        .with_context(|| format!("failed to delete weekly stats for '{source}'"))?;
     Ok(())
 }
 
@@ -189,5 +238,70 @@ pub fn get_latest_crates_download_date(
             Ok(Some(date))
         }
         None => Ok(None),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn date(s: &str) -> NaiveDate {
+        s.parse().expect("test date is valid")
+    }
+
+    fn record(day: &str, version: Option<u64>, downloads: u64) -> CratesDownload {
+        CratesDownload {
+            date: date(day),
+            version,
+            downloads,
+        }
+    }
+
+    fn stored_downloads(conn: &Connection) -> Vec<(String, String, i64)> {
+        conn.prepare("SELECT date, version, downloads FROM crates_downloads ORDER BY date, version")
+            .expect("query is valid")
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))
+            .expect("query succeeded")
+            .collect::<Result<_, _>>()
+            .expect("rows are valid")
+    }
+
+    #[test]
+    fn test_version_moving_into_combined_count_is_not_counted_twice() {
+        let conn = init_db(":memory:".into()).expect("created database");
+
+        replace_crates_downloads(
+            &conn,
+            "cargo-nextest",
+            &[
+                record("2026-09-01", Some(1), 5),
+                record("2026-09-01", None, 100),
+                record("2026-09-08", Some(1), 10),
+                record("2026-09-08", Some(2), 20),
+                record("2026-09-08", None, 100),
+            ],
+        )
+        .expect("stored first response");
+
+        // Version 1 is no longer listed, so its 10 downloads are now in the combined count.
+        // The second response also doesn't go back as far as September 1.
+        replace_crates_downloads(
+            &conn,
+            "cargo-nextest",
+            &[
+                record("2026-09-08", Some(2), 20),
+                record("2026-09-08", None, 110),
+            ],
+        )
+        .expect("stored second response");
+
+        let expected = [
+            ("2026-09-01", "", 100),
+            ("2026-09-01", "1", 5),
+            ("2026-09-08", "", 110),
+            ("2026-09-08", "2", 20),
+        ]
+        .map(|(date, version, downloads)| (date.to_string(), version.to_string(), downloads));
+        assert_eq!(stored_downloads(&conn), expected);
     }
 }
