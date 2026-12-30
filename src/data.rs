@@ -11,7 +11,7 @@
 use anyhow::{Context, Result, bail};
 use atomicwrites::{AtomicFile, OverwriteBehavior};
 use camino::Utf8Path;
-use chrono::NaiveDate;
+use chrono::{DateTime, NaiveDate, Utc};
 use iddqd::{IdOrdItem, IdOrdMap, id_upcast};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::{collections::BTreeMap, fs, io, io::Write};
@@ -51,7 +51,7 @@ impl DownloadData {
     pub fn github_cumulative(&self) -> BTreeMap<NaiveDate, u64> {
         self.github
             .iter()
-            .map(|snapshot| (snapshot.date, snapshot.total_downloads()))
+            .map(|snapshot| (snapshot.date(), snapshot.total_downloads()))
             .collect()
     }
 
@@ -67,21 +67,26 @@ impl DownloadData {
     }
 }
 
-/// The cumulative downloads of every release on some date.
+/// The cumulative downloads of every release at some point in time.
 #[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GithubSnapshot {
-    pub date: NaiveDate,
+    pub collected_at: DateTime<Utc>,
     pub releases: IdOrdMap<ReleaseDownloads>,
 }
 
 impl GithubSnapshot {
+    /// Returns the UTC date that this snapshot was collected on.
+    pub fn date(&self) -> NaiveDate {
+        self.collected_at.date_naive()
+    }
+
     /// Saves this snapshot, replacing any earlier one from the same date.
     pub fn save(&self, data_dir: &Utf8Path) -> Result<()> {
         save_json(&data_dir.join(GITHUB_DIR).join(self.file_name()), self)
     }
 
     fn file_name(&self) -> String {
-        format!("{}.json", self.date)
+        format!("{}.json", self.date())
     }
 
     /// Returns the total downloads across all releases.
@@ -94,7 +99,7 @@ impl IdOrdItem for GithubSnapshot {
     type Key<'a> = NaiveDate;
 
     fn key(&self) -> Self::Key<'_> {
-        self.date
+        self.date()
     }
 
     id_upcast!();
@@ -286,7 +291,7 @@ mod tests {
     fn test_save_and_load() {
         let dir = tempdir().expect("created temporary directory");
         let snapshot = GithubSnapshot {
-            date: date("2026-12-28"),
+            collected_at: "2026-12-28T09:26:08Z".parse().expect("test time is valid"),
             releases: id_ord_map! {
                 ReleaseDownloads {
                     tag: "cargo-nextest-0.9.1".to_string(),
@@ -349,7 +354,11 @@ mod tests {
         let dir = tempdir().expect("created temporary directory");
         let path = dir.path().join("github/2026-12-21.json");
         fs::create_dir(dir.path().join("github")).expect("created directory");
-        fs::write(&path, r#"{ "date": "2026-12-28", "releases": [] }"#).expect("wrote file");
+        fs::write(
+            &path,
+            r#"{ "collected_at": "2026-12-28T09:26:08Z", "releases": [] }"#,
+        )
+        .expect("wrote file");
 
         let error = DownloadData::load(dir.path()).expect_err("the name doesn't match the date");
         assert_eq!(

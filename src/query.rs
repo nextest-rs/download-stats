@@ -90,7 +90,7 @@ impl Table {
                     for release in &snapshot.releases {
                         for (asset_name, downloads) in &release.assets {
                             rows.push([
-                                json!(snapshot.date),
+                                json!(snapshot.date()),
                                 json!(release.tag),
                                 json!(asset_name),
                                 json!(downloads),

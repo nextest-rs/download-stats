@@ -5,9 +5,15 @@ name: Collect Download Statistics
 
 on:
   schedule:
-    # Run every Monday at 2 AM UTC
-    - cron: '0 2 * * 1'
+    # Collect every day, and also update the charts on Mondays. GitHub often delays jobs that are
+    # scheduled on the hour, so these run at 02:17 UTC.
+    - cron: '17 2 * * 1'
+    - cron: '17 2 * * 0,2-6'
   workflow_dispatch:  # Allow manual triggers
+
+# Two runs at the same time would both try to push.
+concurrency:
+  group: collect-stats
 
 jobs:
   collect:
@@ -18,6 +24,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # By default, this checks out the commit from when the run was triggered. If this run
+          # had to wait for another one, that commit is out of date and the push would fail.
+          ref: ${{ github.ref_name }}
 
       - name: Install Rust toolchain
         id: toolchain
@@ -39,7 +49,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: cargo run --release -- collect
 
+      # Images don't compress well in git, so don't commit new ones every day. The schedule below
+      # must match the second one at the top of this file.
       - name: Generate charts
+        if: github.event.schedule != '17 2 * * 0,2-6'
         run: cargo run --release -- charts --output charts
 
       - name: Commit updated data and charts

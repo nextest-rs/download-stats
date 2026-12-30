@@ -14,7 +14,7 @@ use crate::{
 };
 use anyhow::{Context, Result};
 use camino::Utf8Path;
-use chrono::{NaiveDate, Utc};
+use chrono::{NaiveDate, SubsecRound, Utc};
 use iddqd::IdOrdMap;
 use reqwest::Client;
 use std::collections::BTreeMap;
@@ -27,13 +27,13 @@ pub async fn run_collect(
     skip_crates: bool,
 ) -> Result<()> {
     println!("Collecting statistics into {}", data_dir);
-    let today = Utc::now().date_naive();
+    let now = Utc::now().trunc_subsecs(0);
     let client = Client::new();
 
     if !skip_github {
         println!("\nCollecting GitHub release statistics...");
         let mut snapshot = GithubSnapshot {
-            date: today,
+            collected_at: now,
             releases: IdOrdMap::new(),
         };
         for (owner, repo) in config.github_sources() {
@@ -48,7 +48,7 @@ pub async fn run_collect(
         let mut crates_io = CratesIoData::load(data_dir)?;
         for crate_name in config.crates_sources() {
             println!("  {}", crate_name);
-            collect_crates_stats(&client, &mut crates_io, today, crate_name).await?;
+            collect_crates_stats(&client, &mut crates_io, now.date_naive(), crate_name).await?;
         }
         crates_io.save(data_dir)?;
     }

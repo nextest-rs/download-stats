@@ -17,7 +17,7 @@ Data is stored as JSON files in this repository. Weekly statistics and charts ar
 
 #### GitHub releases API
 - Provides **cumulative** download counts per release asset
-- Sampled weekly to compute download deltas over time
+- Sampled daily to compute download deltas over time
 
 #### crates.io API
 - Provides **daily** download counts (native time-series)
@@ -29,15 +29,15 @@ Data is stored as JSON files in this repository. Weekly statistics and charts ar
 
 Weekly downloads are computed whenever they're needed, and aren't stored. Weeks run from Monday to Sunday. Only weeks with complete data are included, so the current week isn't included until it's over.
 
-GitHub's counts are cumulative, so the increase between two snapshots is spread evenly over the days between them. For example, no snapshots were taken between 2025-11-20 and 2026-01-24, so the weekly numbers for that period are averages.
+GitHub's counts are cumulative, so the increase between two snapshots is spread evenly over the time between them. For example, no snapshots were taken between 2025-11-20 and 2026-01-24, so the weekly numbers for that period are averages.
 
 ### Data files
 
-`data/github/<date>.json` has the cumulative download count of each release asset on the date it was collected:
+`data/github/<date>.json` has the cumulative download count of each release asset on that date (in UTC):
 
 ```json
 {
-  "date": "2026-12-28",
+  "collected_at": "2026-12-28T09:26:08Z",
   "releases": [
     {
       "tag": "cargo-nextest-0.9.154",
@@ -114,12 +114,12 @@ cargo run --release -- export json --table daily --output daily.json
 
 ## Automated collection
 
-A GitHub Actions workflow runs weekly (every Monday at 2 AM UTC) to:
+A GitHub Actions workflow runs every day at 02:17 UTC to:
 
 1. Fetch latest statistics from both sources
 2. Update the files in `data/`
-3. Generate the charts
-4. Commit the updated data and charts to the repository
+3. Generate the charts (only on Mondays, and when started manually)
+4. Commit the updated files to the repository
 
 The workflow can also be triggered manually via the Actions tab.
 

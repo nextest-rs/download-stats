@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-09",
+  "collected_at": "2026-11-09T09:13:01Z",
   "releases": [
     {
       "tag": "cargo-nextest-0.9.10",
