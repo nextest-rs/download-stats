@@ -283,13 +283,13 @@ fn generate_weekly_trends(weekly: &WeeklyStats, output_path: &Utf8Path) -> Resul
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
             canvas,
-            "cargo-nextest weekly downloads: crates.io",
+            "cargo-nextest weekly downloads: crates.io source builds",
             &weekly_subtitle(latest, max_date),
             (min_date, max_date),
             max_value(&series),
         )?;
         plot.draw_area(&series, CRATES_COLOR, WASH_OPACITY)?;
-        plot.draw_labeled_line("crates.io", &series, CRATES_COLOR)
+        plot.draw_labeled_line("crates.io source", &series, CRATES_COLOR)
     })?;
     println!("  • weekly-trends.png");
     Ok(())
@@ -326,7 +326,7 @@ fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Res
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
             canvas,
-            "cargo-nextest cumulative downloads: all sources",
+            "cargo-nextest cumulative downloads: GitHub and crates.io",
             &cumulative_subtitle(latest_total, max_date),
             (min_date, max_date),
             max_value(&stacked_series),
@@ -337,9 +337,9 @@ fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Res
         plot.draw_line(&github_series, GITHUB_COLOR)?;
 
         // Each label goes next to the middle of its band.
-        plot.draw_end_label("GitHub", latest_github, latest_github / 2)?;
+        plot.draw_end_label("GitHub binaries", latest_github, latest_github / 2)?;
         plot.draw_end_label(
-            "crates.io",
+            "crates.io source",
             latest_total - latest_github,
             (latest_github + latest_total) / 2,
         )
@@ -388,7 +388,7 @@ fn generate_github_by_version(
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
             canvas,
-            "cargo-nextest weekly downloads by version: GitHub releases",
+            "cargo-nextest weekly downloads by version: GitHub binaries",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
             max_value(&totals),
@@ -449,13 +449,13 @@ fn generate_source_comparison(weekly: &WeeklyStats, output_path: &Utf8Path) -> R
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
             canvas,
-            "cargo-nextest weekly downloads by source",
+            "cargo-nextest weekly downloads: GitHub and crates.io",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
             max_value(&crates_series).max(max_value(&github_series)),
         )?;
-        plot.draw_labeled_line("crates.io", &crates_series, CRATES_COLOR)?;
-        plot.draw_labeled_line("GitHub", &github_series, GITHUB_COLOR)
+        plot.draw_labeled_line("crates.io source", &crates_series, CRATES_COLOR)?;
+        plot.draw_labeled_line("GitHub binaries", &github_series, GITHUB_COLOR)
     })?;
     println!("  • source-comparison.png");
     Ok(())
