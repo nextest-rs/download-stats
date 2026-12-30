@@ -56,7 +56,7 @@ CREATE TABLE crates_downloads (
 CREATE TABLE weekly_stats (
     week_start TEXT NOT NULL,        -- Monday of week (YYYY-MM-DD)
     source TEXT NOT NULL,            -- 'github' or 'crates'
-    identifier TEXT NOT NULL,        -- crate name or 'releases'
+    identifier TEXT NOT NULL,        -- crate name or release tag
     downloads INTEGER NOT NULL,
     PRIMARY KEY (week_start, source, identifier)
 );
@@ -90,8 +90,9 @@ sqlite3 download-stats.db \
 
 # Total GitHub release downloads by week
 sqlite3 download-stats.db \
-  "SELECT week_start, downloads FROM weekly_stats
+  "SELECT week_start, SUM(downloads) as total FROM weekly_stats
    WHERE source = 'github'
+   GROUP BY week_start
    ORDER BY week_start DESC LIMIT 10"
 
 # All crates combined per week

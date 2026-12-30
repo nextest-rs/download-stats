@@ -33,14 +33,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
-      - name: Install fontconfig and Inter font
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libfontconfig1-dev
-          mkdir -p ~/.local/share/fonts
-          cp fonts/Inter-Regular.ttf ~/.local/share/fonts/
-          fc-cache -f
-
       - name: Collect download statistics
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -22,4 +22,7 @@ tokio = { version = "1", features = ["full"] }
 toml = "0.9"
 
 # Visualization
-plotters = { version = "0.3", default-features = false, features = ["bitmap_backend", "bitmap_encoder", "line_series", "area_series", "chrono", "ttf"] }
+ab_glyph = "0.2"
+harfrust = "0.16"
+image = { version = "0.25", default-features = false, features = ["png"] }
+plotters = { version = "0.3", default-features = false, features = ["bitmap_backend"] }

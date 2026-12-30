@@ -63,7 +63,7 @@ pub fn init_db(path: &Utf8Path) -> Result<Connection> {
         CREATE TABLE IF NOT EXISTS weekly_stats (
             week_start TEXT NOT NULL,        -- Monday of week (YYYY-MM-DD)
             source TEXT NOT NULL,            -- 'github' or 'crates'
-            identifier TEXT NOT NULL,        -- crate name or 'releases'
+            identifier TEXT NOT NULL,        -- crate name or release tag
             downloads INTEGER NOT NULL,
             PRIMARY KEY (week_start, source, identifier)
         ) WITHOUT ROWID;

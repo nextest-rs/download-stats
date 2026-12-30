@@ -3,28 +3,42 @@
 
 //! Chart generation for download statistics visualization.
 
+use crate::canvas::{Canvas, HEIGHT, Point, Typeface, WIDTH};
 use anyhow::{Context, Result};
 use camino::Utf8Path;
-use chrono::NaiveDate;
-use plotters::{coord::types::RangedCoordi64, prelude::*};
+use chrono::{Datelike, Days, Months, NaiveDate};
+use plotters::style::{Color, RGBColor, text_anchor::HPos};
 use rusqlite::Connection;
 
-const CHART_WIDTH: u32 = 1600;
-const CHART_HEIGHT: u32 = 900;
+// Colors: based on the nexte.st theme, which uses a deep teal with a muted rose accent.
+const TEXT_PRIMARY: RGBColor = RGBColor(0, 68, 85); // The site's primary color, #045.
+const TEXT_SECONDARY: RGBColor = RGBColor(79, 106, 115);
+const GRID_COLOR: RGBColor = RGBColor(220, 230, 233);
+const AXIS_COLOR: RGBColor = RGBColor(150, 172, 180);
 
-// Typography: Inter font family (must be installed on the system).
-const FONT_FAMILY: &str = "Inter";
-const TITLE_SIZE: i32 = 24;
-const LABEL_SIZE: i32 = 16;
-const AXIS_SIZE: i32 = 14;
+const TEAL: RGBColor = RGBColor(0, 122, 153);
+const ROSE: RGBColor = RGBColor(166, 58, 80);
+const AMBER: RGBColor = RGBColor(208, 117, 10);
+const VIOLET: RGBColor = RGBColor(156, 123, 210);
+const GREEN: RGBColor = RGBColor(73, 164, 120);
+const GRAY: RGBColor = RGBColor(138, 153, 158);
 
-// Colors: modern, minimal palette.
-const BACKGROUND: RGBColor = RGBColor(250, 250, 252); // Off-white.
-const TEXT_PRIMARY: RGBColor = RGBColor(15, 23, 42); // Slate 900.
-const TEXT_SECONDARY: RGBColor = RGBColor(100, 116, 139); // Slate 500.
-const GRID_COLOR: RGBColor = RGBColor(226, 232, 240); // Slate 200.
-const ACCENT_BLUE: RGBColor = RGBColor(59, 130, 246); // Blue 500.
-const ACCENT_GREEN: RGBColor = RGBColor(34, 197, 94); // Green 500.
+// Each source has the same color in every chart.
+const GITHUB_COLOR: RGBColor = TEAL;
+const CRATES_COLOR: RGBColor = ROSE;
+
+// A band can shrink until the bands on either side of it touch, so every pair of these colors
+// must be easy to tell apart, including for people with red-green color blindness.
+const VERSION_COLORS: [RGBColor; 5] = [TEAL, ROSE, AMBER, VIOLET, GREEN];
+const OTHER_VERSIONS_COLOR: RGBColor = GRAY;
+
+// About four months.
+const VERSION_CHART_WEEKS: usize = 18;
+
+const LINE_WIDTH: f64 = 3.0;
+// The area under a line is a faint wash, so that the line itself stands out.
+const WASH_OPACITY: f64 = 0.08;
+const BAND_OPACITY: f64 = 0.22;
 
 /// Generate all charts from the database.
 pub fn generate_all_charts(conn: &Connection, output_dir: &Utf8Path) -> Result<()> {
@@ -43,36 +57,214 @@ pub fn generate_all_charts(conn: &Connection, output_dir: &Utf8Path) -> Result<(
     Ok(())
 }
 
-/// Create a styled drawing area with background.
-fn create_drawing_area(
-    output_path: &Utf8Path,
-) -> Result<DrawingArea<BitMapBackend<'_>, plotters::coord::Shift>> {
-    let root = BitMapBackend::new(output_path.as_std_path(), (CHART_WIDTH, CHART_HEIGHT))
-        .into_drawing_area();
-    root.fill(&BACKGROUND)?;
-    Ok(root)
+/// The coordinate system of a chart, with dates from left to right and downloads from bottom
+/// to top.
+struct Plot<'a, 'b> {
+    canvas: &'a Canvas<'b>,
+    min_date: NaiveDate,
+    max_date: NaiveDate,
+    max_downloads: i64,
 }
 
-/// Configure common mesh styling for date-based charts.
-fn configure_date_mesh<DB: DrawingBackend>(
-    chart: &mut ChartContext<DB, Cartesian2d<RangedDate<NaiveDate>, RangedCoordi64>>,
-) -> Result<()>
-where
-    <DB as DrawingBackend>::ErrorType: 'static,
-{
-    chart
-        .configure_mesh()
-        .bold_line_style(&GRID_COLOR.mix(0.3))
-        .light_line_style(&TRANSPARENT)
-        .x_labels(8)
-        .y_labels(6)
-        .x_label_style((FONT_FAMILY, AXIS_SIZE).into_font().color(&TEXT_SECONDARY))
-        .y_label_style((FONT_FAMILY, AXIS_SIZE).into_font().color(&TEXT_SECONDARY))
-        .x_label_formatter(&|date| date.format("%Y-%m-%d").to_string())
-        .y_label_formatter(&|y| format_number(*y as u64))
-        .disable_x_mesh()
-        .draw()?;
-    Ok(())
+impl<'a, 'b> Plot<'a, 'b> {
+    const MARGIN: f64 = 60.0;
+    const LEFT: f64 = 130.0;
+    // This leaves space for labels at the ends of the lines.
+    const RIGHT: f64 = WIDTH - 190.0;
+    const TOP: f64 = 190.0;
+    const BOTTOM: f64 = HEIGHT - 90.0;
+
+    /// Draws the title and axes for a chart.
+    fn new(
+        canvas: &'a Canvas<'b>,
+        title: &str,
+        subtitle: &str,
+        (min_date, max_date): (NaiveDate, NaiveDate),
+        max_downloads: i64,
+    ) -> Result<Self> {
+        let plot = Self {
+            canvas,
+            min_date,
+            max_date,
+            max_downloads: max_downloads.max(1),
+        };
+
+        canvas.text(
+            title,
+            (Self::MARGIN, 88.0),
+            HPos::Left,
+            Typeface::FigtreeLight,
+            42.0,
+            TEXT_PRIMARY,
+        )?;
+        canvas.text(
+            subtitle,
+            (Self::MARGIN, 128.0),
+            HPos::Left,
+            Typeface::Inter,
+            20.0,
+            TEXT_SECONDARY,
+        )?;
+        plot.draw_downloads_axis()?;
+        plot.draw_date_axis()?;
+
+        Ok(plot)
+    }
+
+    fn draw_downloads_axis(&self) -> Result<()> {
+        let step = tick_step(self.max_downloads);
+        for downloads in (0..=self.max_downloads).step_by(step as usize) {
+            let y = self.y(downloads);
+            let color = if downloads == 0 {
+                AXIS_COLOR
+            } else {
+                GRID_COLOR
+            };
+            self.canvas
+                .line(&[(Self::LEFT, y), (Self::RIGHT, y)], color, 1.0)?;
+            self.canvas.text(
+                &format_compact(downloads as u64),
+                (Self::MARGIN, y + 6.0),
+                HPos::Left,
+                Typeface::Inter,
+                17.0,
+                TEXT_SECONDARY,
+            )?;
+        }
+        Ok(())
+    }
+
+    fn draw_date_axis(&self) -> Result<()> {
+        const MAX_LABELS: usize = 8;
+
+        let first_of_month = self.min_date - Days::new(self.min_date.day0().into());
+        let months: Vec<NaiveDate> = (0..)
+            .map_while(|months| first_of_month.checked_add_months(Months::new(months)))
+            .skip_while(|month| *month < self.min_date)
+            .take_while(|month| *month <= self.max_date)
+            .collect();
+
+        let step = months.len().div_ceil(MAX_LABELS).max(1);
+        for month in months.into_iter().step_by(step) {
+            self.canvas.text(
+                &month.format("%b %Y").to_string(),
+                (self.x(month), Self::BOTTOM + 34.0),
+                HPos::Center,
+                Typeface::Inter,
+                17.0,
+                TEXT_SECONDARY,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Fills the area between two lines, which must have the same dates.
+    fn draw_band(
+        &self,
+        lower: &[(NaiveDate, i64)],
+        upper: &[(NaiveDate, i64)],
+        color: RGBColor,
+        opacity: f64,
+    ) -> Result<()> {
+        let mut outline = self.points(upper);
+        outline.extend(self.points(lower).into_iter().rev());
+        self.canvas.fill(&outline, color.mix(opacity))
+    }
+
+    /// Fills the area under a line.
+    fn draw_wash(&self, series: &[(NaiveDate, i64)], color: RGBColor) -> Result<()> {
+        let baseline: Vec<_> = series.iter().map(|(date, _)| (*date, 0)).collect();
+        self.draw_band(&baseline, series, color, WASH_OPACITY)
+    }
+
+    fn draw_line(&self, series: &[(NaiveDate, i64)], color: RGBColor) -> Result<()> {
+        self.canvas.line(&self.points(series), color, LINE_WIDTH)
+    }
+
+    /// Draws a line with a dot at the end, labeled with the last value.
+    fn draw_labeled_line(
+        &self,
+        name: &str,
+        series: &[(NaiveDate, i64)],
+        color: RGBColor,
+    ) -> Result<()> {
+        self.draw_line(series, color)?;
+        if let Some(&(date, downloads)) = series.last() {
+            self.canvas.dot((self.x(date), self.y(downloads)), color)?;
+            self.draw_end_label(name, downloads, downloads)?;
+        }
+        Ok(())
+    }
+
+    /// Draws a name and value to the right of the chart, at the height of `position`.
+    fn draw_end_label(&self, name: &str, downloads: i64, position: i64) -> Result<()> {
+        let x = Self::RIGHT + 22.0;
+        let y = self.y(position);
+        self.canvas.text(
+            name,
+            (x, y - 8.0),
+            HPos::Left,
+            Typeface::Inter,
+            17.0,
+            TEXT_SECONDARY,
+        )?;
+        self.canvas.text(
+            &format_compact(downloads as u64),
+            (x, y + 22.0),
+            HPos::Left,
+            Typeface::FigtreeLight,
+            32.0,
+            TEXT_PRIMARY,
+        )
+    }
+
+    /// Draws a legend with a value for each entry, in a row between the subtitle and the chart.
+    fn draw_legend(&self, entries: &[(String, i64, RGBColor)]) -> Result<()> {
+        const ENTRY_WIDTH: f64 = 210.0;
+        const BASELINE: f64 = 170.0;
+
+        for (index, (name, downloads, color)) in entries.iter().enumerate() {
+            let left = Self::MARGIN + ENTRY_WIDTH * index as f64;
+            let middle = BASELINE - 6.0;
+            self.canvas
+                .line(&[(left, middle), (left + 24.0, middle)], *color, 4.0)?;
+            self.canvas.text(
+                name,
+                (left + 34.0, BASELINE),
+                HPos::Left,
+                Typeface::Inter,
+                17.0,
+                TEXT_SECONDARY,
+            )?;
+            self.canvas.text(
+                &format_compact(*downloads as u64),
+                (left + 160.0, BASELINE),
+                HPos::Right,
+                Typeface::Inter,
+                17.0,
+                TEXT_PRIMARY,
+            )?;
+        }
+        Ok(())
+    }
+
+    fn points(&self, series: &[(NaiveDate, i64)]) -> Vec<Point> {
+        series
+            .iter()
+            .map(|(date, downloads)| (self.x(*date), self.y(*downloads)))
+            .collect()
+    }
+
+    fn x(&self, date: NaiveDate) -> f64 {
+        // If there's only one date, any width will do.
+        let total_days = (self.max_date - self.min_date).num_days().max(1);
+        let days = (date - self.min_date).num_days();
+        Self::LEFT + (Self::RIGHT - Self::LEFT) * days as f64 / total_days as f64
+    }
+
+    fn y(&self, downloads: i64) -> f64 {
+        Self::BOTTOM - (Self::BOTTOM - Self::TOP) * downloads as f64 / self.max_downloads as f64
+    }
 }
 
 /// Generate weekly download trends chart (line chart).
@@ -99,34 +291,21 @@ fn generate_weekly_trends(conn: &Connection, output_path: &Utf8Path) -> Result<(
         return Ok(());
     }
 
-    let root = create_drawing_area(output_path)?;
-
-    let min_date = data.first().unwrap().0;
-    let max_date = data.last().unwrap().0;
+    let (min_date, _) = *data.first().unwrap();
+    let (max_date, latest) = *data.last().unwrap();
     let max_downloads = data.iter().map(|(_, d)| *d).max().unwrap();
 
-    let mut chart = ChartBuilder::on(&root)
-        .caption(
+    Canvas::render(output_path, |canvas| {
+        let plot = Plot::new(
+            canvas,
             "cargo-nextest weekly downloads: crates.io",
-            (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
-        )
-        .margin(60)
-        .x_label_area_size(70)
-        .y_label_area_size(100)
-        .build_cartesian_2d(min_date..max_date, 0i64..max_downloads)?;
-
-    configure_date_mesh(&mut chart)?;
-
-    chart.draw_series(LineSeries::new(
-        data.iter().map(|(d, v)| (*d, *v)),
-        ShapeStyle {
-            color: ACCENT_BLUE.to_rgba(),
-            filled: true,
-            stroke_width: 3,
-        },
-    ))?;
-
-    root.present()?;
+            &weekly_subtitle(latest, max_date),
+            (min_date, max_date),
+            max_downloads,
+        )?;
+        plot.draw_wash(&data, CRATES_COLOR)?;
+        plot.draw_labeled_line("crates.io", &data, CRATES_COLOR)
+    })?;
     println!("  • weekly-trends.png");
     Ok(())
 }
@@ -182,48 +361,13 @@ fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Resu
     let mut dates: Vec<NaiveDate> = dates_set.into_iter().collect();
     dates.sort();
 
-    let max_total = dates
-        .iter()
-        .map(|d| {
-            let github = github_data.get(d).copied().unwrap_or(0);
-            let crates = crates_data.get(d).copied().unwrap_or(0);
-            github + crates
-        })
-        .max()
-        .unwrap();
-
-    let root = create_drawing_area(output_path)?;
-
     let min_date = *dates.first().unwrap();
     let max_date = *dates.last().unwrap();
-
-    let mut chart = ChartBuilder::on(&root)
-        .caption(
-            "cargo-nextest cumulative downloads: all sources",
-            (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
-        )
-        .margin(60)
-        .x_label_area_size(70)
-        .y_label_area_size(100)
-        .build_cartesian_2d(min_date..max_date, 0i64..max_total)?;
-
-    configure_date_mesh(&mut chart)?;
 
     let github_series: Vec<(NaiveDate, i64)> = dates
         .iter()
         .map(|d| (*d, github_data.get(d).copied().unwrap_or(0)))
         .collect();
-
-    chart
-        .draw_series(AreaSeries::new(
-            github_series.iter().copied(),
-            0,
-            ACCENT_BLUE.mix(0.3),
-        ))?
-        .label("GitHub Releases")
-        .legend(|(x, y)| {
-            plotters::element::Rectangle::new([(x, y - 5), (x + 20, y + 5)], ACCENT_BLUE.mix(0.3))
-        });
 
     let stacked_series: Vec<(NaiveDate, i64)> = dates
         .iter()
@@ -233,26 +377,33 @@ fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Resu
             (*d, github + crates)
         })
         .collect();
+    let max_total = stacked_series.iter().map(|(_, d)| *d).max().unwrap();
 
-    chart
-        .draw_series(AreaSeries::new(
-            stacked_series.iter().copied(),
-            0,
-            ACCENT_GREEN.mix(0.3),
-        ))?
-        .label("crates.io")
-        .legend(|(x, y)| {
-            plotters::element::Rectangle::new([(x, y - 5), (x + 20, y + 5)], ACCENT_GREEN.mix(0.3))
-        });
+    let baseline: Vec<(NaiveDate, i64)> = dates.iter().map(|d| (*d, 0)).collect();
+    let (_, latest_github) = *github_series.last().unwrap();
+    let (_, latest_total) = *stacked_series.last().unwrap();
 
-    chart
-        .configure_series_labels()
-        .background_style(BACKGROUND.mix(0.9))
-        .border_style(TEXT_SECONDARY)
-        .label_font((FONT_FAMILY, LABEL_SIZE))
-        .draw()?;
+    Canvas::render(output_path, |canvas| {
+        let plot = Plot::new(
+            canvas,
+            "cargo-nextest cumulative downloads: all sources",
+            &cumulative_subtitle(latest_total, max_date),
+            (min_date, max_date),
+            max_total,
+        )?;
+        plot.draw_band(&baseline, &github_series, GITHUB_COLOR, BAND_OPACITY)?;
+        plot.draw_band(&github_series, &stacked_series, CRATES_COLOR, BAND_OPACITY)?;
+        plot.draw_line(&stacked_series, CRATES_COLOR)?;
+        plot.draw_line(&github_series, GITHUB_COLOR)?;
 
-    root.present()?;
+        // Each label goes next to the middle of its band.
+        plot.draw_end_label("GitHub", latest_github, latest_github / 2)?;
+        plot.draw_end_label(
+            "crates.io",
+            latest_total - latest_github,
+            (latest_github + latest_total) / 2,
+        )
+    })?;
     println!("  • cumulative-total.png");
     Ok(())
 }
@@ -264,9 +415,9 @@ struct VersionInfo {
     version: semver::Version,
 }
 
-/// Generate GitHub downloads by version chart (stacked area).
+/// Generate weekly GitHub downloads by version chart (stacked area).
 fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    use std::collections::{HashMap, HashSet};
+    use std::collections::{BTreeMap, HashMap};
 
     let mut tag_stmt = conn.prepare(
         "SELECT release_tag, SUM(download_count) as total
@@ -296,26 +447,22 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
 
     versions.sort_by(|a, b| b.0.version.cmp(&a.0.version));
 
-    // Filter out versions with trivial downloads (<10k or <0.5% of max), keep top 5.
+    // Filter out versions with trivial downloads (<10k or <0.5% of max), keep the most recent ones.
     let max_downloads = versions.iter().map(|(_, d)| *d).max().unwrap_or(0);
     let threshold = (max_downloads as f64 * 0.005).max(10_000.0) as i64;
 
     let top_versions: Vec<VersionInfo> = versions
         .into_iter()
         .filter(|(_, downloads)| *downloads >= threshold)
-        .take(5)
+        .take(VERSION_COLORS.len())
         .map(|(info, _)| info)
         .collect();
 
-    let top_tags: HashSet<&str> = top_versions.iter().map(|v| v.tag.as_str()).collect();
-
     let mut stmt = conn.prepare(
-        "SELECT date, release_tag, SUM(download_count) as total
-         FROM github_snapshots
-         GROUP BY date, release_tag
-         ORDER BY date ASC, release_tag ASC",
+        "SELECT week_start, identifier, downloads
+         FROM weekly_stats
+         WHERE source = 'github'",
     )?;
-
     let rows = stmt.query_map([], |row| {
         let date_str: String = row.get(0)?;
         let tag: String = row.get(1)?;
@@ -325,116 +472,77 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
         Ok((date, tag, downloads))
     })?;
 
-    let mut data_by_date: HashMap<NaiveDate, HashMap<String, i64>> = HashMap::new();
-    let mut all_dates: HashSet<NaiveDate> = HashSet::new();
-
+    let mut downloads_by_week: BTreeMap<NaiveDate, HashMap<String, i64>> = BTreeMap::new();
     for row in rows {
-        let (date, tag, downloads) = row?;
-        all_dates.insert(date);
-
-        let category = if top_tags.contains(tag.as_str()) {
-            tag
-        } else {
-            "Other".to_string()
-        };
-
-        *data_by_date
-            .entry(date)
+        let (week_start, tag, downloads) = row?;
+        downloads_by_week
+            .entry(week_start)
             .or_default()
-            .entry(category)
-            .or_default() += downloads;
+            .insert(tag, downloads);
     }
 
-    if all_dates.is_empty() {
+    // Only the most recent versions have their own colors, so older weeks would be all gray.
+    let skipped_weeks = downloads_by_week.len().saturating_sub(VERSION_CHART_WEEKS);
+    let weeks: Vec<(NaiveDate, HashMap<String, i64>)> =
+        downloads_by_week.into_iter().skip(skipped_weeks).collect();
+
+    let totals: Vec<(NaiveDate, i64)> = weeks
+        .iter()
+        .map(|(week_start, downloads)| (*week_start, downloads.values().sum()))
+        .collect();
+    let (Some(&(min_date, _)), Some(&(max_date, latest_total))) = (totals.first(), totals.last())
+    else {
         return Ok(());
-    }
+    };
+    let max_downloads = totals.iter().map(|(_, d)| *d).max().unwrap();
 
-    let mut dates: Vec<NaiveDate> = all_dates.into_iter().collect();
-    dates.sort();
+    Canvas::render(output_path, |canvas| {
+        let plot = Plot::new(
+            canvas,
+            "cargo-nextest weekly downloads by version: GitHub releases",
+            &weekly_subtitle(latest_total, max_date),
+            (min_date, max_date),
+            max_downloads,
+        )?;
 
-    let mut series_data: HashMap<String, Vec<(NaiveDate, i64)>> = HashMap::new();
-    let mut categories: Vec<String> = top_versions.iter().map(|v| v.tag.clone()).collect();
-    categories.push("Other".to_string());
+        // Draw the bands from top to bottom, starting with the newest version. Whatever is left
+        // at the end belongs to all the other versions.
+        let mut legend = Vec::new();
+        let mut upper = totals;
+        for (info, color) in top_versions.iter().zip(VERSION_COLORS) {
+            let version_downloads: Vec<i64> = weeks
+                .iter()
+                .map(|(_, downloads)| downloads.get(&info.tag).copied().unwrap_or(0))
+                .collect();
+            let lower: Vec<(NaiveDate, i64)> = upper
+                .iter()
+                .zip(&version_downloads)
+                .map(|((date, total), downloads)| (*date, total - downloads))
+                .collect();
 
-    for &date in &dates {
-        for category in &categories {
-            let value = data_by_date
-                .get(&date)
-                .and_then(|m| m.get(category))
-                .copied()
-                .unwrap_or(0);
-            series_data
-                .entry(category.clone())
-                .or_default()
-                .push((date, value));
+            // Start each band just before the version was released. Otherwise, the lines would
+            // cover each other along the top of the chart.
+            let start = version_downloads
+                .iter()
+                .position(|downloads| *downloads > 0)
+                .unwrap_or(weeks.len())
+                .saturating_sub(1);
+            plot.draw_band(&lower[start..], &upper[start..], color, BAND_OPACITY)?;
+            plot.draw_line(&upper[start..], color)?;
+
+            let latest = version_downloads.last().copied().unwrap_or(0);
+            legend.push((info.version.to_string(), latest, color));
+            upper = lower;
         }
-    }
 
-    let root = create_drawing_area(output_path)?;
+        let baseline: Vec<(NaiveDate, i64)> = upper.iter().map(|(date, _)| (*date, 0)).collect();
+        plot.draw_band(&baseline, &upper, OTHER_VERSIONS_COLOR, BAND_OPACITY)?;
+        plot.draw_line(&upper, OTHER_VERSIONS_COLOR)?;
+        let latest_other = upper.last().map_or(0, |(_, downloads)| *downloads);
+        legend.push(("Other".to_string(), latest_other, OTHER_VERSIONS_COLOR));
 
-    let min_date = *dates.first().unwrap();
-    let max_date = *dates.last().unwrap();
-    let max_downloads = data_by_date
-        .values()
-        .map(|m| m.values().sum::<i64>())
-        .max()
-        .unwrap();
-
-    let mut chart = ChartBuilder::on(&root)
-        .caption(
-            "cargo-nextest cumulative downloads by version: GitHub releases",
-            (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
-        )
-        .margin(60)
-        .x_label_area_size(70)
-        .y_label_area_size(100)
-        .build_cartesian_2d(min_date..max_date, 0i64..max_downloads)?;
-
-    configure_date_mesh(&mut chart)?;
-
-    let colors = [
-        RGBColor(99, 102, 241),
-        RGBColor(59, 130, 246),
-        RGBColor(34, 197, 94),
-        RGBColor(251, 146, 60),
-        RGBColor(236, 72, 153),
-        RGBColor(156, 163, 175),
-    ];
-
-    for (idx, category) in categories.iter().enumerate() {
-        if let Some(data) = series_data.get(category) {
-            let color = colors[idx % colors.len()];
-            chart.draw_series(AreaSeries::new(
-                data.iter().map(|(d, v)| (*d, *v)),
-                0,
-                color.mix(0.3),
-            ))?;
-
-            chart
-                .draw_series(LineSeries::new(
-                    data.iter().map(|(d, v)| (*d, *v)),
-                    ShapeStyle {
-                        color: color.to_rgba(),
-                        filled: true,
-                        stroke_width: 2,
-                    },
-                ))?
-                .label(category)
-                .legend(move |(x, y)| {
-                    Rectangle::new([(x, y - 5), (x + 15, y + 5)], color.filled())
-                });
-        }
-    }
-
-    chart
-        .configure_series_labels()
-        .label_font((FONT_FAMILY, LABEL_SIZE).into_font().color(&TEXT_PRIMARY))
-        .background_style(&BACKGROUND)
-        .border_style(&GRID_COLOR)
-        .margin(15)
-        .draw()?;
-
-    root.present()?;
+        plot.draw_legend(&legend)
+    })?;
     println!("  • github-by-version.png");
     Ok(())
 }
@@ -473,8 +581,6 @@ fn generate_source_comparison(conn: &Connection, output_path: &Utf8Path) -> Resu
         return Ok(());
     }
 
-    let root = create_drawing_area(output_path)?;
-
     let all_dates: Vec<_> = crates_data
         .iter()
         .chain(github_data.iter())
@@ -490,55 +596,24 @@ fn generate_source_comparison(conn: &Connection, output_path: &Utf8Path) -> Resu
         .max()
         .unwrap();
 
-    let mut chart = ChartBuilder::on(&root)
-        .caption(
+    let latest_total = crates_data
+        .iter()
+        .chain(github_data.iter())
+        .filter(|(date, _)| *date == max_date)
+        .map(|(_, downloads)| *downloads)
+        .sum();
+
+    Canvas::render(output_path, |canvas| {
+        let plot = Plot::new(
+            canvas,
             "cargo-nextest weekly downloads by source",
-            (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
-        )
-        .margin(60)
-        .x_label_area_size(70)
-        .y_label_area_size(100)
-        .build_cartesian_2d(min_date..max_date, 0i64..max_downloads)?;
-
-    configure_date_mesh(&mut chart)?;
-
-    if !crates_data.is_empty() {
-        chart
-            .draw_series(LineSeries::new(
-                crates_data.iter().map(|(d, v)| (*d, *v)),
-                ShapeStyle {
-                    color: ACCENT_BLUE.to_rgba(),
-                    filled: true,
-                    stroke_width: 3,
-                },
-            ))?
-            .label("crates.io")
-            .legend(|(x, y)| Rectangle::new([(x, y - 5), (x + 15, y + 5)], ACCENT_BLUE.filled()));
-    }
-
-    if !github_data.is_empty() {
-        chart
-            .draw_series(LineSeries::new(
-                github_data.iter().map(|(d, v)| (*d, *v)),
-                ShapeStyle {
-                    color: ACCENT_GREEN.to_rgba(),
-                    filled: true,
-                    stroke_width: 3,
-                },
-            ))?
-            .label("GitHub")
-            .legend(|(x, y)| Rectangle::new([(x, y - 5), (x + 15, y + 5)], ACCENT_GREEN.filled()));
-    }
-
-    chart
-        .configure_series_labels()
-        .label_font((FONT_FAMILY, LABEL_SIZE).into_font().color(&TEXT_PRIMARY))
-        .background_style(&BACKGROUND)
-        .border_style(&GRID_COLOR)
-        .margin(15)
-        .draw()?;
-
-    root.present()?;
+            &weekly_subtitle(latest_total, max_date),
+            (min_date, max_date),
+            max_downloads,
+        )?;
+        plot.draw_labeled_line("crates.io", &crates_data, CRATES_COLOR)?;
+        plot.draw_labeled_line("GitHub", &github_data, GITHUB_COLOR)
+    })?;
     println!("  • source-comparison.png");
     Ok(())
 }
@@ -586,7 +661,7 @@ fn generate_downloads_badge(conn: &Connection, output_path: &Utf8Path) -> Result
   </mask>
   <g mask=\"url(#a)\">
     <path fill=\"#555\" d=\"M0 0h{label_width}v20H0z\"/>
-    <path fill=\"#007ec6\" d=\"M{label_width} 0h{value_width}v20H{label_width}z\"/>
+    <path fill=\"#06677f\" d=\"M{label_width} 0h{value_width}v20H{label_width}z\"/>
     <path fill=\"url(#b)\" d=\"M0 0h{total_width}v20H0z\"/>
   </g>
   <g fill=\"#fff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\">
@@ -607,6 +682,63 @@ fn generate_downloads_badge(conn: &Connection, output_path: &Utf8Path) -> Result
     Ok(())
 }
 
+fn weekly_subtitle(downloads: i64, week_start: NaiveDate) -> String {
+    format!(
+        "{} downloads in the week of {}",
+        format_compact(downloads as u64),
+        week_start.format("%B %-d, %Y")
+    )
+}
+
+fn cumulative_subtitle(downloads: i64, date: NaiveDate) -> String {
+    format!(
+        "{} downloads as of {}",
+        format_compact(downloads as u64),
+        date.format("%B %-d, %Y")
+    )
+}
+
+/// Returns a round number that divides the range from 0 to `max` into at most five parts.
+fn tick_step(max: i64) -> i64 {
+    let mut power = 1;
+    loop {
+        for multiple in [1, 2, 5] {
+            let step = multiple * power;
+            if max / step < 5 {
+                return step;
+            }
+        }
+        power *= 10;
+    }
+}
+
+/// Format a number with up to three significant digits, such as `3.56M`.
+fn format_compact(n: u64) -> String {
+    // These limits are where rounding would otherwise produce `1000` or `1000K`.
+    let (value, suffix) = if n < 1_000 {
+        return n.to_string();
+    } else if n < 999_500 {
+        (n as f64 / 1e3, "K")
+    } else {
+        (n as f64 / 1e6, "M")
+    };
+
+    let decimals = if value < 9.995 {
+        2
+    } else if value < 99.95 {
+        1
+    } else {
+        0
+    };
+    let number = format!("{value:.decimals$}");
+    let number = if number.contains('.') {
+        number.trim_end_matches('0').trim_end_matches('.')
+    } else {
+        &number
+    };
+    format!("{number}{suffix}")
+}
+
 /// Format a number with thousands separators.
 fn format_number(n: u64) -> String {
     let s = n.to_string();
@@ -622,4 +754,44 @@ fn format_number(n: u64) -> String {
     }
 
     result.chars().rev().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_format_compact() {
+        let cases = [
+            (0, "0"),
+            (999, "999"),
+            (1_000, "1K"),
+            (128_906, "129K"),
+            (200_000, "200K"),
+            (999_499, "999K"),
+            (999_500, "1M"),
+            (3_561_548, "3.56M"),
+            (9_995_000, "10M"),
+            (62_050_211, "62.1M"),
+            (100_000_000, "100M"),
+        ];
+        for (n, expected) in cases {
+            assert_eq!(format_compact(n), expected, "formatted {n}");
+        }
+    }
+
+    #[test]
+    fn test_tick_step() {
+        let cases = [
+            (1, 1),
+            (4, 1),
+            (5, 2),
+            (257_780, 100_000),
+            (3_561_548, 1_000_000),
+            (77_012_088, 20_000_000),
+        ];
+        for (max, expected) in cases {
+            assert_eq!(tick_step(max), expected, "computed step for {max}");
+        }
+    }
 }

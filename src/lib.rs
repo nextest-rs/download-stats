@@ -4,6 +4,7 @@
 //! Download statistics collector for nextest releases and crates.
 
 pub mod aggregate;
+mod canvas;
 pub mod charts;
 pub mod commands;
 pub mod config;

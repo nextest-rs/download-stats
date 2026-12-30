@@ -8,7 +8,7 @@
   </mask>
   <g mask="url(#a)">
     <path fill="#555" d="M0 0h75v20H0z"/>
-    <path fill="#007ec6" d="M75 0h90v20H75z"/>
+    <path fill="#06677f" d="M75 0h90v20H75z"/>
     <path fill="url(#b)" d="M0 0h165v20H0z"/>
   </g>
   <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">

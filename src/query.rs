@@ -39,8 +39,9 @@ pub fn run_export(conn: &Connection, export: ExportKind) -> Result<()> {
 fn query_weekly(conn: &Connection, limit: usize, source: &str) -> Result<()> {
     let query = match source {
         "github" => {
-            "SELECT week_start, downloads FROM weekly_stats
+            "SELECT week_start, SUM(downloads) as downloads FROM weekly_stats
              WHERE source = 'github'
+             GROUP BY week_start
              ORDER BY week_start DESC LIMIT ?1"
         }
         "crates" => {
