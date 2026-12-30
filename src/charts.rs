@@ -107,7 +107,7 @@ fn generate_weekly_trends(conn: &Connection, output_path: &Utf8Path) -> Result<(
 
     let mut chart = ChartBuilder::on(&root)
         .caption(
-            "Weekly Downloads - crates.io",
+            "cargo-nextest weekly downloads: crates.io",
             (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
         )
         .margin(60)
@@ -199,7 +199,7 @@ fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Resu
 
     let mut chart = ChartBuilder::on(&root)
         .caption(
-            "Cumulative Downloads - All Sources",
+            "cargo-nextest cumulative downloads: all sources",
             (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
         )
         .margin(60)
@@ -382,7 +382,7 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
 
     let mut chart = ChartBuilder::on(&root)
         .caption(
-            "Cumulative Downloads by Version - GitHub Releases",
+            "cargo-nextest cumulative downloads by version: GitHub releases",
             (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
         )
         .margin(60)
@@ -492,7 +492,7 @@ fn generate_source_comparison(conn: &Connection, output_path: &Utf8Path) -> Resu
 
     let mut chart = ChartBuilder::on(&root)
         .caption(
-            "Weekly Downloads by Source",
+            "cargo-nextest weekly downloads by source",
             (FONT_FAMILY, TITLE_SIZE).into_font().color(&TEXT_PRIMARY),
         )
         .margin(60)
