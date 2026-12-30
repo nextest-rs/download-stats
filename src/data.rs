@@ -65,6 +65,15 @@ impl DownloadData {
         }
         cumulative
     }
+
+    /// Returns the all-time downloads from both sources on each date that they were collected.
+    pub fn combined_cumulative(&self) -> BTreeMap<NaiveDate, u64> {
+        let mut cumulative = self.github_cumulative();
+        for (date, downloads) in self.crates_io_cumulative() {
+            *cumulative.entry(date).or_insert(0) += downloads;
+        }
+        cumulative
+    }
 }
 
 /// The cumulative downloads of every release at some point in time.

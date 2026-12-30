@@ -13,7 +13,7 @@ use anyhow::{Context, Result};
 use camino::Utf8Path;
 use chrono::{Datelike, Days, Months, NaiveDate};
 use plotters::style::{Color, RGBColor, text_anchor::HPos};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
 const WIDTH: f64 = 1600.0;
 const HEIGHT: f64 = 900.0;
@@ -100,7 +100,7 @@ pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result
         generate_github_by_version(&theme, data, &weekly, output_dir)?;
         generate_source_comparison(&theme, &weekly, output_dir)?;
     }
-    generate_social_card(&weekly, output_dir)?;
+    generate_social_card(data, output_dir)?;
     generate_downloads_badge(data, &output_dir.join("downloads-badge.svg"))?;
 
     println!("  Charts saved to {}.", output_dir);
@@ -356,21 +356,10 @@ fn generate_cumulative_total(
     output_dir: &Utf8Path,
 ) -> Result<()> {
     let github_data = data.github_cumulative();
-    let crates_data = data.crates_io_cumulative();
-    let dates: BTreeSet<NaiveDate> = github_data
-        .keys()
-        .chain(crates_data.keys())
-        .copied()
-        .collect();
-
-    let github_series: Vec<(NaiveDate, u64)> = dates
+    let stacked_series = Vec::from_iter(data.combined_cumulative());
+    let github_series: Vec<(NaiveDate, u64)> = stacked_series
         .iter()
-        .map(|d| (*d, github_data.get(d).copied().unwrap_or(0)))
-        .collect();
-
-    let stacked_series: Vec<(NaiveDate, u64)> = github_series
-        .iter()
-        .map(|(d, github)| (*d, github + crates_data.get(d).copied().unwrap_or(0)))
+        .map(|(date, _)| (*date, github_data.get(date).copied().unwrap_or(0)))
         .collect();
 
     let (Some(&(_, latest_github)), Some(&(min_date, _)), Some(&(max_date, latest_total))) = (
@@ -539,11 +528,12 @@ fn generate_source_comparison(
 ///
 /// The site draws the title and description on top of this image. The size and colors match the
 /// other cards on the site.
-fn generate_social_card(weekly: &WeeklyStats, output_dir: &Utf8Path) -> Result<()> {
+fn generate_social_card(data: &DownloadData, output_dir: &Utf8Path) -> Result<()> {
     const CARD_WIDTH: f64 = 2400.0;
     const CARD_HEIGHT: f64 = 1260.0;
-    // The space above this is for the number of downloads, so that the line never crosses it.
-    const TOP: f64 = 420.0;
+    // The number of downloads goes above this. It's also low enough that the line stays clear of
+    // the description.
+    const TOP: f64 = 530.0;
     const RIGHT: f64 = CARD_WIDTH - 128.0;
 
     let background_color = RGBColor(0, 68, 85);
@@ -551,37 +541,33 @@ fn generate_social_card(weekly: &WeeklyStats, output_dir: &Utf8Path) -> Result<(
     let dot_color = RGBColor(199, 107, 123);
     let secondary_text_color = RGBColor(179, 199, 204);
 
-    // We have crates.io data from before we started collecting GitHub data. Leave it out, or the
-    // total would jump on the first week with both.
-    let combined = weekly.combined_totals();
-    let Some((&first_github_week, _)) = weekly.github.first_key_value() else {
-        return Ok(());
-    };
-    let totals: Vec<u64> = combined
-        .range(first_github_week..)
-        .map(|(_, downloads)| *downloads)
-        .collect();
-    let (Some(&latest), Some(&max)) = (totals.last(), totals.iter().max()) else {
+    let totals = data.combined_cumulative();
+    let (Some((&min_date, _)), Some((&max_date, &latest))) =
+        (totals.first_key_value(), totals.last_key_value())
+    else {
         return Ok(());
     };
 
-    let step = RIGHT / (totals.len() - 1).max(1) as f64;
+    // If there's only one date, any width will do.
+    let total_days = (max_date - min_date).num_days().max(1);
     let mut points: Vec<Point> = totals
         .iter()
-        .enumerate()
-        .map(|(week, downloads)| {
-            let height = (CARD_HEIGHT - TOP) * *downloads as f64 / max.max(1) as f64;
-            (step * week as f64, CARD_HEIGHT - height)
+        .map(|(date, downloads)| {
+            let days = (*date - min_date).num_days();
+            let height = (CARD_HEIGHT - TOP) * *downloads as f64 / latest.max(1) as f64;
+            (
+                RIGHT * days as f64 / total_days as f64,
+                CARD_HEIGHT - height,
+            )
         })
         .collect();
-    let end = points[points.len() - 1];
 
     let background = Background::new(CARD_WIDTH, CARD_HEIGHT, background_color, 0.0);
     Canvas::render(&background, &output_dir.join("social-card.png"), |canvas| {
         canvas.line(&points, line_color, 8.0)?;
-        points.extend([(end.0, CARD_HEIGHT), (0.0, CARD_HEIGHT)]);
+        points.extend([(RIGHT, CARD_HEIGHT), (0.0, CARD_HEIGHT)]);
         canvas.fill(&points, line_color.mix(BAND_OPACITY))?;
-        canvas.dot(end, dot_color, 16.0)?;
+        canvas.dot((RIGHT, TOP), dot_color, 16.0)?;
 
         canvas.text(
             &format_compact(latest),
@@ -592,7 +578,7 @@ fn generate_social_card(weekly: &WeeklyStats, output_dir: &Utf8Path) -> Result<(
             RGBColor(255, 255, 255),
         )?;
         canvas.text(
-            "downloads/week",
+            "downloads",
             (RIGHT, 325.0),
             HPos::Right,
             Typeface::Inter,
