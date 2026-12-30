@@ -9,7 +9,6 @@ use camino::Utf8Path;
 use harfrust::{Buffer, Font, ShapeOptions, ShaperFont};
 use image::{RgbImage, imageops};
 use plotters::{coord::Shift, prelude::*, style::text_anchor::HPos};
-use std::sync::LazyLock;
 
 pub const WIDTH: f64 = 1600.0;
 pub const HEIGHT: f64 = 900.0;
@@ -20,39 +19,30 @@ const SCALE: u32 = 3;
 
 // The top of the page has a soft teal glow, like the nexte.st home page.
 const GLOW_COLOR: [f64; 3] = [0.0, 110.0, 140.0];
-const GLOW_OPACITY: f64 = 0.12;
 const GLOW_RADIUS_X: f64 = WIDTH * 0.75;
 const GLOW_RADIUS_Y: f64 = 380.0;
-
-// Every chart starts with the same background, and filling it in takes longer than anything else.
-static BACKGROUND: LazyLock<RgbImage> = LazyLock::new(|| {
-    RgbImage::from_fn(WIDTH as u32 * SCALE, HEIGHT as u32 * SCALE, |x, y| {
-        background_color(
-            f64::from(x) / f64::from(SCALE),
-            f64::from(y) / f64::from(SCALE),
-        )
-    })
-});
 
 /// A position in pixels, from the top left of the final image.
 pub type Point = (f64, f64);
 
 /// A surface to draw on. All positions and sizes are in pixels of the final image.
 pub struct Canvas<'a> {
+    background: RGBColor,
     area: DrawingArea<BitMapBackend<'a>, Shift>,
 }
 
 impl Canvas<'_> {
     /// Creates a PNG file at `output_path` with whatever `draw` draws.
-    pub fn render<F>(output_path: &Utf8Path, draw: F) -> Result<()>
+    pub fn render<F>(background: &Background, output_path: &Utf8Path, draw: F) -> Result<()>
     where
         F: FnOnce(&Canvas<'_>) -> Result<()>,
     {
-        let mut pixels = BACKGROUND.clone();
+        let mut pixels = background.pixels.clone();
         let size = pixels.dimensions();
 
         {
             let canvas = Canvas {
+                background: background.color,
                 area: BitMapBackend::with_buffer(&mut pixels, size).into_drawing_area(),
             };
             draw(&canvas)?;
@@ -81,11 +71,11 @@ impl Canvas<'_> {
         Ok(())
     }
 
-    /// Draws a dot with a white ring, which separates it from the line that it's on.
+    /// Draws a dot with a ring in the background color, which separates it from the line that it's on.
     pub fn dot(&self, center: Point, color: RGBColor) -> Result<()> {
         let center = scale_point(center);
         self.area
-            .draw(&Circle::new(center, scale(8.0), WHITE.filled()))?;
+            .draw(&Circle::new(center, scale(8.0), self.background.filled()))?;
         self.area
             .draw(&Circle::new(center, scale(5.0), color.filled()))?;
         Ok(())
@@ -156,6 +146,35 @@ impl Canvas<'_> {
     }
 }
 
+/// What a chart is drawn on top of.
+///
+/// Filling this in takes longer than anything else, so charts with the same colors should share it.
+pub struct Background {
+    color: RGBColor,
+    pixels: RgbImage,
+}
+
+impl Background {
+    pub fn new(color: RGBColor, glow_opacity: f64) -> Self {
+        let pixels = RgbImage::from_fn(WIDTH as u32 * SCALE, HEIGHT as u32 * SCALE, |x, y| {
+            let x = f64::from(x) / f64::from(SCALE);
+            let y = f64::from(y) / f64::from(SCALE);
+            let distance = ((x - WIDTH / 2.0) / GLOW_RADIUS_X).hypot(y / GLOW_RADIUS_Y);
+            let opacity = glow_opacity * (1.0 - distance).max(0.0);
+            let blend = |base: u8, glow: f64| {
+                let base = f64::from(base);
+                (base + (glow - base) * opacity).round() as u8
+            };
+            image::Rgb([
+                blend(color.0, GLOW_COLOR[0]),
+                blend(color.1, GLOW_COLOR[1]),
+                blend(color.2, GLOW_COLOR[2]),
+            ])
+        });
+        Self { color, pixels }
+    }
+}
+
 /// The fonts used on nexte.st.
 ///
 /// These are built into the binary, so that charts look the same on every machine.
@@ -186,12 +205,6 @@ impl Typeface {
             Self::Inter => include_bytes!("../fonts/Inter-Regular.ttf"),
         }
     }
-}
-
-fn background_color(x: f64, y: f64) -> image::Rgb<u8> {
-    let distance = ((x - WIDTH / 2.0) / GLOW_RADIUS_X).hypot(y / GLOW_RADIUS_Y);
-    let opacity = GLOW_OPACITY * (1.0 - distance).max(0.0);
-    image::Rgb(GLOW_COLOR.map(|glow| (255.0 + (glow - 255.0) * opacity).round() as u8))
 }
 
 fn scale(length: f64) -> i32 {

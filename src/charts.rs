@@ -5,7 +5,7 @@
 
 use crate::{
     aggregate::WeeklyStats,
-    canvas::{Canvas, HEIGHT, Point, Typeface, WIDTH},
+    canvas::{Background, Canvas, HEIGHT, Point, Typeface, WIDTH},
     data::{DownloadData, GithubSnapshot, ReleaseDownloads},
     format::{format_compact, format_number},
 };
@@ -15,28 +15,6 @@ use chrono::{Datelike, Days, Months, NaiveDate};
 use plotters::style::{Color, RGBColor, text_anchor::HPos};
 use std::collections::{BTreeMap, BTreeSet};
 
-// Colors: based on the nexte.st theme, which uses a deep teal with a muted rose accent.
-const TEXT_PRIMARY: RGBColor = RGBColor(0, 68, 85); // The site's primary color, #045.
-const TEXT_SECONDARY: RGBColor = RGBColor(79, 106, 115);
-const GRID_COLOR: RGBColor = RGBColor(220, 230, 233);
-const AXIS_COLOR: RGBColor = RGBColor(150, 172, 180);
-
-const TEAL: RGBColor = RGBColor(0, 122, 153);
-const ROSE: RGBColor = RGBColor(166, 58, 80);
-const AMBER: RGBColor = RGBColor(208, 117, 10);
-const VIOLET: RGBColor = RGBColor(156, 123, 210);
-const GREEN: RGBColor = RGBColor(73, 164, 120);
-const GRAY: RGBColor = RGBColor(138, 153, 158);
-
-// Each source has the same color in every chart.
-const GITHUB_COLOR: RGBColor = TEAL;
-const CRATES_COLOR: RGBColor = ROSE;
-
-// A band can shrink until the bands on either side of it touch, so every pair of these colors
-// must be easy to tell apart, including for people with red-green color blindness.
-const VERSION_COLORS: [RGBColor; 5] = [TEAL, ROSE, AMBER, VIOLET, GREEN];
-const OTHER_VERSIONS_COLOR: RGBColor = GRAY;
-
 // About four months.
 const VERSION_CHART_WEEKS: usize = 18;
 
@@ -44,6 +22,66 @@ const LINE_WIDTH: f64 = 3.0;
 // The area under a line is a faint wash, so that the line itself stands out.
 const WASH_OPACITY: f64 = 0.08;
 const BAND_OPACITY: f64 = 0.22;
+
+/// The colors of a chart, based on the nexte.st theme.
+struct Theme {
+    /// Added to the names of chart files.
+    file_suffix: &'static str,
+    background: Background,
+    text_primary: RGBColor,
+    text_secondary: RGBColor,
+    grid: RGBColor,
+    axis: RGBColor,
+    // Each source has the same color in every chart.
+    github: RGBColor,
+    crates_io: RGBColor,
+    // A band can shrink until the bands on either side of it touch, so every pair of these
+    // colors must be easy to tell apart, including for people with red-green color blindness.
+    versions: [RGBColor; 5],
+    other_versions: RGBColor,
+}
+
+impl Theme {
+    fn light() -> Self {
+        let teal = RGBColor(0, 122, 153);
+        let rose = RGBColor(166, 58, 80);
+        let amber = RGBColor(208, 117, 10);
+        let violet = RGBColor(156, 123, 210);
+        let green = RGBColor(73, 164, 120);
+        Self {
+            file_suffix: "",
+            background: Background::new(RGBColor(255, 255, 255), 0.12),
+            text_primary: RGBColor(0, 68, 85), // The site's primary color, #045.
+            text_secondary: RGBColor(79, 106, 115),
+            grid: RGBColor(220, 230, 233),
+            axis: RGBColor(150, 172, 180),
+            github: teal,
+            crates_io: rose,
+            versions: [teal, rose, amber, violet, green],
+            other_versions: RGBColor(138, 153, 158),
+        }
+    }
+
+    fn dark() -> Self {
+        let teal = RGBColor(51, 162, 185);
+        let rose = RGBColor(218, 91, 121);
+        let amber = RGBColor(196, 146, 49);
+        let violet = RGBColor(128, 110, 208);
+        let green = RGBColor(70, 131, 56);
+        Self {
+            file_suffix: "-dark",
+            background: Background::new(RGBColor(11, 12, 15), 0.3), // The site's dark background.
+            text_primary: RGBColor(114, 184, 202),                  // The site's teal in dark mode.
+            text_secondary: RGBColor(143, 163, 170),
+            grid: RGBColor(33, 41, 45),
+            axis: RGBColor(74, 91, 97),
+            github: teal,
+            crates_io: rose,
+            versions: [teal, rose, amber, violet, green],
+            other_versions: RGBColor(122, 136, 141),
+        }
+    }
+}
 
 /// Generate all charts from the collected data.
 pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result<()> {
@@ -53,10 +91,12 @@ pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result
     println!("\nGenerating charts...");
     let weekly = WeeklyStats::new(data);
 
-    generate_weekly_trends(&weekly, &output_dir.join("weekly-trends.png"))?;
-    generate_cumulative_total(data, &output_dir.join("cumulative-total.png"))?;
-    generate_github_by_version(data, &weekly, &output_dir.join("github-by-version.png"))?;
-    generate_source_comparison(&weekly, &output_dir.join("source-comparison.png"))?;
+    for theme in [Theme::light(), Theme::dark()] {
+        generate_weekly_trends(&theme, &weekly, output_dir)?;
+        generate_cumulative_total(&theme, data, output_dir)?;
+        generate_github_by_version(&theme, data, &weekly, output_dir)?;
+        generate_source_comparison(&theme, &weekly, output_dir)?;
+    }
     generate_downloads_badge(data, &output_dir.join("downloads-badge.svg"))?;
 
     println!("  Charts saved to {}.", output_dir);
@@ -67,6 +107,7 @@ pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result
 /// to top.
 struct Plot<'a, 'b> {
     canvas: &'a Canvas<'b>,
+    theme: &'a Theme,
     min_date: NaiveDate,
     max_date: NaiveDate,
     max_downloads: u64,
@@ -83,6 +124,7 @@ impl<'a, 'b> Plot<'a, 'b> {
     /// Draws the title and axes for a chart.
     fn new(
         canvas: &'a Canvas<'b>,
+        theme: &'a Theme,
         title: &str,
         subtitle: &str,
         (min_date, max_date): (NaiveDate, NaiveDate),
@@ -90,6 +132,7 @@ impl<'a, 'b> Plot<'a, 'b> {
     ) -> Result<Self> {
         let plot = Self {
             canvas,
+            theme,
             min_date,
             max_date,
             max_downloads: max_downloads.max(1),
@@ -101,7 +144,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             HPos::Left,
             Typeface::FigtreeLight,
             42.0,
-            TEXT_PRIMARY,
+            theme.text_primary,
         )?;
         canvas.text(
             subtitle,
@@ -109,7 +152,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             HPos::Left,
             Typeface::Inter,
             20.0,
-            TEXT_SECONDARY,
+            theme.text_secondary,
         )?;
         plot.draw_downloads_axis()?;
         plot.draw_date_axis()?;
@@ -122,9 +165,9 @@ impl<'a, 'b> Plot<'a, 'b> {
         for downloads in (0..=self.max_downloads).step_by(step as usize) {
             let y = self.y(downloads);
             let color = if downloads == 0 {
-                AXIS_COLOR
+                self.theme.axis
             } else {
-                GRID_COLOR
+                self.theme.grid
             };
             self.canvas
                 .line(&[(Self::LEFT, y), (Self::RIGHT, y)], color, 1.0)?;
@@ -134,7 +177,7 @@ impl<'a, 'b> Plot<'a, 'b> {
                 HPos::Left,
                 Typeface::Inter,
                 17.0,
-                TEXT_SECONDARY,
+                self.theme.text_secondary,
             )?;
         }
         Ok(())
@@ -158,7 +201,7 @@ impl<'a, 'b> Plot<'a, 'b> {
                 HPos::Center,
                 Typeface::Inter,
                 17.0,
-                TEXT_SECONDARY,
+                self.theme.text_secondary,
             )?;
         }
         Ok(())
@@ -212,7 +255,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             HPos::Left,
             Typeface::Inter,
             17.0,
-            TEXT_SECONDARY,
+            self.theme.text_secondary,
         )?;
         self.canvas.text(
             &format_compact(downloads),
@@ -220,7 +263,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             HPos::Left,
             Typeface::FigtreeLight,
             32.0,
-            TEXT_PRIMARY,
+            self.theme.text_primary,
         )
     }
 
@@ -240,7 +283,7 @@ impl<'a, 'b> Plot<'a, 'b> {
                 HPos::Left,
                 Typeface::Inter,
                 17.0,
-                TEXT_SECONDARY,
+                self.theme.text_secondary,
             )?;
             self.canvas.text(
                 &format_compact(*downloads),
@@ -248,7 +291,7 @@ impl<'a, 'b> Plot<'a, 'b> {
                 HPos::Right,
                 Typeface::Inter,
                 17.0,
-                TEXT_PRIMARY,
+                self.theme.text_primary,
             )?;
         }
         Ok(())
@@ -274,29 +317,39 @@ impl<'a, 'b> Plot<'a, 'b> {
 }
 
 /// Generate weekly download trends chart (line chart).
-fn generate_weekly_trends(weekly: &WeeklyStats, output_path: &Utf8Path) -> Result<()> {
+fn generate_weekly_trends(
+    theme: &Theme,
+    weekly: &WeeklyStats,
+    output_dir: &Utf8Path,
+) -> Result<()> {
     let series = Vec::from_iter(weekly.crates_io_totals());
     let (Some(&(min_date, _)), Some(&(max_date, latest))) = (series.first(), series.last()) else {
         return Ok(());
     };
 
-    Canvas::render(output_path, |canvas| {
+    let file_name = format!("weekly-trends{}.png", theme.file_suffix);
+    Canvas::render(&theme.background, &output_dir.join(&file_name), |canvas| {
         let plot = Plot::new(
             canvas,
+            theme,
             "cargo-nextest weekly downloads: crates.io source builds",
             &weekly_subtitle(latest, max_date),
             (min_date, max_date),
             max_value(&series),
         )?;
-        plot.draw_area(&series, CRATES_COLOR, WASH_OPACITY)?;
-        plot.draw_labeled_line("crates.io source", &series, CRATES_COLOR)
+        plot.draw_area(&series, theme.crates_io, WASH_OPACITY)?;
+        plot.draw_labeled_line("crates.io source", &series, theme.crates_io)
     })?;
-    println!("  • weekly-trends.png");
+    println!("  • {file_name}");
     Ok(())
 }
 
 /// Generate cumulative downloads chart for all sources (stacked area).
-fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Result<()> {
+fn generate_cumulative_total(
+    theme: &Theme,
+    data: &DownloadData,
+    output_dir: &Utf8Path,
+) -> Result<()> {
     let github_data = data.github_cumulative();
     let crates_data = data.crates_io_cumulative();
     let dates: BTreeSet<NaiveDate> = github_data
@@ -323,18 +376,25 @@ fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Res
         return Ok(());
     };
 
-    Canvas::render(output_path, |canvas| {
+    let file_name = format!("cumulative-total{}.png", theme.file_suffix);
+    Canvas::render(&theme.background, &output_dir.join(&file_name), |canvas| {
         let plot = Plot::new(
             canvas,
+            theme,
             "cargo-nextest cumulative downloads: GitHub and crates.io",
             &cumulative_subtitle(latest_total, max_date),
             (min_date, max_date),
             max_value(&stacked_series),
         )?;
-        plot.draw_area(&github_series, GITHUB_COLOR, BAND_OPACITY)?;
-        plot.draw_band(&github_series, &stacked_series, CRATES_COLOR, BAND_OPACITY)?;
-        plot.draw_line(&stacked_series, CRATES_COLOR)?;
-        plot.draw_line(&github_series, GITHUB_COLOR)?;
+        plot.draw_area(&github_series, theme.github, BAND_OPACITY)?;
+        plot.draw_band(
+            &github_series,
+            &stacked_series,
+            theme.crates_io,
+            BAND_OPACITY,
+        )?;
+        plot.draw_line(&stacked_series, theme.crates_io)?;
+        plot.draw_line(&github_series, theme.github)?;
 
         // Each label goes next to the middle of its band.
         plot.draw_end_label("GitHub binaries", latest_github, latest_github / 2)?;
@@ -344,15 +404,16 @@ fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Res
             (latest_github + latest_total) / 2,
         )
     })?;
-    println!("  • cumulative-total.png");
+    println!("  • {file_name}");
     Ok(())
 }
 
 /// Generate weekly GitHub downloads by version chart (stacked area).
 fn generate_github_by_version(
+    theme: &Theme,
     data: &DownloadData,
     weekly: &WeeklyStats,
-    output_path: &Utf8Path,
+    output_dir: &Utf8Path,
 ) -> Result<()> {
     let Some(latest_snapshot) = data.github.last() else {
         return Ok(());
@@ -385,9 +446,11 @@ fn generate_github_by_version(
         return Ok(());
     };
 
-    Canvas::render(output_path, |canvas| {
+    let file_name = format!("github-by-version{}.png", theme.file_suffix);
+    Canvas::render(&theme.background, &output_dir.join(&file_name), |canvas| {
         let plot = Plot::new(
             canvas,
+            theme,
             "cargo-nextest weekly downloads by version: GitHub binaries",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
@@ -398,7 +461,7 @@ fn generate_github_by_version(
         // at the end belongs to all the other versions.
         let mut legend = Vec::new();
         let mut upper = totals;
-        for ((version, release), color) in top_versions.zip(VERSION_COLORS) {
+        for ((version, release), color) in top_versions.zip(theme.versions) {
             let version_downloads: Vec<u64> = weeks
                 .iter()
                 .map(|downloads| downloads.get(&release.tag).copied().unwrap_or(0))
@@ -424,19 +487,23 @@ fn generate_github_by_version(
             upper = lower;
         }
 
-        plot.draw_area(&upper, OTHER_VERSIONS_COLOR, BAND_OPACITY)?;
-        plot.draw_line(&upper, OTHER_VERSIONS_COLOR)?;
+        plot.draw_area(&upper, theme.other_versions, BAND_OPACITY)?;
+        plot.draw_line(&upper, theme.other_versions)?;
         let latest_other = upper.last().map_or(0, |(_, downloads)| *downloads);
-        legend.push(("Other".to_string(), latest_other, OTHER_VERSIONS_COLOR));
+        legend.push(("Other".to_string(), latest_other, theme.other_versions));
 
         plot.draw_legend(&legend)
     })?;
-    println!("  • github-by-version.png");
+    println!("  • {file_name}");
     Ok(())
 }
 
 /// Generate source comparison chart (GitHub vs crates.io).
-fn generate_source_comparison(weekly: &WeeklyStats, output_path: &Utf8Path) -> Result<()> {
+fn generate_source_comparison(
+    theme: &Theme,
+    weekly: &WeeklyStats,
+    output_dir: &Utf8Path,
+) -> Result<()> {
     let combined = weekly.combined_totals();
     let (Some((&min_date, _)), Some((&max_date, &latest_total))) =
         (combined.first_key_value(), combined.last_key_value())
@@ -446,18 +513,20 @@ fn generate_source_comparison(weekly: &WeeklyStats, output_path: &Utf8Path) -> R
     let crates_series = Vec::from_iter(weekly.crates_io_totals());
     let github_series = Vec::from_iter(weekly.github_totals());
 
-    Canvas::render(output_path, |canvas| {
+    let file_name = format!("source-comparison{}.png", theme.file_suffix);
+    Canvas::render(&theme.background, &output_dir.join(&file_name), |canvas| {
         let plot = Plot::new(
             canvas,
+            theme,
             "cargo-nextest weekly downloads: GitHub and crates.io",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
             max_value(&crates_series).max(max_value(&github_series)),
         )?;
-        plot.draw_labeled_line("crates.io source", &crates_series, CRATES_COLOR)?;
-        plot.draw_labeled_line("GitHub binaries", &github_series, GITHUB_COLOR)
+        plot.draw_labeled_line("crates.io source", &crates_series, theme.crates_io)?;
+        plot.draw_labeled_line("GitHub binaries", &github_series, theme.github)
     })?;
-    println!("  • source-comparison.png");
+    println!("  • {file_name}");
     Ok(())
 }
 
