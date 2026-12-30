@@ -9,7 +9,7 @@ This tool collects and aggregates download statistics from:
 - **GitHub Releases**: Binary download counts for cargo-nextest releases
 - **crates.io**: Daily download counts for `cargo-nextest`
 
-Data is stored in a SQLite database and automatically aggregated into weekly statistics for easy visualization and trend analysis.
+Data is stored as JSON files in this repository. Weekly statistics and charts are computed from it.
 
 ## Architecture
 
@@ -22,85 +22,94 @@ Data is stored in a SQLite database and automatically aggregated into weekly sta
 #### crates.io API
 - Provides **daily** download counts (native time-series)
 - Returns the last 90 days of historical data
-- Lists the most recent versions individually, and combines the downloads of all other versions. When a version stops being listed, its past downloads move into the combined count, so each collection replaces all the records for the dates it covers.
+- Lists the most recent versions individually, and combines the downloads of all other versions. When a version stops being listed, its past downloads move into the combined count, so each collection replaces all the data for the days it covers.
 - The tracked crates are listed in `config.toml`. Currently, this is only `cargo-nextest`.
 
 ### Weekly aggregates
 
-Weeks run from Monday to Sunday. `weekly_stats` only has weeks with complete data, so the current week isn't included until it's over.
+Weekly downloads are computed whenever they're needed, and aren't stored. Weeks run from Monday to Sunday. Only weeks with complete data are included, so the current week isn't included until it's over.
 
 GitHub's counts are cumulative, so the increase between two snapshots is spread evenly over the days between them. For example, no snapshots were taken between 2025-11-20 and 2026-01-24, so the weekly numbers for that period are averages.
 
-### Database schema
+### Data files
 
-```sql
--- GitHub release asset downloads (snapshot-based)
-CREATE TABLE github_snapshots (
-    date TEXT NOT NULL,              -- ISO8601 date (YYYY-MM-DD)
-    release_tag TEXT NOT NULL,
-    asset_name TEXT NOT NULL,
-    download_count INTEGER NOT NULL,
-    PRIMARY KEY (date, release_tag, asset_name)
-);
+`data/github/<date>.json` has the cumulative download count of each release asset on the date it was collected:
 
--- crates.io daily downloads (native time-series)
-CREATE TABLE crates_downloads (
-    date TEXT NOT NULL,              -- ISO8601 date (YYYY-MM-DD)
-    crate_name TEXT NOT NULL,
-    version TEXT NOT NULL DEFAULT '', -- Empty string for all versions not listed individually
-    downloads INTEGER NOT NULL,
-    PRIMARY KEY (date, crate_name, version)
-);
-
--- Computed weekly aggregates for graphing
-CREATE TABLE weekly_stats (
-    week_start TEXT NOT NULL,        -- Monday of week (YYYY-MM-DD)
-    source TEXT NOT NULL,            -- 'github' or 'crates'
-    identifier TEXT NOT NULL,        -- crate name or release tag
-    downloads INTEGER NOT NULL,
-    PRIMARY KEY (week_start, source, identifier)
-);
+```json
+{
+  "date": "2026-12-28",
+  "releases": [
+    {
+      "tag": "cargo-nextest-0.9.154",
+      "assets": {
+        "cargo-nextest-0.9.154-x86_64-unknown-linux-gnu.tar.gz": 12345
+      }
+    }
+  ]
+}
 ```
+
+`data/crates-io.json` has the downloads of each crate:
+
+```json
+[
+  {
+    "name": "cargo-nextest",
+    "totals": [
+      {
+        "date": "2026-12-28",
+        "all_time": 14961877,
+        "recent": 1969526
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-12-27",
+        "other": 3806,
+        "versions": {
+          "4206695": 7294
+        }
+      }
+    ]
+  }
+]
+```
+
+- `totals` has the numbers that crates.io reported on each collection date. `recent` is the downloads in the last 90 days.
+- `daily` has the downloads on each day. `versions` has the versions that crates.io lists individually, by numeric ID, and `other` has all the other versions combined.
 
 ## Usage
 
 ### Running locally
 
 ```bash
-# Collect all statistics (creates/updates download-stats.db)
-cargo run --release
+# Collect all statistics into the data directory
+cargo run --release -- collect
 
 # Skip specific sources
-cargo run --release -- --skip-github
-cargo run --release -- --skip-crates
-cargo run --release -- --skip-aggregation
+cargo run --release -- collect --skip-github
+cargo run --release -- collect --skip-crates
 
-# Use custom database path
-cargo run --release -- --database /path/to/stats.db
+# Generate charts
+cargo run --release -- charts
+
+# Use another data directory
+cargo run --release -- --data-dir /path/to/data collect
 ```
 
-### Querying the database
+### Querying the data
 
 ```bash
-# Weekly downloads for cargo-nextest crate
-sqlite3 download-stats.db \
-  "SELECT week_start, downloads FROM weekly_stats
-   WHERE source = 'crates' AND identifier = 'cargo-nextest'
-   ORDER BY week_start DESC LIMIT 10"
+# Weekly downloads from both sources, or from only one of them
+cargo run --release -- query weekly
+cargo run --release -- query weekly --source github --limit 10
 
-# Total GitHub release downloads by week
-sqlite3 download-stats.db \
-  "SELECT week_start, SUM(downloads) as total FROM weekly_stats
-   WHERE source = 'github'
-   GROUP BY week_start
-   ORDER BY week_start DESC LIMIT 10"
+# Total downloads over all complete weeks
+cargo run --release -- query total
 
-# All crates combined per week
-sqlite3 download-stats.db \
-  "SELECT week_start, SUM(downloads) as total FROM weekly_stats
-   WHERE source = 'crates'
-   GROUP BY week_start
-   ORDER BY week_start DESC LIMIT 10"
+# Export to CSV or JSON for use in other tools
+cargo run --release -- export csv --table weekly --output weekly.csv
+cargo run --release -- export json --table daily --output daily.json
 ```
 
 ## Automated collection
@@ -108,9 +117,9 @@ sqlite3 download-stats.db \
 A GitHub Actions workflow runs weekly (every Monday at 2 AM UTC) to:
 
 1. Fetch latest statistics from both sources
-2. Update the SQLite database
-3. Compute weekly aggregates
-4. Commit the updated database to the repository
+2. Update the files in `data/`
+3. Generate the charts
+4. Commit the updated data and charts to the repository
 
 The workflow can also be triggered manually via the Actions tab.
 
@@ -131,11 +140,19 @@ The workflow can also be triggered manually via the Actions tab.
 
 ```
 src/
-├── main.rs        # CLI and orchestration
-├── db.rs          # Database operations
+├── main.rs        # Entry point
+├── dispatch.rs    # CLI argument parsing
+├── config.rs      # Configuration file
+├── commands.rs    # Collecting statistics
 ├── github.rs      # GitHub API client
 ├── crates_io.rs   # crates.io API client
-└── aggregate.rs   # Weekly aggregation logic
+├── http.rs        # Shared code for API clients
+├── data.rs        # Data files
+├── aggregate.rs   # Weekly aggregation logic
+├── query.rs       # Queries and exports
+├── charts.rs      # Charts
+├── canvas.rs      # Drawing and text for charts
+└── format.rs      # Number formatting
 ```
 
 ### Testing
@@ -147,16 +164,14 @@ cargo test
 # Check compilation
 cargo check
 
-# Run with test database
-cargo run -- --database test-stats.db
+# Collect into a test directory
+cargo run -- --data-dir test-data collect
 ```
 
 ## Future enhancements
 
 Potential additions:
 
-- **Visualization**: Generate static charts (PNG/SVG) from weekly data
-- **Export**: CSV/JSON export for external analysis tools
 - **Additional sources**:
   - Homebrew install counts
   - Docker Hub pulls
@@ -168,7 +183,7 @@ Potential additions:
 
 Licensed under either of:
 
-- MIT License ([LICENSE-MIT](../nextest/LICENSE-MIT))
-- Apache License, Version 2.0 ([LICENSE-APACHE](../nextest/LICENSE-APACHE))
+- MIT License ([LICENSE-MIT](LICENSE-MIT))
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
 
 at your option.

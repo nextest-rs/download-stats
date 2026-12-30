@@ -1,0 +1,2869 @@
+{
+  "date": "2025-11-20",
+  "releases": [
+    {
+      "tag": "cargo-nextest-0.9.10",
+      "assets": {
+        "cargo-nextest-0.9.10-universal-apple-darwin.tar.gz": 48,
+        "cargo-nextest-0.9.10-x86_64-pc-windows-msvc.tar.gz": 43,
+        "cargo-nextest-0.9.10-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.10-x86_64-unknown-linux-gnu.tar.gz": 217
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.100",
+      "assets": {
+        "cargo-nextest-0.9.100-aarch64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.100-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.100-aarch64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.100-aarch64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.100-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.100-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.100-aarch64-unknown-linux-gnu.tar.gz": 4168,
+        "cargo-nextest-0.9.100-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.100-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.100-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.100-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.100-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.100-universal-apple-darwin.sha256": 1,
+        "cargo-nextest-0.9.100-universal-apple-darwin.tar.gz": 6601,
+        "cargo-nextest-0.9.100-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.100-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.100-x86_64-pc-windows-msvc.tar.gz": 9167,
+        "cargo-nextest-0.9.100-x86_64-pc-windows-msvc.zip": 1469,
+        "cargo-nextest-0.9.100-x86_64-unknown-freebsd.b2": 0,
+        "cargo-nextest-0.9.100-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.100-x86_64-unknown-freebsd.tar.gz": 91,
+        "cargo-nextest-0.9.100-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.100-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.100-x86_64-unknown-illumos.tar.gz": 44,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-gnu.b2": 8,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-gnu.tar.gz": 51616,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-musl.sha256": 24,
+        "cargo-nextest-0.9.100-x86_64-unknown-linux-musl.tar.gz": 2944
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.100-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.100-rc.1-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.100-rc.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.100-rc.1-universal-apple-darwin.b2": 4,
+        "cargo-nextest-0.9.100-rc.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-universal-apple-darwin.tar.gz": 3,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-illumos.b2": 4,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-gnu.b2": 5,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-musl.b2": 4,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.100-rc.1-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.100-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.100-rc.2-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.100-rc.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.100-rc.2-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.100-rc.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-universal-apple-darwin.tar.gz": 2,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-illumos.b2": 3,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-illumos.tar.gz": 5,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-gnu.b2": 38,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.100-rc.2-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.101",
+      "assets": {
+        "cargo-nextest-0.9.101-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.101-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.101-aarch64-pc-windows-msvc.tar.gz": 100,
+        "cargo-nextest-0.9.101-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.101-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.101-aarch64-unknown-linux-gnu.sha256": 12,
+        "cargo-nextest-0.9.101-aarch64-unknown-linux-gnu.tar.gz": 17337,
+        "cargo-nextest-0.9.101-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.101-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.101-i686-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.101-i686-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.101-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.101-universal-apple-darwin.sha256": 13,
+        "cargo-nextest-0.9.101-universal-apple-darwin.tar.gz": 33843,
+        "cargo-nextest-0.9.101-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.101-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.101-x86_64-pc-windows-msvc.tar.gz": 46728,
+        "cargo-nextest-0.9.101-x86_64-pc-windows-msvc.zip": 7032,
+        "cargo-nextest-0.9.101-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.101-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.101-x86_64-unknown-freebsd.tar.gz": 597,
+        "cargo-nextest-0.9.101-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.101-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.101-x86_64-unknown-illumos.tar.gz": 100,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-gnu.b2": 26,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-gnu.tar.gz": 254460,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-musl.sha256": 147,
+        "cargo-nextest-0.9.101-x86_64-unknown-linux-musl.tar.gz": 3350
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.102",
+      "assets": {
+        "cargo-nextest-0.9.102-aarch64-pc-windows-msvc.b2": 185,
+        "cargo-nextest-0.9.102-aarch64-pc-windows-msvc.sha256": 183,
+        "cargo-nextest-0.9.102-aarch64-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.102-aarch64-pc-windows-msvc.zip": 191,
+        "cargo-nextest-0.9.102-aarch64-unknown-linux-gnu.b2": 185,
+        "cargo-nextest-0.9.102-aarch64-unknown-linux-gnu.sha256": 193,
+        "cargo-nextest-0.9.102-aarch64-unknown-linux-gnu.tar.gz": 27267,
+        "cargo-nextest-0.9.102-i686-pc-windows-msvc.b2": 184,
+        "cargo-nextest-0.9.102-i686-pc-windows-msvc.sha256": 183,
+        "cargo-nextest-0.9.102-i686-pc-windows-msvc.tar.gz": 13,
+        "cargo-nextest-0.9.102-i686-pc-windows-msvc.zip": 195,
+        "cargo-nextest-0.9.102-universal-apple-darwin.b2": 184,
+        "cargo-nextest-0.9.102-universal-apple-darwin.sha256": 194,
+        "cargo-nextest-0.9.102-universal-apple-darwin.tar.gz": 34451,
+        "cargo-nextest-0.9.102-x86_64-pc-windows-msvc.b2": 184,
+        "cargo-nextest-0.9.102-x86_64-pc-windows-msvc.sha256": 185,
+        "cargo-nextest-0.9.102-x86_64-pc-windows-msvc.tar.gz": 50793,
+        "cargo-nextest-0.9.102-x86_64-pc-windows-msvc.zip": 6652,
+        "cargo-nextest-0.9.102-x86_64-unknown-freebsd.b2": 184,
+        "cargo-nextest-0.9.102-x86_64-unknown-freebsd.sha256": 183,
+        "cargo-nextest-0.9.102-x86_64-unknown-freebsd.tar.gz": 726,
+        "cargo-nextest-0.9.102-x86_64-unknown-illumos.b2": 184,
+        "cargo-nextest-0.9.102-x86_64-unknown-illumos.sha256": 183,
+        "cargo-nextest-0.9.102-x86_64-unknown-illumos.tar.gz": 82,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-gnu.b2": 218,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-gnu.sha256": 183,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-gnu.tar.gz": 239021,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-musl.b2": 184,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-musl.sha256": 284,
+        "cargo-nextest-0.9.102-x86_64-unknown-linux-musl.tar.gz": 4139
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.102-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.102-rc.1-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.1-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-universal-apple-darwin.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.102-rc.1-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.102-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.102-rc.2-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-aarch64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.102-rc.2-aarch64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.102-rc.2-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.102-rc.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.2-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.2-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.102-rc.2-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-universal-apple-darwin.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.2-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.102-rc.2-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-gnu.tar.gz": 10,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.102-rc.2-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.103",
+      "assets": {
+        "cargo-nextest-0.9.103-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.103-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.103-aarch64-pc-windows-msvc.tar.gz": 44,
+        "cargo-nextest-0.9.103-aarch64-pc-windows-msvc.zip": 144,
+        "cargo-nextest-0.9.103-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.103-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.103-aarch64-unknown-linux-gnu.tar.gz": 43794,
+        "cargo-nextest-0.9.103-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.103-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.103-i686-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.103-i686-pc-windows-msvc.zip": 171,
+        "cargo-nextest-0.9.103-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.103-universal-apple-darwin.sha256": 3,
+        "cargo-nextest-0.9.103-universal-apple-darwin.tar.gz": 51532,
+        "cargo-nextest-0.9.103-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.103-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.103-x86_64-pc-windows-msvc.tar.gz": 81137,
+        "cargo-nextest-0.9.103-x86_64-pc-windows-msvc.zip": 6064,
+        "cargo-nextest-0.9.103-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.103-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.103-x86_64-unknown-freebsd.tar.gz": 905,
+        "cargo-nextest-0.9.103-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.103-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.103-x86_64-unknown-illumos.tar.gz": 141,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.b2": 23,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz": 250527,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-musl.sha256": 120,
+        "cargo-nextest-0.9.103-x86_64-unknown-linux-musl.tar.gz": 2728
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.104",
+      "assets": {
+        "cargo-nextest-0.9.104-aarch64-pc-windows-msvc.b2": 300,
+        "cargo-nextest-0.9.104-aarch64-pc-windows-msvc.sha256": 298,
+        "cargo-nextest-0.9.104-aarch64-pc-windows-msvc.tar.gz": 15,
+        "cargo-nextest-0.9.104-aarch64-pc-windows-msvc.zip": 113,
+        "cargo-nextest-0.9.104-aarch64-unknown-linux-gnu.b2": 301,
+        "cargo-nextest-0.9.104-aarch64-unknown-linux-gnu.sha256": 300,
+        "cargo-nextest-0.9.104-aarch64-unknown-linux-gnu.tar.gz": 21578,
+        "cargo-nextest-0.9.104-i686-pc-windows-msvc.b2": 300,
+        "cargo-nextest-0.9.104-i686-pc-windows-msvc.sha256": 298,
+        "cargo-nextest-0.9.104-i686-pc-windows-msvc.tar.gz": 10,
+        "cargo-nextest-0.9.104-i686-pc-windows-msvc.zip": 171,
+        "cargo-nextest-0.9.104-universal-apple-darwin.b2": 300,
+        "cargo-nextest-0.9.104-universal-apple-darwin.sha256": 300,
+        "cargo-nextest-0.9.104-universal-apple-darwin.tar.gz": 46943,
+        "cargo-nextest-0.9.104-x86_64-pc-windows-msvc.b2": 300,
+        "cargo-nextest-0.9.104-x86_64-pc-windows-msvc.sha256": 300,
+        "cargo-nextest-0.9.104-x86_64-pc-windows-msvc.tar.gz": 65901,
+        "cargo-nextest-0.9.104-x86_64-pc-windows-msvc.zip": 7239,
+        "cargo-nextest-0.9.104-x86_64-unknown-freebsd.b2": 300,
+        "cargo-nextest-0.9.104-x86_64-unknown-freebsd.sha256": 298,
+        "cargo-nextest-0.9.104-x86_64-unknown-freebsd.tar.gz": 1295,
+        "cargo-nextest-0.9.104-x86_64-unknown-illumos.b2": 300,
+        "cargo-nextest-0.9.104-x86_64-unknown-illumos.sha256": 298,
+        "cargo-nextest-0.9.104-x86_64-unknown-illumos.tar.gz": 105,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-gnu.b2": 336,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-gnu.sha256": 298,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-gnu.tar.gz": 269099,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-musl.b2": 302,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-musl.sha256": 338,
+        "cargo-nextest-0.9.104-x86_64-unknown-linux-musl.tar.gz": 4311
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.105",
+      "assets": {
+        "cargo-nextest-0.9.105-aarch64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.105-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.105-aarch64-pc-windows-msvc.tar.gz": 16,
+        "cargo-nextest-0.9.105-aarch64-pc-windows-msvc.zip": 84,
+        "cargo-nextest-0.9.105-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.105-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.105-aarch64-unknown-linux-gnu.tar.gz": 11154,
+        "cargo-nextest-0.9.105-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.105-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.105-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.105-i686-pc-windows-msvc.zip": 133,
+        "cargo-nextest-0.9.105-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.105-universal-apple-darwin.sha256": 3,
+        "cargo-nextest-0.9.105-universal-apple-darwin.tar.gz": 18609,
+        "cargo-nextest-0.9.105-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.105-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.105-x86_64-pc-windows-msvc.tar.gz": 24220,
+        "cargo-nextest-0.9.105-x86_64-pc-windows-msvc.zip": 3706,
+        "cargo-nextest-0.9.105-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.105-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.105-x86_64-unknown-freebsd.tar.gz": 801,
+        "cargo-nextest-0.9.105-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.105-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.105-x86_64-unknown-illumos.tar.gz": 72,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-gnu.b2": 16,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-gnu.tar.gz": 119053,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-musl.sha256": 58,
+        "cargo-nextest-0.9.105-x86_64-unknown-linux-musl.tar.gz": 1687
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.106",
+      "assets": {
+        "cargo-nextest-0.9.106-aarch64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.106-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.106-aarch64-pc-windows-msvc.tar.gz": 17,
+        "cargo-nextest-0.9.106-aarch64-pc-windows-msvc.zip": 67,
+        "cargo-nextest-0.9.106-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.106-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.106-aarch64-unknown-linux-gnu.tar.gz": 7070,
+        "cargo-nextest-0.9.106-i686-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.106-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.106-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.106-i686-pc-windows-msvc.zip": 106,
+        "cargo-nextest-0.9.106-universal-apple-darwin.b2": 0,
+        "cargo-nextest-0.9.106-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.106-universal-apple-darwin.tar.gz": 15050,
+        "cargo-nextest-0.9.106-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.106-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.106-x86_64-pc-windows-msvc.tar.gz": 16330,
+        "cargo-nextest-0.9.106-x86_64-pc-windows-msvc.zip": 3756,
+        "cargo-nextest-0.9.106-x86_64-unknown-freebsd.b2": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-freebsd.tar.gz": 597,
+        "cargo-nextest-0.9.106-x86_64-unknown-illumos.b2": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-illumos.tar.gz": 101,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-gnu.b2": 8,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-gnu.tar.gz": 98291,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-musl.b2": 0,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-musl.sha256": 52,
+        "cargo-nextest-0.9.106-x86_64-unknown-linux-musl.tar.gz": 1259
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.107",
+      "assets": {
+        "cargo-nextest-0.9.107-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.107-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.107-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.107-x86_64-unknown-linux-musl.b2": 0,
+        "cargo-nextest-0.9.107-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.107-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.108",
+      "assets": {
+        "cargo-nextest-0.9.108-aarch64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.108-aarch64-pc-windows-msvc.tar.gz": 11,
+        "cargo-nextest-0.9.108-aarch64-pc-windows-msvc.zip": 78,
+        "cargo-nextest-0.9.108-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.108-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.108-aarch64-unknown-linux-gnu.tar.gz": 7406,
+        "cargo-nextest-0.9.108-i686-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.108-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.108-i686-pc-windows-msvc.zip": 91,
+        "cargo-nextest-0.9.108-universal-apple-darwin.b2": 0,
+        "cargo-nextest-0.9.108-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.108-universal-apple-darwin.tar.gz": 14968,
+        "cargo-nextest-0.9.108-x86_64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.108-x86_64-pc-windows-msvc.tar.gz": 18526,
+        "cargo-nextest-0.9.108-x86_64-pc-windows-msvc.zip": 3430,
+        "cargo-nextest-0.9.108-x86_64-unknown-freebsd.b2": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-freebsd.tar.gz": 907,
+        "cargo-nextest-0.9.108-x86_64-unknown-illumos.b2": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-illumos.tar.gz": 285,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-gnu.b2": 10,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-gnu.tar.gz": 93027,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-musl.b2": 0,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-musl.sha256": 41,
+        "cargo-nextest-0.9.108-x86_64-unknown-linux-musl.tar.gz": 2208
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.108-b.1",
+      "assets": {
+        "cargo-nextest-0.9.108-b.1-aarch64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-b.1-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-aarch64-pc-windows-msvc.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-aarch64-pc-windows-msvc.zip": 1,
+        "cargo-nextest-0.9.108-b.1-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.108-b.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-aarch64-unknown-linux-gnu.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-i686-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-b.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-i686-pc-windows-msvc.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-i686-pc-windows-msvc.zip": 1,
+        "cargo-nextest-0.9.108-b.1-universal-apple-darwin.b2": 0,
+        "cargo-nextest-0.9.108-b.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-universal-apple-darwin.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-x86_64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-pc-windows-msvc.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-x86_64-pc-windows-msvc.zip": 1,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-freebsd.b2": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-freebsd.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-illumos.b2": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-illumos.tar.gz": 1,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-gnu.tar.gz": 5,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-musl.b2": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.108-b.1-x86_64-unknown-linux-musl.tar.gz": 1
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.109",
+      "assets": {
+        "cargo-nextest-0.9.109-aarch64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.109-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.109-aarch64-pc-windows-msvc.tar.gz": 1,
+        "cargo-nextest-0.9.109-aarch64-pc-windows-msvc.zip": 48,
+        "cargo-nextest-0.9.109-aarch64-unknown-linux-gnu.b2": 0,
+        "cargo-nextest-0.9.109-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.109-aarch64-unknown-linux-gnu.tar.gz": 1435,
+        "cargo-nextest-0.9.109-i686-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.109-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.109-i686-pc-windows-msvc.tar.gz": 1,
+        "cargo-nextest-0.9.109-i686-pc-windows-msvc.zip": 48,
+        "cargo-nextest-0.9.109-universal-apple-darwin.b2": 0,
+        "cargo-nextest-0.9.109-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.109-universal-apple-darwin.tar.gz": 3673,
+        "cargo-nextest-0.9.109-x86_64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.109-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.109-x86_64-pc-windows-msvc.tar.gz": 3959,
+        "cargo-nextest-0.9.109-x86_64-pc-windows-msvc.zip": 993,
+        "cargo-nextest-0.9.109-x86_64-unknown-freebsd.b2": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-freebsd.tar.gz": 119,
+        "cargo-nextest-0.9.109-x86_64-unknown-illumos.b2": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-illumos.tar.gz": 50,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-gnu.tar.gz": 22932,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-musl.b2": 0,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-musl.sha256": 9,
+        "cargo-nextest-0.9.109-x86_64-unknown-linux-musl.tar.gz": 384
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.11",
+      "assets": {
+        "cargo-nextest-0.9.11-universal-apple-darwin.tar.gz": 357,
+        "cargo-nextest-0.9.11-x86_64-pc-windows-msvc.tar.gz": 456,
+        "cargo-nextest-0.9.11-x86_64-pc-windows-msvc.zip": 122,
+        "cargo-nextest-0.9.11-x86_64-unknown-linux-gnu.tar.gz": 3259
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.110",
+      "assets": {
+        "cargo-nextest-0.9.110-aarch64-pc-windows-msvc.b2": 6,
+        "cargo-nextest-0.9.110-aarch64-pc-windows-msvc.sha256": 5,
+        "cargo-nextest-0.9.110-aarch64-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.110-aarch64-pc-windows-msvc.zip": 41,
+        "cargo-nextest-0.9.110-aarch64-unknown-linux-gnu.b2": 6,
+        "cargo-nextest-0.9.110-aarch64-unknown-linux-gnu.sha256": 27,
+        "cargo-nextest-0.9.110-aarch64-unknown-linux-gnu.tar.gz": 3237,
+        "cargo-nextest-0.9.110-i686-pc-windows-msvc.b2": 6,
+        "cargo-nextest-0.9.110-i686-pc-windows-msvc.sha256": 5,
+        "cargo-nextest-0.9.110-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.110-i686-pc-windows-msvc.zip": 57,
+        "cargo-nextest-0.9.110-universal-apple-darwin.b2": 7,
+        "cargo-nextest-0.9.110-universal-apple-darwin.sha256": 9,
+        "cargo-nextest-0.9.110-universal-apple-darwin.tar.gz": 7870,
+        "cargo-nextest-0.9.110-x86_64-pc-windows-msvc.b2": 6,
+        "cargo-nextest-0.9.110-x86_64-pc-windows-msvc.sha256": 8,
+        "cargo-nextest-0.9.110-x86_64-pc-windows-msvc.tar.gz": 9824,
+        "cargo-nextest-0.9.110-x86_64-pc-windows-msvc.zip": 1362,
+        "cargo-nextest-0.9.110-x86_64-unknown-freebsd.b2": 6,
+        "cargo-nextest-0.9.110-x86_64-unknown-freebsd.sha256": 5,
+        "cargo-nextest-0.9.110-x86_64-unknown-freebsd.tar.gz": 267,
+        "cargo-nextest-0.9.110-x86_64-unknown-illumos.b2": 6,
+        "cargo-nextest-0.9.110-x86_64-unknown-illumos.sha256": 5,
+        "cargo-nextest-0.9.110-x86_64-unknown-illumos.tar.gz": 452,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-gnu.b2": 16,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-gnu.sha256": 9,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-gnu.tar.gz": 45144,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-musl.b2": 6,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-musl.sha256": 26,
+        "cargo-nextest-0.9.110-x86_64-unknown-linux-musl.tar.gz": 509
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.111",
+      "assets": {
+        "cargo-nextest-0.9.111-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.111-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.111-aarch64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.111-aarch64-pc-windows-msvc.zip": 37,
+        "cargo-nextest-0.9.111-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.111-aarch64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.111-aarch64-unknown-linux-gnu.tar.gz": 12562,
+        "cargo-nextest-0.9.111-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.111-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.111-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.111-i686-pc-windows-msvc.zip": 60,
+        "cargo-nextest-0.9.111-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.111-universal-apple-darwin.sha256": 3,
+        "cargo-nextest-0.9.111-universal-apple-darwin.tar.gz": 24271,
+        "cargo-nextest-0.9.111-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.111-x86_64-pc-windows-msvc.sha256": 4,
+        "cargo-nextest-0.9.111-x86_64-pc-windows-msvc.tar.gz": 32017,
+        "cargo-nextest-0.9.111-x86_64-pc-windows-msvc.zip": 3342,
+        "cargo-nextest-0.9.111-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.111-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.111-x86_64-unknown-freebsd.tar.gz": 1492,
+        "cargo-nextest-0.9.111-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.111-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.111-x86_64-unknown-illumos.tar.gz": 129,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-gnu.b2": 26,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-gnu.tar.gz": 128160,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-musl.sha256": 62,
+        "cargo-nextest-0.9.111-x86_64-unknown-linux-musl.tar.gz": 2268
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.113",
+      "assets": {
+        "cargo-nextest-0.9.113-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-aarch64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.113-aarch64-pc-windows-msvc.tar.gz": 62,
+        "cargo-nextest-0.9.113-aarch64-pc-windows-msvc.zip": 18,
+        "cargo-nextest-0.9.113-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.113-aarch64-unknown-linux-gnu.sha256": 3,
+        "cargo-nextest-0.9.113-aarch64-unknown-linux-gnu.tar.gz": 2663,
+        "cargo-nextest-0.9.113-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-i686-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.113-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.113-i686-pc-windows-msvc.zip": 20,
+        "cargo-nextest-0.9.113-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.113-universal-apple-darwin.sha256": 4,
+        "cargo-nextest-0.9.113-universal-apple-darwin.tar.gz": 6259,
+        "cargo-nextest-0.9.113-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-x86_64-pc-windows-msvc.sha256": 4,
+        "cargo-nextest-0.9.113-x86_64-pc-windows-msvc.tar.gz": 6553,
+        "cargo-nextest-0.9.113-x86_64-pc-windows-msvc.zip": 1346,
+        "cargo-nextest-0.9.113-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.113-x86_64-unknown-freebsd.sha256": 2,
+        "cargo-nextest-0.9.113-x86_64-unknown-freebsd.tar.gz": 182,
+        "cargo-nextest-0.9.113-x86_64-unknown-illumos.b2": 3,
+        "cargo-nextest-0.9.113-x86_64-unknown-illumos.sha256": 2,
+        "cargo-nextest-0.9.113-x86_64-unknown-illumos.tar.gz": 47,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-gnu.b2": 5,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-gnu.tar.gz": 38431,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-musl.sha256": 17,
+        "cargo-nextest-0.9.113-x86_64-unknown-linux-musl.tar.gz": 701
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.113-b.1",
+      "assets": {
+        "cargo-nextest-0.9.113-b.1-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-b.1-aarch64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-aarch64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.113-b.1-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.113-b.1-aarch64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-b.1-i686-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.113-b.1-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.113-b.1-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-universal-apple-darwin.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-freebsd.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-illumos.b2": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-illumos.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-musl.sha256": 2,
+        "cargo-nextest-0.9.113-b.1-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.114",
+      "assets": {
+        "cargo-nextest-0.9.114-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.114-aarch64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.114-aarch64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.114-aarch64-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.114-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.114-aarch64-unknown-linux-gnu.sha256": 3,
+        "cargo-nextest-0.9.114-aarch64-unknown-linux-gnu.tar.gz": 396,
+        "cargo-nextest-0.9.114-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.114-i686-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.114-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.114-i686-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.114-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.114-universal-apple-darwin.sha256": 4,
+        "cargo-nextest-0.9.114-universal-apple-darwin.tar.gz": 659,
+        "cargo-nextest-0.9.114-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.114-x86_64-pc-windows-msvc.sha256": 4,
+        "cargo-nextest-0.9.114-x86_64-pc-windows-msvc.tar.gz": 401,
+        "cargo-nextest-0.9.114-x86_64-pc-windows-msvc.zip": 642,
+        "cargo-nextest-0.9.114-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.114-x86_64-unknown-freebsd.sha256": 2,
+        "cargo-nextest-0.9.114-x86_64-unknown-freebsd.tar.gz": 91,
+        "cargo-nextest-0.9.114-x86_64-unknown-illumos.b2": 3,
+        "cargo-nextest-0.9.114-x86_64-unknown-illumos.sha256": 2,
+        "cargo-nextest-0.9.114-x86_64-unknown-illumos.tar.gz": 12,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-gnu.b2": 5,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-gnu.tar.gz": 5428,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-musl.sha256": 9,
+        "cargo-nextest-0.9.114-x86_64-unknown-linux-musl.tar.gz": 160
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.12",
+      "assets": {
+        "cargo-nextest-0.9.12-universal-apple-darwin.tar.gz": 381,
+        "cargo-nextest-0.9.12-x86_64-pc-windows-msvc.tar.gz": 290,
+        "cargo-nextest-0.9.12-x86_64-pc-windows-msvc.zip": 43,
+        "cargo-nextest-0.9.12-x86_64-unknown-linux-gnu.tar.gz": 7170
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.13",
+      "assets": {
+        "cargo-nextest-0.9.13-universal-apple-darwin.tar.gz": 75,
+        "cargo-nextest-0.9.13-x86_64-pc-windows-msvc.tar.gz": 69,
+        "cargo-nextest-0.9.13-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.13-x86_64-unknown-linux-gnu.tar.gz": 477
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.14",
+      "assets": {
+        "cargo-nextest-0.9.14-universal-apple-darwin.tar.gz": 1752,
+        "cargo-nextest-0.9.14-x86_64-pc-windows-msvc.tar.gz": 1626,
+        "cargo-nextest-0.9.14-x86_64-pc-windows-msvc.zip": 51,
+        "cargo-nextest-0.9.14-x86_64-unknown-linux-gnu.tar.gz": 13049
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.15",
+      "assets": {
+        "cargo-nextest-0.9.15-universal-apple-darwin.tar.gz": 99,
+        "cargo-nextest-0.9.15-x86_64-pc-windows-msvc.tar.gz": 79,
+        "cargo-nextest-0.9.15-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.15-x86_64-unknown-linux-gnu.tar.gz": 894
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.16",
+      "assets": {
+        "cargo-nextest-0.9.16-universal-apple-darwin.tar.gz": 148,
+        "cargo-nextest-0.9.16-x86_64-pc-windows-msvc.tar.gz": 177,
+        "cargo-nextest-0.9.16-x86_64-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.16-x86_64-unknown-linux-gnu.tar.gz": 1597
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.17",
+      "assets": {
+        "cargo-nextest-0.9.17-universal-apple-darwin.tar.gz": 68,
+        "cargo-nextest-0.9.17-x86_64-pc-windows-msvc.tar.gz": 67,
+        "cargo-nextest-0.9.17-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.17-x86_64-unknown-linux-gnu.tar.gz": 570
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.18",
+      "assets": {
+        "cargo-nextest-0.9.18-universal-apple-darwin.tar.gz": 177,
+        "cargo-nextest-0.9.18-x86_64-pc-windows-msvc.tar.gz": 199,
+        "cargo-nextest-0.9.18-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.18-x86_64-unknown-linux-gnu.tar.gz": 1570
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.19",
+      "assets": {
+        "cargo-nextest-0.9.19-universal-apple-darwin.tar.gz": 16,
+        "cargo-nextest-0.9.19-x86_64-pc-windows-msvc.tar.gz": 14,
+        "cargo-nextest-0.9.19-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.19-x86_64-unknown-linux-gnu.tar.gz": 41
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.19-b.1",
+      "assets": {
+        "cargo-nextest-0.9.19-b.1-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.19-b.1-x86_64-pc-windows-msvc.tar.gz": 10,
+        "cargo-nextest-0.9.19-b.1-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.19-b.1-x86_64-unknown-linux-gnu.tar.gz": 13
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.19-b.2",
+      "assets": {
+        "cargo-nextest-0.9.19-b.2-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.19-b.2-x86_64-pc-windows-msvc.tar.gz": 12,
+        "cargo-nextest-0.9.19-b.2-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.19-b.2-x86_64-unknown-linux-gnu.tar.gz": 10
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.20",
+      "assets": {
+        "cargo-nextest-0.9.20-universal-apple-darwin.tar.gz": 109,
+        "cargo-nextest-0.9.20-x86_64-pc-windows-msvc.tar.gz": 132,
+        "cargo-nextest-0.9.20-x86_64-pc-windows-msvc.zip": 10,
+        "cargo-nextest-0.9.20-x86_64-unknown-linux-gnu.tar.gz": 1828
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.21",
+      "assets": {
+        "cargo-nextest-0.9.21-universal-apple-darwin.tar.gz": 250,
+        "cargo-nextest-0.9.21-x86_64-pc-windows-msvc.tar.gz": 234,
+        "cargo-nextest-0.9.21-x86_64-pc-windows-msvc.zip": 15,
+        "cargo-nextest-0.9.21-x86_64-unknown-linux-gnu.tar.gz": 1101
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.22",
+      "assets": {
+        "cargo-nextest-0.9.22-universal-apple-darwin.tar.gz": 238,
+        "cargo-nextest-0.9.22-x86_64-pc-windows-msvc.tar.gz": 191,
+        "cargo-nextest-0.9.22-x86_64-pc-windows-msvc.zip": 22,
+        "cargo-nextest-0.9.22-x86_64-unknown-linux-gnu.tar.gz": 1978
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.23",
+      "assets": {
+        "cargo-nextest-0.9.23-universal-apple-darwin.tar.gz": 394,
+        "cargo-nextest-0.9.23-x86_64-pc-windows-msvc.tar.gz": 445,
+        "cargo-nextest-0.9.23-x86_64-pc-windows-msvc.zip": 25,
+        "cargo-nextest-0.9.23-x86_64-unknown-linux-gnu.tar.gz": 2799
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.24",
+      "assets": {
+        "cargo-nextest-0.9.24-universal-apple-darwin.tar.gz": 673,
+        "cargo-nextest-0.9.24-x86_64-pc-windows-msvc.tar.gz": 569,
+        "cargo-nextest-0.9.24-x86_64-pc-windows-msvc.zip": 54,
+        "cargo-nextest-0.9.24-x86_64-unknown-linux-gnu.tar.gz": 5508
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.25",
+      "assets": {
+        "cargo-nextest-0.9.25-universal-apple-darwin.tar.gz": 94,
+        "cargo-nextest-0.9.25-x86_64-pc-windows-msvc.tar.gz": 60,
+        "cargo-nextest-0.9.25-x86_64-pc-windows-msvc.zip": 13,
+        "cargo-nextest-0.9.25-x86_64-unknown-linux-gnu.tar.gz": 642
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.26",
+      "assets": {
+        "cargo-nextest-0.9.26-universal-apple-darwin.tar.gz": 881,
+        "cargo-nextest-0.9.26-x86_64-pc-windows-msvc.tar.gz": 563,
+        "cargo-nextest-0.9.26-x86_64-pc-windows-msvc.zip": 46,
+        "cargo-nextest-0.9.26-x86_64-unknown-linux-gnu.tar.gz": 4631
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.27",
+      "assets": {
+        "cargo-nextest-0.9.27-universal-apple-darwin.tar.gz": 56,
+        "cargo-nextest-0.9.27-x86_64-pc-windows-msvc.tar.gz": 42,
+        "cargo-nextest-0.9.27-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.27-x86_64-unknown-linux-gnu.tar.gz": 150
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.28",
+      "assets": {
+        "cargo-nextest-0.9.28-universal-apple-darwin.tar.gz": 244,
+        "cargo-nextest-0.9.28-x86_64-pc-windows-msvc.tar.gz": 221,
+        "cargo-nextest-0.9.28-x86_64-pc-windows-msvc.zip": 14,
+        "cargo-nextest-0.9.28-x86_64-unknown-linux-gnu.tar.gz": 919
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.29",
+      "assets": {
+        "cargo-nextest-0.9.29-aarch64-unknown-linux-gnu.tar.gz": 26,
+        "cargo-nextest-0.9.29-universal-apple-darwin.tar.gz": 227,
+        "cargo-nextest-0.9.29-x86_64-pc-windows-msvc.tar.gz": 140,
+        "cargo-nextest-0.9.29-x86_64-pc-windows-msvc.zip": 13,
+        "cargo-nextest-0.9.29-x86_64-unknown-linux-gnu.tar.gz": 523,
+        "cargo-nextest-0.9.29-x86_64-unknown-linux-musl.tar.gz": 359
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.29-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.29-rc.1-aarch64-unknown-linux-gnu.tar.gz": 10,
+        "cargo-nextest-0.9.29-rc.1-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.29-rc.1-x86_64-pc-windows-msvc.tar.gz": 10,
+        "cargo-nextest-0.9.29-rc.1-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.29-rc.1-x86_64-unknown-linux-gnu.tar.gz": 10,
+        "cargo-nextest-0.9.29-rc.1-x86_64-unknown-linux-musl.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.30",
+      "assets": {
+        "cargo-nextest-0.9.30-aarch64-unknown-linux-gnu.tar.gz": 12,
+        "cargo-nextest-0.9.30-universal-apple-darwin.tar.gz": 386,
+        "cargo-nextest-0.9.30-x86_64-pc-windows-msvc.tar.gz": 230,
+        "cargo-nextest-0.9.30-x86_64-pc-windows-msvc.zip": 17,
+        "cargo-nextest-0.9.30-x86_64-unknown-linux-gnu.tar.gz": 7989,
+        "cargo-nextest-0.9.30-x86_64-unknown-linux-musl.tar.gz": 142
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.30-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.30-rc.1-universal-apple-darwin.tar.gz": 11
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.30-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.30-rc.2-universal-apple-darwin.tar.gz": 10,
+        "cargo-nextest-0.9.30-rc.2-x86_64-unknown-linux-gnu.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.30-rc.3",
+      "assets": {
+        "cargo-nextest-0.9.30-rc.3-aarch64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.30-rc.3-universal-apple-darwin.tar.gz": 9,
+        "cargo-nextest-0.9.30-rc.3-x86_64-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.30-rc.3-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.30-rc.3-x86_64-unknown-linux-gnu.tar.gz": 9,
+        "cargo-nextest-0.9.30-rc.3-x86_64-unknown-linux-musl.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.31",
+      "assets": {
+        "cargo-nextest-0.9.31-aarch64-unknown-linux-gnu.tar.gz": 11,
+        "cargo-nextest-0.9.31-universal-apple-darwin.tar.gz": 428,
+        "cargo-nextest-0.9.31-x86_64-pc-windows-msvc.tar.gz": 275,
+        "cargo-nextest-0.9.31-x86_64-pc-windows-msvc.zip": 28,
+        "cargo-nextest-0.9.31-x86_64-unknown-linux-gnu.tar.gz": 2134,
+        "cargo-nextest-0.9.31-x86_64-unknown-linux-musl.tar.gz": 114
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.32",
+      "assets": {
+        "cargo-nextest-0.9.32-aarch64-unknown-linux-gnu.tar.gz": 12,
+        "cargo-nextest-0.9.32-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.32-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.32-universal-apple-darwin.tar.gz": 92,
+        "cargo-nextest-0.9.32-x86_64-pc-windows-msvc.tar.gz": 93,
+        "cargo-nextest-0.9.32-x86_64-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.32-x86_64-unknown-linux-gnu.tar.gz": 371,
+        "cargo-nextest-0.9.32-x86_64-unknown-linux-musl.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.33",
+      "assets": {
+        "cargo-nextest-0.9.33-aarch64-unknown-linux-gnu.tar.gz": 55,
+        "cargo-nextest-0.9.33-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.33-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.33-universal-apple-darwin.tar.gz": 1497,
+        "cargo-nextest-0.9.33-x86_64-pc-windows-msvc.tar.gz": 968,
+        "cargo-nextest-0.9.33-x86_64-pc-windows-msvc.zip": 54,
+        "cargo-nextest-0.9.33-x86_64-unknown-linux-gnu.tar.gz": 9321,
+        "cargo-nextest-0.9.33-x86_64-unknown-linux-musl.tar.gz": 360
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.34",
+      "assets": {
+        "cargo-nextest-0.9.34-aarch64-unknown-linux-gnu.tar.gz": 17,
+        "cargo-nextest-0.9.34-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.34-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.34-universal-apple-darwin.tar.gz": 570,
+        "cargo-nextest-0.9.34-x86_64-pc-windows-msvc.tar.gz": 712,
+        "cargo-nextest-0.9.34-x86_64-pc-windows-msvc.zip": 24,
+        "cargo-nextest-0.9.34-x86_64-unknown-linux-gnu.tar.gz": 3644,
+        "cargo-nextest-0.9.34-x86_64-unknown-linux-musl.tar.gz": 122
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.35",
+      "assets": {
+        "cargo-nextest-0.9.35-aarch64-unknown-linux-gnu.tar.gz": 132,
+        "cargo-nextest-0.9.35-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.35-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.35-universal-apple-darwin.tar.gz": 2948,
+        "cargo-nextest-0.9.35-x86_64-pc-windows-msvc.tar.gz": 2923,
+        "cargo-nextest-0.9.35-x86_64-pc-windows-msvc.zip": 107,
+        "cargo-nextest-0.9.35-x86_64-unknown-linux-gnu.tar.gz": 18177,
+        "cargo-nextest-0.9.35-x86_64-unknown-linux-musl.tar.gz": 251
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.36",
+      "assets": {
+        "cargo-nextest-0.9.36-aarch64-unknown-linux-gnu.tar.gz": 221,
+        "cargo-nextest-0.9.36-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.36-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.36-universal-apple-darwin.tar.gz": 5097,
+        "cargo-nextest-0.9.36-x86_64-pc-windows-msvc.tar.gz": 3753,
+        "cargo-nextest-0.9.36-x86_64-pc-windows-msvc.zip": 579,
+        "cargo-nextest-0.9.36-x86_64-unknown-linux-gnu.tar.gz": 25016,
+        "cargo-nextest-0.9.36-x86_64-unknown-linux-musl.tar.gz": 24154
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.37",
+      "assets": {
+        "cargo-nextest-0.9.37-aarch64-unknown-linux-gnu.tar.gz": 59,
+        "cargo-nextest-0.9.37-i686-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.37-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.37-universal-apple-darwin.tar.gz": 838,
+        "cargo-nextest-0.9.37-x86_64-pc-windows-msvc.tar.gz": 772,
+        "cargo-nextest-0.9.37-x86_64-pc-windows-msvc.zip": 46,
+        "cargo-nextest-0.9.37-x86_64-unknown-linux-gnu.tar.gz": 60172,
+        "cargo-nextest-0.9.37-x86_64-unknown-linux-musl.tar.gz": 43438
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.38",
+      "assets": {
+        "cargo-nextest-0.9.38-aarch64-unknown-linux-gnu.tar.gz": 101,
+        "cargo-nextest-0.9.38-i686-pc-windows-msvc.tar.gz": 1558,
+        "cargo-nextest-0.9.38-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.38-universal-apple-darwin.tar.gz": 3065,
+        "cargo-nextest-0.9.38-x86_64-pc-windows-msvc.tar.gz": 3153,
+        "cargo-nextest-0.9.38-x86_64-pc-windows-msvc.zip": 57,
+        "cargo-nextest-0.9.38-x86_64-unknown-linux-gnu.tar.gz": 9550,
+        "cargo-nextest-0.9.38-x86_64-unknown-linux-musl.tar.gz": 2005
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.39",
+      "assets": {
+        "cargo-nextest-0.9.39-aarch64-unknown-linux-gnu.tar.gz": 137,
+        "cargo-nextest-0.9.39-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.39-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.39-universal-apple-darwin.tar.gz": 2432,
+        "cargo-nextest-0.9.39-x86_64-pc-windows-msvc.tar.gz": 1857,
+        "cargo-nextest-0.9.39-x86_64-pc-windows-msvc.zip": 73,
+        "cargo-nextest-0.9.39-x86_64-unknown-linux-gnu.tar.gz": 10609,
+        "cargo-nextest-0.9.39-x86_64-unknown-linux-musl.tar.gz": 551
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.4",
+      "assets": {
+        "cargo-nextest-0.9.4-universal-apple-darwin.tar.gz": 93,
+        "cargo-nextest-0.9.4-x86_64-pc-windows-msvc.tar.gz": 68,
+        "cargo-nextest-0.9.4-x86_64-pc-windows-msvc.zip": 34,
+        "cargo-nextest-0.9.4-x86_64-unknown-linux-gnu.tar.gz": 339
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.4-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.4-rc.1-universal-apple-darwin.tar.gz": 7,
+        "cargo-nextest-0.9.4-rc.1-x86_64-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.4-rc.1-x86_64-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.4-rc.1-x86_64-unknown-linux-gnu.tar.gz": 12
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.4-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.4-rc.2-universal-apple-darwin.tar.gz": 7,
+        "cargo-nextest-0.9.4-rc.2-x86_64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.4-rc.2-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.4-rc.2-x86_64-unknown-linux-gnu.tar.gz": 7
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.4-rc.3",
+      "assets": {
+        "cargo-nextest-0.9.4-rc.3-universal-apple-darwin.tar.gz": 9,
+        "cargo-nextest-0.9.4-rc.3-x86_64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.4-rc.3-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.4-rc.3-x86_64-unknown-linux-gnu.tar.gz": 7
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.40",
+      "assets": {
+        "cargo-nextest-0.9.40-aarch64-unknown-linux-gnu.tar.gz": 113,
+        "cargo-nextest-0.9.40-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.40-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.40-universal-apple-darwin.tar.gz": 1732,
+        "cargo-nextest-0.9.40-x86_64-pc-windows-msvc.tar.gz": 1496,
+        "cargo-nextest-0.9.40-x86_64-pc-windows-msvc.zip": 39,
+        "cargo-nextest-0.9.40-x86_64-unknown-linux-gnu.tar.gz": 6702,
+        "cargo-nextest-0.9.40-x86_64-unknown-linux-musl.tar.gz": 1333
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.41",
+      "assets": {
+        "cargo-nextest-0.9.41-universal-apple-darwin.tar.gz": 73
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.41-a.4",
+      "assets": {
+        "cargo-nextest-0.9.41-a.4-universal-apple-darwin.tar.gz": 10
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.41-a.6",
+      "assets": {
+        "cargo-nextest-0.9.41-a.6-aarch64-unknown-linux-gnu.tar.gz": 10,
+        "cargo-nextest-0.9.41-a.6-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.41-a.6-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.41-a.6-universal-apple-darwin.tar.gz": 11,
+        "cargo-nextest-0.9.41-a.6-x86_64-pc-windows-msvc.tar.gz": 11,
+        "cargo-nextest-0.9.41-a.6-x86_64-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.41-a.6-x86_64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.41-a.6-x86_64-unknown-linux-musl.tar.gz": 10
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.42",
+      "assets": {
+        "cargo-nextest-0.9.42-aarch64-unknown-linux-gnu.tar.gz": 43,
+        "cargo-nextest-0.9.42-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.42-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.42-universal-apple-darwin.tar.gz": 719,
+        "cargo-nextest-0.9.42-x86_64-pc-windows-msvc.tar.gz": 781,
+        "cargo-nextest-0.9.42-x86_64-pc-windows-msvc.zip": 24,
+        "cargo-nextest-0.9.42-x86_64-unknown-linux-gnu.tar.gz": 5015,
+        "cargo-nextest-0.9.42-x86_64-unknown-linux-musl.tar.gz": 646
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.43",
+      "assets": {
+        "cargo-nextest-0.9.43-aarch64-unknown-linux-gnu.tar.gz": 314,
+        "cargo-nextest-0.9.43-i686-pc-windows-msvc.tar.gz": 1639,
+        "cargo-nextest-0.9.43-i686-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.43-universal-apple-darwin.tar.gz": 5947,
+        "cargo-nextest-0.9.43-x86_64-pc-windows-msvc.tar.gz": 5394,
+        "cargo-nextest-0.9.43-x86_64-pc-windows-msvc.zip": 113,
+        "cargo-nextest-0.9.43-x86_64-unknown-linux-gnu.tar.gz": 20000,
+        "cargo-nextest-0.9.43-x86_64-unknown-linux-musl.tar.gz": 2408
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.43-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.43-rc.1-aarch64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.1-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.43-rc.1-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.43-rc.1-universal-apple-darwin.tar.gz": 10,
+        "cargo-nextest-0.9.43-rc.1-x86_64-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.43-rc.1-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.43-rc.1-x86_64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.1-x86_64-unknown-linux-musl.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.43-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.43-rc.2-aarch64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.2-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.43-rc.2-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.43-rc.2-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.2-x86_64-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.2-x86_64-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.43-rc.2-x86_64-unknown-linux-gnu.tar.gz": 10,
+        "cargo-nextest-0.9.43-rc.2-x86_64-unknown-linux-musl.tar.gz": 11
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.43-rc.3",
+      "assets": {
+        "cargo-nextest-0.9.43-rc.3-aarch64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.3-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.43-rc.3-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.43-rc.3-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.3-x86_64-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.43-rc.3-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.43-rc.3-x86_64-unknown-linux-gnu.tar.gz": 9,
+        "cargo-nextest-0.9.43-rc.3-x86_64-unknown-linux-musl.tar.gz": 11
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.44",
+      "assets": {
+        "cargo-nextest-0.9.44-aarch64-unknown-linux-gnu.tar.gz": 197,
+        "cargo-nextest-0.9.44-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.44-i686-pc-windows-msvc.zip": 15,
+        "cargo-nextest-0.9.44-universal-apple-darwin.tar.gz": 2476,
+        "cargo-nextest-0.9.44-x86_64-pc-windows-msvc.tar.gz": 2251,
+        "cargo-nextest-0.9.44-x86_64-pc-windows-msvc.zip": 64,
+        "cargo-nextest-0.9.44-x86_64-unknown-linux-gnu.tar.gz": 16355,
+        "cargo-nextest-0.9.44-x86_64-unknown-linux-musl.tar.gz": 518
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.45",
+      "assets": {
+        "cargo-nextest-0.9.45-aarch64-unknown-linux-gnu.tar.gz": 92,
+        "cargo-nextest-0.9.45-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.45-i686-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.45-universal-apple-darwin.tar.gz": 1719,
+        "cargo-nextest-0.9.45-x86_64-pc-windows-msvc.tar.gz": 1533,
+        "cargo-nextest-0.9.45-x86_64-pc-windows-msvc.zip": 41,
+        "cargo-nextest-0.9.45-x86_64-unknown-freebsd.tar.gz": 7,
+        "cargo-nextest-0.9.45-x86_64-unknown-illumos.tar.gz": 8,
+        "cargo-nextest-0.9.45-x86_64-unknown-linux-gnu.tar.gz": 7750,
+        "cargo-nextest-0.9.45-x86_64-unknown-linux-musl.tar.gz": 364
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.45-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.45-rc.1-aarch64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.45-rc.1-i686-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.45-rc.1-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.45-rc.1-universal-apple-darwin.tar.gz": 9,
+        "cargo-nextest-0.9.45-rc.1-x86_64-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.45-rc.1-x86_64-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.45-rc.1-x86_64-unknown-freebsd.tar.gz": 7,
+        "cargo-nextest-0.9.45-rc.1-x86_64-unknown-illumos.tar.gz": 23,
+        "cargo-nextest-0.9.45-rc.1-x86_64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.45-rc.1-x86_64-unknown-linux-musl.tar.gz": 8
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.46",
+      "assets": {
+        "cargo-nextest-0.9.46-i686-pc-windows-msvc.tar.gz": 66,
+        "cargo-nextest-0.9.46-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.46-universal-apple-darwin.tar.gz": 73
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.47",
+      "assets": {
+        "cargo-nextest-0.9.47-aarch64-unknown-linux-gnu.tar.gz": 643,
+        "cargo-nextest-0.9.47-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.47-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.47-universal-apple-darwin.tar.gz": 5479,
+        "cargo-nextest-0.9.47-x86_64-pc-windows-msvc.tar.gz": 4582,
+        "cargo-nextest-0.9.47-x86_64-pc-windows-msvc.zip": 151,
+        "cargo-nextest-0.9.47-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.47-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.47-x86_64-unknown-linux-gnu.tar.gz": 22776,
+        "cargo-nextest-0.9.47-x86_64-unknown-linux-musl.tar.gz": 1365
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.48",
+      "assets": {
+        "cargo-nextest-0.9.48-aarch64-unknown-linux-gnu.tar.gz": 167,
+        "cargo-nextest-0.9.48-i686-pc-windows-msvc.tar.gz": 4492,
+        "cargo-nextest-0.9.48-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.48-universal-apple-darwin.tar.gz": 8443,
+        "cargo-nextest-0.9.48-x86_64-pc-windows-msvc.tar.gz": 8088,
+        "cargo-nextest-0.9.48-x86_64-pc-windows-msvc.zip": 56,
+        "cargo-nextest-0.9.48-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.48-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.48-x86_64-unknown-linux-gnu.tar.gz": 16337,
+        "cargo-nextest-0.9.48-x86_64-unknown-linux-musl.tar.gz": 5603
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.49",
+      "assets": {
+        "cargo-nextest-0.9.49-aarch64-unknown-linux-gnu.tar.gz": 564,
+        "cargo-nextest-0.9.49-i686-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.49-i686-pc-windows-msvc.zip": 10,
+        "cargo-nextest-0.9.49-universal-apple-darwin.tar.gz": 16341,
+        "cargo-nextest-0.9.49-x86_64-pc-windows-msvc.tar.gz": 15006,
+        "cargo-nextest-0.9.49-x86_64-pc-windows-msvc.zip": 598,
+        "cargo-nextest-0.9.49-x86_64-unknown-freebsd.tar.gz": 9,
+        "cargo-nextest-0.9.49-x86_64-unknown-illumos.tar.gz": 9,
+        "cargo-nextest-0.9.49-x86_64-unknown-linux-gnu.tar.gz": 200162,
+        "cargo-nextest-0.9.49-x86_64-unknown-linux-musl.tar.gz": 13318
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.49-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.49-rc.2-aarch64-unknown-linux-gnu.tar.gz": 7,
+        "cargo-nextest-0.9.49-rc.2-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.49-rc.2-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.49-rc.2-x86_64-pc-windows-msvc.tar.gz": 8,
+        "cargo-nextest-0.9.49-rc.2-x86_64-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.49-rc.2-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.2-x86_64-unknown-illumos.tar.gz": 5,
+        "cargo-nextest-0.9.49-rc.2-x86_64-unknown-linux-musl.tar.gz": 8
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.49-rc.3",
+      "assets": {
+        "cargo-nextest-0.9.49-rc.3-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.49-rc.3-universal-apple-darwin.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.49-rc.3-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.5",
+      "assets": {
+        "cargo-nextest-0.9.5-universal-apple-darwin.tar.gz": 55,
+        "cargo-nextest-0.9.5-x86_64-pc-windows-msvc.tar.gz": 41,
+        "cargo-nextest-0.9.5-x86_64-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.5-x86_64-unknown-linux-gnu.tar.gz": 181
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.5-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.5-rc.1-universal-apple-darwin.tar.gz": 9,
+        "cargo-nextest-0.9.5-rc.1-x86_64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.5-rc.1-x86_64-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.5-rc.1-x86_64-unknown-linux-gnu.tar.gz": 8
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.5-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.5-rc.2-universal-apple-darwin.tar.gz": 9,
+        "cargo-nextest-0.9.5-rc.2-x86_64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.5-rc.2-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.5-rc.2-x86_64-unknown-linux-gnu.tar.gz": 8
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.50",
+      "assets": {
+        "cargo-nextest-0.9.50-aarch64-unknown-linux-gnu.tar.gz": 176,
+        "cargo-nextest-0.9.50-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.50-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.50-universal-apple-darwin.tar.gz": 1795,
+        "cargo-nextest-0.9.50-x86_64-pc-windows-msvc.tar.gz": 1860,
+        "cargo-nextest-0.9.50-x86_64-pc-windows-msvc.zip": 51,
+        "cargo-nextest-0.9.50-x86_64-unknown-freebsd.tar.gz": 7,
+        "cargo-nextest-0.9.50-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.50-x86_64-unknown-linux-gnu.tar.gz": 10318,
+        "cargo-nextest-0.9.50-x86_64-unknown-linux-musl.tar.gz": 217
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.51",
+      "assets": {
+        "cargo-nextest-0.9.51-aarch64-unknown-linux-gnu.tar.gz": 691,
+        "cargo-nextest-0.9.51-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.51-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.51-universal-apple-darwin.tar.gz": 14582,
+        "cargo-nextest-0.9.51-x86_64-pc-windows-msvc.tar.gz": 15016,
+        "cargo-nextest-0.9.51-x86_64-pc-windows-msvc.zip": 210,
+        "cargo-nextest-0.9.51-x86_64-unknown-freebsd.tar.gz": 378,
+        "cargo-nextest-0.9.51-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.51-x86_64-unknown-linux-gnu.tar.gz": 96391,
+        "cargo-nextest-0.9.51-x86_64-unknown-linux-musl.tar.gz": 1672
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.52",
+      "assets": {
+        "cargo-nextest-0.9.52-aarch64-unknown-linux-gnu.tar.gz": 139,
+        "cargo-nextest-0.9.52-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.52-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.52-universal-apple-darwin.tar.gz": 3497,
+        "cargo-nextest-0.9.52-x86_64-pc-windows-msvc.tar.gz": 3024,
+        "cargo-nextest-0.9.52-x86_64-pc-windows-msvc.zip": 314,
+        "cargo-nextest-0.9.52-x86_64-unknown-freebsd.tar.gz": 216,
+        "cargo-nextest-0.9.52-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.52-x86_64-unknown-linux-gnu.tar.gz": 21091,
+        "cargo-nextest-0.9.52-x86_64-unknown-linux-musl.tar.gz": 313
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.53",
+      "assets": {
+        "cargo-nextest-0.9.53-aarch64-unknown-linux-gnu.tar.gz": 1587,
+        "cargo-nextest-0.9.53-i686-pc-windows-msvc.tar.gz": 13544,
+        "cargo-nextest-0.9.53-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.53-universal-apple-darwin.tar.gz": 35125,
+        "cargo-nextest-0.9.53-x86_64-pc-windows-msvc.tar.gz": 29400,
+        "cargo-nextest-0.9.53-x86_64-pc-windows-msvc.zip": 507,
+        "cargo-nextest-0.9.53-x86_64-unknown-freebsd.tar.gz": 801,
+        "cargo-nextest-0.9.53-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.53-x86_64-unknown-linux-gnu.tar.gz": 243957,
+        "cargo-nextest-0.9.53-x86_64-unknown-linux-musl.tar.gz": 15701
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.54",
+      "assets": {
+        "cargo-nextest-0.9.54-aarch64-unknown-linux-gnu.tar.gz": 1954,
+        "cargo-nextest-0.9.54-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.54-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.54-universal-apple-darwin.tar.gz": 21777,
+        "cargo-nextest-0.9.54-x86_64-pc-windows-msvc.tar.gz": 18793,
+        "cargo-nextest-0.9.54-x86_64-pc-windows-msvc.zip": 631,
+        "cargo-nextest-0.9.54-x86_64-unknown-freebsd.tar.gz": 617,
+        "cargo-nextest-0.9.54-x86_64-unknown-illumos.tar.gz": 15,
+        "cargo-nextest-0.9.54-x86_64-unknown-linux-gnu.tar.gz": 90760,
+        "cargo-nextest-0.9.54-x86_64-unknown-linux-musl.tar.gz": 2284
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.55",
+      "assets": {
+        "cargo-nextest-0.9.55-aarch64-unknown-linux-gnu.tar.gz": 190,
+        "cargo-nextest-0.9.55-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.55-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.55-universal-apple-darwin.tar.gz": 1809,
+        "cargo-nextest-0.9.55-x86_64-pc-windows-msvc.tar.gz": 1356,
+        "cargo-nextest-0.9.55-x86_64-pc-windows-msvc.zip": 63,
+        "cargo-nextest-0.9.55-x86_64-unknown-freebsd.tar.gz": 30,
+        "cargo-nextest-0.9.55-x86_64-unknown-illumos.tar.gz": 8,
+        "cargo-nextest-0.9.55-x86_64-unknown-linux-gnu.tar.gz": 11648,
+        "cargo-nextest-0.9.55-x86_64-unknown-linux-musl.tar.gz": 338
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.56",
+      "assets": {
+        "cargo-nextest-0.9.56-aarch64-unknown-linux-gnu.tar.gz": 85,
+        "cargo-nextest-0.9.56-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.56-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.56-universal-apple-darwin.tar.gz": 133,
+        "cargo-nextest-0.9.56-x86_64-pc-windows-msvc.tar.gz": 144,
+        "cargo-nextest-0.9.56-x86_64-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.56-x86_64-unknown-freebsd.tar.gz": 5,
+        "cargo-nextest-0.9.56-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.56-x86_64-unknown-linux-gnu.tar.gz": 538,
+        "cargo-nextest-0.9.56-x86_64-unknown-linux-musl.tar.gz": 81
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.57",
+      "assets": {
+        "cargo-nextest-0.9.57-aarch64-unknown-linux-gnu.tar.gz": 4629,
+        "cargo-nextest-0.9.57-i686-pc-windows-msvc.tar.gz": 53,
+        "cargo-nextest-0.9.57-i686-pc-windows-msvc.zip": 15,
+        "cargo-nextest-0.9.57-universal-apple-darwin.tar.gz": 29288,
+        "cargo-nextest-0.9.57-x86_64-pc-windows-msvc.tar.gz": 20558,
+        "cargo-nextest-0.9.57-x86_64-pc-windows-msvc.zip": 2685,
+        "cargo-nextest-0.9.57-x86_64-unknown-freebsd.tar.gz": 886,
+        "cargo-nextest-0.9.57-x86_64-unknown-illumos.tar.gz": 1069,
+        "cargo-nextest-0.9.57-x86_64-unknown-linux-gnu.tar.gz": 147331,
+        "cargo-nextest-0.9.57-x86_64-unknown-linux-musl.tar.gz": 7038
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.58",
+      "assets": {
+        "cargo-nextest-0.9.58-aarch64-unknown-linux-gnu.tar.gz": 516,
+        "cargo-nextest-0.9.58-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.58-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.58-universal-apple-darwin.tar.gz": 4640,
+        "cargo-nextest-0.9.58-x86_64-pc-windows-msvc.tar.gz": 3225,
+        "cargo-nextest-0.9.58-x86_64-pc-windows-msvc.zip": 373,
+        "cargo-nextest-0.9.58-x86_64-unknown-freebsd.tar.gz": 185,
+        "cargo-nextest-0.9.58-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.58-x86_64-unknown-linux-gnu.tar.gz": 17640,
+        "cargo-nextest-0.9.58-x86_64-unknown-linux-musl.tar.gz": 2485
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.58-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.58-rc.1-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.58-rc.1-x86_64-unknown-illumos.tar.gz": 4
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.58-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.58-rc.2-aarch64-unknown-linux-gnu.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.58-rc.2-universal-apple-darwin.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-x86_64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-x86_64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.58-rc.2-x86_64-unknown-freebsd.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-x86_64-unknown-illumos.tar.gz": 5,
+        "cargo-nextest-0.9.58-rc.2-x86_64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.58-rc.2-x86_64-unknown-linux-musl.tar.gz": 5
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.59",
+      "assets": {
+        "cargo-nextest-0.9.59-aarch64-unknown-linux-gnu.tar.gz": 1900,
+        "cargo-nextest-0.9.59-i686-pc-windows-msvc.tar.gz": 20,
+        "cargo-nextest-0.9.59-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.59-universal-apple-darwin.tar.gz": 17289,
+        "cargo-nextest-0.9.59-x86_64-pc-windows-msvc.tar.gz": 12214,
+        "cargo-nextest-0.9.59-x86_64-pc-windows-msvc.zip": 943,
+        "cargo-nextest-0.9.59-x86_64-unknown-freebsd.tar.gz": 512,
+        "cargo-nextest-0.9.59-x86_64-unknown-illumos.tar.gz": 1677,
+        "cargo-nextest-0.9.59-x86_64-unknown-linux-gnu.tar.gz": 77987,
+        "cargo-nextest-0.9.59-x86_64-unknown-linux-musl.tar.gz": 2455
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.6",
+      "assets": {
+        "cargo-nextest-0.9.6-universal-apple-darwin.tar.gz": 29,
+        "cargo-nextest-0.9.6-x86_64-pc-windows-msvc.tar.gz": 24,
+        "cargo-nextest-0.9.6-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.6-x86_64-unknown-linux-gnu.tar.gz": 12917
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.61",
+      "assets": {
+        "cargo-nextest-0.9.61-aarch64-unknown-linux-gnu.tar.gz": 1872,
+        "cargo-nextest-0.9.61-i686-pc-windows-msvc.tar.gz": 28,
+        "cargo-nextest-0.9.61-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.61-universal-apple-darwin.tar.gz": 20607,
+        "cargo-nextest-0.9.61-x86_64-pc-windows-msvc.tar.gz": 15253,
+        "cargo-nextest-0.9.61-x86_64-pc-windows-msvc.zip": 1634,
+        "cargo-nextest-0.9.61-x86_64-unknown-freebsd.tar.gz": 113,
+        "cargo-nextest-0.9.61-x86_64-unknown-illumos.tar.gz": 10,
+        "cargo-nextest-0.9.61-x86_64-unknown-linux-gnu.tar.gz": 75023,
+        "cargo-nextest-0.9.61-x86_64-unknown-linux-musl.tar.gz": 3151
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.61-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.61-rc.2-aarch64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.61-rc.2-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-unknown-freebsd.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-unknown-illumos.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.61-rc.2-x86_64-unknown-linux-musl.tar.gz": 4
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.62",
+      "assets": {
+        "cargo-nextest-0.9.62-aarch64-unknown-linux-gnu.tar.gz": 595,
+        "cargo-nextest-0.9.62-i686-pc-windows-msvc.tar.gz": 10,
+        "cargo-nextest-0.9.62-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.62-universal-apple-darwin.tar.gz": 2181,
+        "cargo-nextest-0.9.62-x86_64-pc-windows-msvc.tar.gz": 1949,
+        "cargo-nextest-0.9.62-x86_64-pc-windows-msvc.zip": 348,
+        "cargo-nextest-0.9.62-x86_64-unknown-freebsd.tar.gz": 9,
+        "cargo-nextest-0.9.62-x86_64-unknown-illumos.tar.gz": 5,
+        "cargo-nextest-0.9.62-x86_64-unknown-linux-gnu.tar.gz": 20164,
+        "cargo-nextest-0.9.62-x86_64-unknown-linux-musl.tar.gz": 605
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.62-a.2",
+      "assets": {
+        "cargo-nextest-0.9.62-a.2-aarch64-unknown-linux-gnu.tar.gz": 5,
+        "cargo-nextest-0.9.62-a.2-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.62-a.2-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.62-a.2-universal-apple-darwin.tar.gz": 5,
+        "cargo-nextest-0.9.62-a.2-x86_64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.62-a.2-x86_64-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.62-a.2-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.62-a.2-x86_64-unknown-illumos.tar.gz": 6,
+        "cargo-nextest-0.9.62-a.2-x86_64-unknown-linux-gnu.tar.gz": 254,
+        "cargo-nextest-0.9.62-a.2-x86_64-unknown-linux-musl.tar.gz": 5
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.63",
+      "assets": {
+        "cargo-nextest-0.9.63-aarch64-unknown-linux-gnu.tar.gz": 1451,
+        "cargo-nextest-0.9.63-i686-pc-windows-msvc.tar.gz": 11,
+        "cargo-nextest-0.9.63-i686-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.63-universal-apple-darwin.tar.gz": 10343,
+        "cargo-nextest-0.9.63-x86_64-pc-windows-msvc.tar.gz": 8468,
+        "cargo-nextest-0.9.63-x86_64-pc-windows-msvc.zip": 2202,
+        "cargo-nextest-0.9.63-x86_64-unknown-freebsd.tar.gz": 146,
+        "cargo-nextest-0.9.63-x86_64-unknown-illumos.tar.gz": 10,
+        "cargo-nextest-0.9.63-x86_64-unknown-linux-gnu.tar.gz": 44053,
+        "cargo-nextest-0.9.63-x86_64-unknown-linux-musl.tar.gz": 3037
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.63-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.63-rc.1-aarch64-unknown-linux-gnu.tar.gz": 5,
+        "cargo-nextest-0.9.63-rc.1-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.63-rc.1-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.63-rc.1-universal-apple-darwin.tar.gz": 5,
+        "cargo-nextest-0.9.63-rc.1-x86_64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.63-rc.1-x86_64-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.63-rc.1-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.63-rc.1-x86_64-unknown-illumos.tar.gz": 5,
+        "cargo-nextest-0.9.63-rc.1-x86_64-unknown-linux-gnu.tar.gz": 7,
+        "cargo-nextest-0.9.63-rc.1-x86_64-unknown-linux-musl.tar.gz": 5
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.64",
+      "assets": {
+        "cargo-nextest-0.9.64-aarch64-unknown-linux-gnu.tar.gz": 588,
+        "cargo-nextest-0.9.64-i686-pc-windows-msvc.tar.gz": 10,
+        "cargo-nextest-0.9.64-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.64-universal-apple-darwin.tar.gz": 5239,
+        "cargo-nextest-0.9.64-x86_64-pc-windows-msvc.tar.gz": 4263,
+        "cargo-nextest-0.9.64-x86_64-pc-windows-msvc.zip": 1501,
+        "cargo-nextest-0.9.64-x86_64-unknown-freebsd.tar.gz": 96,
+        "cargo-nextest-0.9.64-x86_64-unknown-illumos.tar.gz": 654,
+        "cargo-nextest-0.9.64-x86_64-unknown-linux-gnu.tar.gz": 21130,
+        "cargo-nextest-0.9.64-x86_64-unknown-linux-musl.tar.gz": 1855
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.66",
+      "assets": {
+        "cargo-nextest-0.9.66-aarch64-unknown-linux-gnu.tar.gz": 3933,
+        "cargo-nextest-0.9.66-i686-pc-windows-msvc.tar.gz": 21,
+        "cargo-nextest-0.9.66-i686-pc-windows-msvc.zip": 12,
+        "cargo-nextest-0.9.66-universal-apple-darwin.tar.gz": 20442,
+        "cargo-nextest-0.9.66-x86_64-pc-windows-msvc.tar.gz": 15146,
+        "cargo-nextest-0.9.66-x86_64-pc-windows-msvc.zip": 4548,
+        "cargo-nextest-0.9.66-x86_64-unknown-freebsd.tar.gz": 630,
+        "cargo-nextest-0.9.66-x86_64-unknown-illumos.tar.gz": 17,
+        "cargo-nextest-0.9.66-x86_64-unknown-linux-gnu.tar.gz": 79219,
+        "cargo-nextest-0.9.66-x86_64-unknown-linux-musl.tar.gz": 6323
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.67",
+      "assets": {
+        "cargo-nextest-0.9.67-aarch64-unknown-linux-gnu.tar.gz": 12580,
+        "cargo-nextest-0.9.67-i686-pc-windows-msvc.tar.gz": 100,
+        "cargo-nextest-0.9.67-i686-pc-windows-msvc.zip": 16,
+        "cargo-nextest-0.9.67-universal-apple-darwin.tar.gz": 65326,
+        "cargo-nextest-0.9.67-x86_64-pc-windows-msvc.tar.gz": 64208,
+        "cargo-nextest-0.9.67-x86_64-pc-windows-msvc.zip": 9510,
+        "cargo-nextest-0.9.67-x86_64-unknown-freebsd.tar.gz": 1300,
+        "cargo-nextest-0.9.67-x86_64-unknown-illumos.tar.gz": 2701,
+        "cargo-nextest-0.9.67-x86_64-unknown-linux-gnu.tar.gz": 553622,
+        "cargo-nextest-0.9.67-x86_64-unknown-linux-musl.tar.gz": 19470
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.67-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.67-rc.1-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.67-rc.1-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.67-rc.1-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.67-rc.1-universal-apple-darwin.tar.gz": 6,
+        "cargo-nextest-0.9.67-rc.1-x86_64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.67-rc.1-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.67-rc.1-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.67-rc.1-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.67-rc.1-x86_64-unknown-linux-gnu.tar.gz": 7,
+        "cargo-nextest-0.9.67-rc.1-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.68",
+      "assets": {
+        "cargo-nextest-0.9.68-aarch64-unknown-linux-gnu.tar.gz": 11174,
+        "cargo-nextest-0.9.68-i686-pc-windows-msvc.tar.gz": 121,
+        "cargo-nextest-0.9.68-i686-pc-windows-msvc.zip": 14,
+        "cargo-nextest-0.9.68-universal-apple-darwin.tar.gz": 40932,
+        "cargo-nextest-0.9.68-x86_64-pc-windows-msvc.tar.gz": 39701,
+        "cargo-nextest-0.9.68-x86_64-pc-windows-msvc.zip": 7048,
+        "cargo-nextest-0.9.68-x86_64-unknown-freebsd.tar.gz": 769,
+        "cargo-nextest-0.9.68-x86_64-unknown-illumos.tar.gz": 18,
+        "cargo-nextest-0.9.68-x86_64-unknown-linux-gnu.tar.gz": 299612,
+        "cargo-nextest-0.9.68-x86_64-unknown-linux-musl.tar.gz": 10537
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.68-b.1",
+      "assets": {
+        "cargo-nextest-0.9.68-b.1-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-b.1-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.68-b.1-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.68-b.1-universal-apple-darwin.tar.gz": 8,
+        "cargo-nextest-0.9.68-b.1-x86_64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.68-b.1-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.68-b.1-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.68-b.1-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.68-b.1-x86_64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-b.1-x86_64-unknown-linux-musl.tar.gz": 11
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.68-b.2",
+      "assets": {
+        "cargo-nextest-0.9.68-b.2-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-b.2-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.68-b.2-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.68-b.2-universal-apple-darwin.tar.gz": 7,
+        "cargo-nextest-0.9.68-b.2-x86_64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.68-b.2-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.68-b.2-x86_64-unknown-freebsd.tar.gz": 9,
+        "cargo-nextest-0.9.68-b.2-x86_64-unknown-illumos.tar.gz": 10,
+        "cargo-nextest-0.9.68-b.2-x86_64-unknown-linux-gnu.tar.gz": 60,
+        "cargo-nextest-0.9.68-b.2-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.68-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.68-rc.1-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.1-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.68-rc.1-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.68-rc.1-universal-apple-darwin.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.1-x86_64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.1-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.68-rc.1-x86_64-unknown-freebsd.tar.gz": 5,
+        "cargo-nextest-0.9.68-rc.1-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.68-rc.1-x86_64-unknown-linux-gnu.tar.gz": 7,
+        "cargo-nextest-0.9.68-rc.1-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.68-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.68-rc.2-aarch64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.2-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.68-rc.2-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.68-rc.2-universal-apple-darwin.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.2-x86_64-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.2-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.68-rc.2-x86_64-unknown-freebsd.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.2-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.68-rc.2-x86_64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.68-rc.2-x86_64-unknown-linux-musl.tar.gz": 7
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.7",
+      "assets": {
+        "cargo-nextest-0.9.7-universal-apple-darwin.tar.gz": 37,
+        "cargo-nextest-0.9.7-x86_64-pc-windows-msvc.tar.gz": 39,
+        "cargo-nextest-0.9.7-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.7-x86_64-unknown-linux-gnu.tar.gz": 50
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.70",
+      "assets": {
+        "cargo-nextest-0.9.70-aarch64-unknown-linux-gnu.tar.gz": 3923,
+        "cargo-nextest-0.9.70-i686-pc-windows-msvc.tar.gz": 36,
+        "cargo-nextest-0.9.70-i686-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.70-universal-apple-darwin.tar.gz": 25899,
+        "cargo-nextest-0.9.70-x86_64-pc-windows-msvc.tar.gz": 34887,
+        "cargo-nextest-0.9.70-x86_64-pc-windows-msvc.zip": 4212,
+        "cargo-nextest-0.9.70-x86_64-unknown-freebsd.tar.gz": 554,
+        "cargo-nextest-0.9.70-x86_64-unknown-illumos.tar.gz": 3316,
+        "cargo-nextest-0.9.70-x86_64-unknown-linux-gnu.tar.gz": 251837,
+        "cargo-nextest-0.9.70-x86_64-unknown-linux-musl.tar.gz": 8978
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.72",
+      "assets": {
+        "cargo-nextest-0.9.72-aarch64-unknown-linux-gnu.tar.gz": 10835,
+        "cargo-nextest-0.9.72-i686-pc-windows-msvc.tar.gz": 32,
+        "cargo-nextest-0.9.72-i686-pc-windows-msvc.zip": 46,
+        "cargo-nextest-0.9.72-universal-apple-darwin.tar.gz": 106842,
+        "cargo-nextest-0.9.72-x86_64-pc-windows-msvc.tar.gz": 115353,
+        "cargo-nextest-0.9.72-x86_64-pc-windows-msvc.zip": 15314,
+        "cargo-nextest-0.9.72-x86_64-unknown-freebsd.tar.gz": 1025,
+        "cargo-nextest-0.9.72-x86_64-unknown-illumos.tar.gz": 68,
+        "cargo-nextest-0.9.72-x86_64-unknown-linux-gnu.tar.gz": 862860,
+        "cargo-nextest-0.9.72-x86_64-unknown-linux-musl.tar.gz": 23358
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.74",
+      "assets": {
+        "cargo-nextest-0.9.74-aarch64-unknown-linux-gnu.tar.gz": 591,
+        "cargo-nextest-0.9.74-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.74-i686-pc-windows-msvc.zip": 12,
+        "cargo-nextest-0.9.74-universal-apple-darwin.tar.gz": 5950,
+        "cargo-nextest-0.9.74-x86_64-pc-windows-msvc.tar.gz": 7103,
+        "cargo-nextest-0.9.74-x86_64-pc-windows-msvc.zip": 973,
+        "cargo-nextest-0.9.74-x86_64-unknown-freebsd.tar.gz": 55,
+        "cargo-nextest-0.9.74-x86_64-unknown-illumos.tar.gz": 43,
+        "cargo-nextest-0.9.74-x86_64-unknown-linux-gnu.tar.gz": 47548,
+        "cargo-nextest-0.9.74-x86_64-unknown-linux-musl.tar.gz": 2695
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.74-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.74-rc.1-aarch64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.74-rc.1-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.74-rc.1-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.74-rc.1-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.74-rc.1-x86_64-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.74-rc.1-x86_64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.74-rc.1-x86_64-unknown-freebsd.tar.gz": 5,
+        "cargo-nextest-0.9.74-rc.1-x86_64-unknown-illumos.tar.gz": 4,
+        "cargo-nextest-0.9.74-rc.1-x86_64-unknown-linux-gnu.tar.gz": 6,
+        "cargo-nextest-0.9.74-rc.1-x86_64-unknown-linux-musl.tar.gz": 6
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.75",
+      "assets": {
+        "cargo-nextest-0.9.75-aarch64-unknown-linux-gnu.tar.gz": 54,
+        "cargo-nextest-0.9.75-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.75-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.75-universal-apple-darwin.tar.gz": 1762,
+        "cargo-nextest-0.9.75-x86_64-pc-windows-msvc.tar.gz": 2150,
+        "cargo-nextest-0.9.75-x86_64-pc-windows-msvc.zip": 113,
+        "cargo-nextest-0.9.75-x86_64-unknown-freebsd.tar.gz": 17,
+        "cargo-nextest-0.9.75-x86_64-unknown-illumos.tar.gz": 23,
+        "cargo-nextest-0.9.75-x86_64-unknown-linux-gnu.tar.gz": 7293,
+        "cargo-nextest-0.9.75-x86_64-unknown-linux-musl.tar.gz": 167
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.76",
+      "assets": {
+        "cargo-nextest-0.9.76-aarch64-unknown-linux-gnu.tar.gz": 277,
+        "cargo-nextest-0.9.76-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.76-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.76-universal-apple-darwin.tar.gz": 3482,
+        "cargo-nextest-0.9.76-x86_64-pc-windows-msvc.tar.gz": 4885,
+        "cargo-nextest-0.9.76-x86_64-pc-windows-msvc.zip": 592,
+        "cargo-nextest-0.9.76-x86_64-unknown-freebsd.tar.gz": 16,
+        "cargo-nextest-0.9.76-x86_64-unknown-illumos.tar.gz": 32,
+        "cargo-nextest-0.9.76-x86_64-unknown-linux-gnu.tar.gz": 25906,
+        "cargo-nextest-0.9.76-x86_64-unknown-linux-musl.tar.gz": 336
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.77",
+      "assets": {
+        "cargo-nextest-0.9.77-aarch64-unknown-linux-gnu.tar.gz": 847,
+        "cargo-nextest-0.9.77-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.77-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.77-universal-apple-darwin.tar.gz": 8586,
+        "cargo-nextest-0.9.77-x86_64-pc-windows-msvc.tar.gz": 11097,
+        "cargo-nextest-0.9.77-x86_64-pc-windows-msvc.zip": 1365,
+        "cargo-nextest-0.9.77-x86_64-unknown-freebsd.tar.gz": 47,
+        "cargo-nextest-0.9.77-x86_64-unknown-illumos.tar.gz": 297,
+        "cargo-nextest-0.9.77-x86_64-unknown-linux-gnu.tar.gz": 58634,
+        "cargo-nextest-0.9.77-x86_64-unknown-linux-musl.tar.gz": 1171
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.78",
+      "assets": {
+        "cargo-nextest-0.9.78-aarch64-unknown-linux-gnu.tar.gz": 2789,
+        "cargo-nextest-0.9.78-i686-pc-windows-msvc.tar.gz": 11,
+        "cargo-nextest-0.9.78-i686-pc-windows-msvc.zip": 9,
+        "cargo-nextest-0.9.78-universal-apple-darwin.tar.gz": 29302,
+        "cargo-nextest-0.9.78-x86_64-pc-windows-msvc.tar.gz": 37891,
+        "cargo-nextest-0.9.78-x86_64-pc-windows-msvc.zip": 2238,
+        "cargo-nextest-0.9.78-x86_64-unknown-freebsd.tar.gz": 386,
+        "cargo-nextest-0.9.78-x86_64-unknown-illumos.tar.gz": 2622,
+        "cargo-nextest-0.9.78-x86_64-unknown-linux-gnu.tar.gz": 186443,
+        "cargo-nextest-0.9.78-x86_64-unknown-linux-musl.tar.gz": 3977
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.79",
+      "assets": {
+        "cargo-nextest-0.9.79-aarch64-unknown-linux-gnu.tar.gz": 399,
+        "cargo-nextest-0.9.79-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.79-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.79-universal-apple-darwin.tar.gz": 2973,
+        "cargo-nextest-0.9.79-x86_64-pc-windows-msvc.tar.gz": 3899,
+        "cargo-nextest-0.9.79-x86_64-pc-windows-msvc.zip": 206,
+        "cargo-nextest-0.9.79-x86_64-unknown-freebsd.tar.gz": 18,
+        "cargo-nextest-0.9.79-x86_64-unknown-illumos.tar.gz": 25,
+        "cargo-nextest-0.9.79-x86_64-unknown-linux-gnu.tar.gz": 21108,
+        "cargo-nextest-0.9.79-x86_64-unknown-linux-musl.tar.gz": 478
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.79-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.79-rc.1-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.79-rc.1-universal-apple-darwin.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.79-rc.1-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.1-x86_64-unknown-linux-gnu.tar.gz": 5,
+        "cargo-nextest-0.9.79-rc.1-x86_64-unknown-linux-musl.tar.gz": 4
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.79-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.79-rc.2-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.2-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.79-rc.2-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.79-rc.2-universal-apple-darwin.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.2-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.2-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.79-rc.2-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.2-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.79-rc.2-x86_64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.79-rc.2-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.8",
+      "assets": {
+        "cargo-nextest-0.9.8-universal-apple-darwin.tar.gz": 127,
+        "cargo-nextest-0.9.8-x86_64-pc-windows-msvc.tar.gz": 158,
+        "cargo-nextest-0.9.8-x86_64-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.8-x86_64-unknown-linux-gnu.tar.gz": 1914
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.80",
+      "assets": {
+        "cargo-nextest-0.9.80-aarch64-unknown-linux-gnu.tar.gz": 57,
+        "cargo-nextest-0.9.80-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.80-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.80-universal-apple-darwin.tar.gz": 16450,
+        "cargo-nextest-0.9.80-x86_64-pc-windows-msvc.tar.gz": 2425,
+        "cargo-nextest-0.9.80-x86_64-pc-windows-msvc.zip": 19,
+        "cargo-nextest-0.9.80-x86_64-unknown-freebsd.tar.gz": 14,
+        "cargo-nextest-0.9.80-x86_64-unknown-illumos.tar.gz": 15,
+        "cargo-nextest-0.9.80-x86_64-unknown-linux-gnu.tar.gz": 21849,
+        "cargo-nextest-0.9.80-x86_64-unknown-linux-musl.tar.gz": 93
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.81",
+      "assets": {
+        "cargo-nextest-0.9.81-aarch64-unknown-linux-gnu.tar.gz": 5476,
+        "cargo-nextest-0.9.81-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.81-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.81-universal-apple-darwin.tar.gz": 27595,
+        "cargo-nextest-0.9.81-x86_64-pc-windows-msvc.tar.gz": 39200,
+        "cargo-nextest-0.9.81-x86_64-pc-windows-msvc.zip": 1705,
+        "cargo-nextest-0.9.81-x86_64-unknown-freebsd.tar.gz": 281,
+        "cargo-nextest-0.9.81-x86_64-unknown-illumos.tar.gz": 157,
+        "cargo-nextest-0.9.81-x86_64-unknown-linux-gnu.tar.gz": 198516,
+        "cargo-nextest-0.9.81-x86_64-unknown-linux-musl.tar.gz": 3722
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.82",
+      "assets": {
+        "cargo-nextest-0.9.82-aarch64-unknown-linux-gnu.tar.gz": 5779,
+        "cargo-nextest-0.9.82-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.82-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.82-universal-apple-darwin.tar.gz": 18535,
+        "cargo-nextest-0.9.82-x86_64-pc-windows-msvc.tar.gz": 25245,
+        "cargo-nextest-0.9.82-x86_64-pc-windows-msvc.zip": 2163,
+        "cargo-nextest-0.9.82-x86_64-unknown-freebsd.tar.gz": 115,
+        "cargo-nextest-0.9.82-x86_64-unknown-illumos.tar.gz": 99,
+        "cargo-nextest-0.9.82-x86_64-unknown-linux-gnu.tar.gz": 157936,
+        "cargo-nextest-0.9.82-x86_64-unknown-linux-musl.tar.gz": 2765
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.83",
+      "assets": {
+        "cargo-nextest-0.9.83-aarch64-unknown-linux-gnu.tar.gz": 11,
+        "cargo-nextest-0.9.83-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.83-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.83-universal-apple-darwin.tar.gz": 14,
+        "cargo-nextest-0.9.83-x86_64-pc-windows-msvc.tar.gz": 14,
+        "cargo-nextest-0.9.83-x86_64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.83-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.83-x86_64-unknown-illumos.tar.gz": 7,
+        "cargo-nextest-0.9.83-x86_64-unknown-linux-gnu.tar.gz": 128,
+        "cargo-nextest-0.9.83-x86_64-unknown-linux-musl.tar.gz": 9
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.84",
+      "assets": {
+        "cargo-nextest-0.9.84-aarch64-unknown-linux-gnu.tar.gz": 3388,
+        "cargo-nextest-0.9.84-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.84-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.84-universal-apple-darwin.tar.gz": 12226,
+        "cargo-nextest-0.9.84-x86_64-pc-windows-msvc.tar.gz": 15425,
+        "cargo-nextest-0.9.84-x86_64-pc-windows-msvc.zip": 1379,
+        "cargo-nextest-0.9.84-x86_64-unknown-freebsd.tar.gz": 178,
+        "cargo-nextest-0.9.84-x86_64-unknown-illumos.tar.gz": 54,
+        "cargo-nextest-0.9.84-x86_64-unknown-linux-gnu.tar.gz": 87246,
+        "cargo-nextest-0.9.84-x86_64-unknown-linux-musl.tar.gz": 4192
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.85",
+      "assets": {
+        "cargo-nextest-0.9.85-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.85-aarch64-unknown-linux-gnu.sha256": 3,
+        "cargo-nextest-0.9.85-aarch64-unknown-linux-gnu.tar.gz": 25287,
+        "cargo-nextest-0.9.85-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.85-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.85-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.85-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.85-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.85-universal-apple-darwin.sha256": 5,
+        "cargo-nextest-0.9.85-universal-apple-darwin.tar.gz": 18238,
+        "cargo-nextest-0.9.85-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.85-x86_64-pc-windows-msvc.sha256": 5,
+        "cargo-nextest-0.9.85-x86_64-pc-windows-msvc.tar.gz": 23871,
+        "cargo-nextest-0.9.85-x86_64-pc-windows-msvc.zip": 2358,
+        "cargo-nextest-0.9.85-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.85-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.85-x86_64-unknown-freebsd.tar.gz": 333,
+        "cargo-nextest-0.9.85-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.85-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.85-x86_64-unknown-illumos.tar.gz": 222,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-gnu.b2": 25,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-gnu.tar.gz": 145798,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-musl.sha256": 3,
+        "cargo-nextest-0.9.85-x86_64-unknown-linux-musl.tar.gz": 2647
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.85-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.85-rc.2-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.85-rc.2-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.85-rc.2-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.85-rc.2-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.85-rc.2-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.85-rc.2-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.85-rc.2-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.86",
+      "assets": {
+        "cargo-nextest-0.9.86-aarch64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.86-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.86-aarch64-unknown-linux-gnu.tar.gz": 1712,
+        "cargo-nextest-0.9.86-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-i686-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.86-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.86-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.86-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.86-universal-apple-darwin.tar.gz": 4793,
+        "cargo-nextest-0.9.86-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.86-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.86-x86_64-pc-windows-msvc.tar.gz": 6211,
+        "cargo-nextest-0.9.86-x86_64-pc-windows-msvc.zip": 689,
+        "cargo-nextest-0.9.86-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.86-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.86-x86_64-unknown-freebsd.tar.gz": 131,
+        "cargo-nextest-0.9.86-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.86-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.86-x86_64-unknown-illumos.tar.gz": 998,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-gnu.b2": 10,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-gnu.tar.gz": 84673,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-musl.sha256": 1,
+        "cargo-nextest-0.9.86-x86_64-unknown-linux-musl.tar.gz": 604
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.86-b.1",
+      "assets": {
+        "cargo-nextest-0.9.86-b.1-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.86-b.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-aarch64-unknown-linux-gnu.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.1-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.1-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.86-b.1-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.86-b.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-universal-apple-darwin.tar.gz": 6,
+        "cargo-nextest-0.9.86-b.1-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.1-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-gnu.tar.gz": 17,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.86-b.1-x86_64-unknown-linux-musl.tar.gz": 4
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.86-b.2",
+      "assets": {
+        "cargo-nextest-0.9.86-b.2-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.86-b.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.2-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.2-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.2-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.2-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.86-b.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.2-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.2-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-x86_64-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.2-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-illumos.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-gnu.b2": 7,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-gnu.tar.gz": 12,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.86-b.2-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.86-b.3",
+      "assets": {
+        "cargo-nextest-0.9.86-b.3-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.86-b.3-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.3-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.3-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.3-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.3-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.86-b.3-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-universal-apple-darwin.tar.gz": 12,
+        "cargo-nextest-0.9.86-b.3-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.3-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.3-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-illumos.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-gnu.tar.gz": 46,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.86-b.3-x86_64-unknown-linux-musl.tar.gz": 3
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.86-b.4",
+      "assets": {
+        "cargo-nextest-0.9.86-b.4-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.86-b.4-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-aarch64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.4-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.4-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.4-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.4-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.86-b.4-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.86-b.4-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.86-b.4-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-x86_64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-freebsd.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-illumos.tar.gz": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-gnu.tar.gz": 27,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.86-b.4-x86_64-unknown-linux-musl.tar.gz": 4
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.87",
+      "assets": {
+        "cargo-nextest-0.9.87-aarch64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.87-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.87-aarch64-unknown-linux-gnu.tar.gz": 6418,
+        "cargo-nextest-0.9.87-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.87-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.87-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.87-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.87-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.87-universal-apple-darwin.sha256": 3,
+        "cargo-nextest-0.9.87-universal-apple-darwin.tar.gz": 28601,
+        "cargo-nextest-0.9.87-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.87-x86_64-pc-windows-msvc.sha256": 3,
+        "cargo-nextest-0.9.87-x86_64-pc-windows-msvc.tar.gz": 38852,
+        "cargo-nextest-0.9.87-x86_64-pc-windows-msvc.zip": 4320,
+        "cargo-nextest-0.9.87-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.87-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.87-x86_64-unknown-freebsd.tar.gz": 1047,
+        "cargo-nextest-0.9.87-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.87-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.87-x86_64-unknown-illumos.tar.gz": 187,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-gnu.b2": 51,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-gnu.tar.gz": 224630,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-musl.sha256": 4,
+        "cargo-nextest-0.9.87-x86_64-unknown-linux-musl.tar.gz": 2971
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.88",
+      "assets": {
+        "cargo-nextest-0.9.88-aarch64-unknown-linux-gnu.b2": 297,
+        "cargo-nextest-0.9.88-aarch64-unknown-linux-gnu.sha256": 295,
+        "cargo-nextest-0.9.88-aarch64-unknown-linux-gnu.tar.gz": 15296,
+        "cargo-nextest-0.9.88-i686-pc-windows-msvc.b2": 296,
+        "cargo-nextest-0.9.88-i686-pc-windows-msvc.sha256": 294,
+        "cargo-nextest-0.9.88-i686-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.88-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.88-universal-apple-darwin.b2": 296,
+        "cargo-nextest-0.9.88-universal-apple-darwin.sha256": 296,
+        "cargo-nextest-0.9.88-universal-apple-darwin.tar.gz": 33746,
+        "cargo-nextest-0.9.88-x86_64-pc-windows-msvc.b2": 297,
+        "cargo-nextest-0.9.88-x86_64-pc-windows-msvc.sha256": 296,
+        "cargo-nextest-0.9.88-x86_64-pc-windows-msvc.tar.gz": 41658,
+        "cargo-nextest-0.9.88-x86_64-pc-windows-msvc.zip": 16647,
+        "cargo-nextest-0.9.88-x86_64-unknown-freebsd.b2": 296,
+        "cargo-nextest-0.9.88-x86_64-unknown-freebsd.sha256": 294,
+        "cargo-nextest-0.9.88-x86_64-unknown-freebsd.tar.gz": 753,
+        "cargo-nextest-0.9.88-x86_64-unknown-illumos.b2": 296,
+        "cargo-nextest-0.9.88-x86_64-unknown-illumos.sha256": 294,
+        "cargo-nextest-0.9.88-x86_64-unknown-illumos.tar.gz": 130,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-gnu.b2": 361,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-gnu.sha256": 294,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-gnu.tar.gz": 276558,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-musl.b2": 296,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-musl.sha256": 298,
+        "cargo-nextest-0.9.88-x86_64-unknown-linux-musl.tar.gz": 5150
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.89",
+      "assets": {
+        "cargo-nextest-0.9.89-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.89-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.89-aarch64-unknown-linux-gnu.tar.gz": 4401,
+        "cargo-nextest-0.9.89-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.89-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.89-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.89-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.89-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.89-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.89-universal-apple-darwin.tar.gz": 15397,
+        "cargo-nextest-0.9.89-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.89-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.89-x86_64-pc-windows-msvc.tar.gz": 16195,
+        "cargo-nextest-0.9.89-x86_64-pc-windows-msvc.zip": 659,
+        "cargo-nextest-0.9.89-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.89-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.89-x86_64-unknown-freebsd.tar.gz": 31,
+        "cargo-nextest-0.9.89-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.89-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.89-x86_64-unknown-illumos.tar.gz": 26,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-gnu.tar.gz": 152234,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-musl.sha256": 1,
+        "cargo-nextest-0.9.89-x86_64-unknown-linux-musl.tar.gz": 322
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.9",
+      "assets": {
+        "cargo-nextest-0.9.9-universal-apple-darwin.tar.gz": 43,
+        "cargo-nextest-0.9.9-x86_64-pc-windows-msvc.tar.gz": 46,
+        "cargo-nextest-0.9.9-x86_64-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.9-x86_64-unknown-linux-gnu.tar.gz": 297
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.90",
+      "assets": {
+        "cargo-nextest-0.9.90-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.90-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.90-aarch64-unknown-linux-gnu.tar.gz": 972,
+        "cargo-nextest-0.9.90-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.90-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.90-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.90-i686-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.90-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.90-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.90-universal-apple-darwin.tar.gz": 2255,
+        "cargo-nextest-0.9.90-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.90-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.90-x86_64-pc-windows-msvc.tar.gz": 2960,
+        "cargo-nextest-0.9.90-x86_64-pc-windows-msvc.zip": 396,
+        "cargo-nextest-0.9.90-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.90-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.90-x86_64-unknown-freebsd.tar.gz": 15,
+        "cargo-nextest-0.9.90-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.90-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.90-x86_64-unknown-illumos.tar.gz": 13,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-gnu.tar.gz": 18723,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-musl.sha256": 1,
+        "cargo-nextest-0.9.90-x86_64-unknown-linux-musl.tar.gz": 346
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.91",
+      "assets": {
+        "cargo-nextest-0.9.91-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.91-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.91-aarch64-unknown-linux-gnu.tar.gz": 3821,
+        "cargo-nextest-0.9.91-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.91-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.91-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.91-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.91-universal-apple-darwin.b2": 4,
+        "cargo-nextest-0.9.91-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.91-universal-apple-darwin.tar.gz": 13051,
+        "cargo-nextest-0.9.91-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.91-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.91-x86_64-pc-windows-msvc.tar.gz": 17956,
+        "cargo-nextest-0.9.91-x86_64-pc-windows-msvc.zip": 2310,
+        "cargo-nextest-0.9.91-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.91-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.91-x86_64-unknown-freebsd.tar.gz": 271,
+        "cargo-nextest-0.9.91-x86_64-unknown-illumos.b2": 3,
+        "cargo-nextest-0.9.91-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.91-x86_64-unknown-illumos.tar.gz": 2352,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-gnu.b2": 45,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-gnu.tar.gz": 105034,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-musl.sha256": 2,
+        "cargo-nextest-0.9.91-x86_64-unknown-linux-musl.tar.gz": 1455
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.92",
+      "assets": {
+        "cargo-nextest-0.9.92-aarch64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.92-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.92-aarch64-unknown-linux-gnu.tar.gz": 20697,
+        "cargo-nextest-0.9.92-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.92-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.92-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.92-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.92-universal-apple-darwin.b2": 3,
+        "cargo-nextest-0.9.92-universal-apple-darwin.sha256": 3,
+        "cargo-nextest-0.9.92-universal-apple-darwin.tar.gz": 40833,
+        "cargo-nextest-0.9.92-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.92-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.92-x86_64-pc-windows-msvc.tar.gz": 75885,
+        "cargo-nextest-0.9.92-x86_64-pc-windows-msvc.zip": 6245,
+        "cargo-nextest-0.9.92-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.92-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.92-x86_64-unknown-freebsd.tar.gz": 1035,
+        "cargo-nextest-0.9.92-x86_64-unknown-illumos.b2": 4,
+        "cargo-nextest-0.9.92-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.92-x86_64-unknown-illumos.tar.gz": 160,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-gnu.b2": 49,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-gnu.tar.gz": 303020,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-musl.b2": 3,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-musl.sha256": 2,
+        "cargo-nextest-0.9.92-x86_64-unknown-linux-musl.tar.gz": 5743
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.93",
+      "assets": {
+        "cargo-nextest-0.9.93-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.93-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.93-aarch64-unknown-linux-gnu.tar.gz": 11019,
+        "cargo-nextest-0.9.93-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.93-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.93-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.93-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.93-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.93-universal-apple-darwin.sha256": 9,
+        "cargo-nextest-0.9.93-universal-apple-darwin.tar.gz": 24807,
+        "cargo-nextest-0.9.93-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.93-x86_64-pc-windows-msvc.sha256": 7,
+        "cargo-nextest-0.9.93-x86_64-pc-windows-msvc.tar.gz": 46237,
+        "cargo-nextest-0.9.93-x86_64-pc-windows-msvc.zip": 4493,
+        "cargo-nextest-0.9.93-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.93-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.93-x86_64-unknown-freebsd.tar.gz": 772,
+        "cargo-nextest-0.9.93-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.93-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.93-x86_64-unknown-illumos.tar.gz": 105,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-gnu.b2": 34,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-gnu.tar.gz": 189067,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-musl.sha256": 3,
+        "cargo-nextest-0.9.93-x86_64-unknown-linux-musl.tar.gz": 1722
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.94",
+      "assets": {
+        "cargo-nextest-0.9.94-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.94-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.94-aarch64-pc-windows-msvc.tar.gz": 9,
+        "cargo-nextest-0.9.94-aarch64-pc-windows-msvc.zip": 12,
+        "cargo-nextest-0.9.94-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.94-aarch64-unknown-linux-gnu.sha256": 6,
+        "cargo-nextest-0.9.94-aarch64-unknown-linux-gnu.tar.gz": 10763,
+        "cargo-nextest-0.9.94-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.94-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.94-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.94-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.94-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.94-universal-apple-darwin.sha256": 16,
+        "cargo-nextest-0.9.94-universal-apple-darwin.tar.gz": 26524,
+        "cargo-nextest-0.9.94-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.94-x86_64-pc-windows-msvc.sha256": 15,
+        "cargo-nextest-0.9.94-x86_64-pc-windows-msvc.tar.gz": 44792,
+        "cargo-nextest-0.9.94-x86_64-pc-windows-msvc.zip": 3839,
+        "cargo-nextest-0.9.94-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.94-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.94-x86_64-unknown-freebsd.tar.gz": 828,
+        "cargo-nextest-0.9.94-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.94-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.94-x86_64-unknown-illumos.tar.gz": 88,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-gnu.b2": 26,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-gnu.tar.gz": 212595,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-musl.sha256": 10,
+        "cargo-nextest-0.9.94-x86_64-unknown-linux-musl.tar.gz": 3947
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.94-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.94-rc.1-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.94-rc.1-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-aarch64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.94-rc.1-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.94-rc.1-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.94-rc.1-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-i686-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.94-rc.1-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.94-rc.1-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-universal-apple-darwin.tar.gz": 4,
+        "cargo-nextest-0.9.94-rc.1-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-x86_64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.94-rc.1-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-gnu.tar.gz": 3,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.94-rc.1-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.95",
+      "assets": {
+        "cargo-nextest-0.9.95-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-aarch64-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.95-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.95-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.95-aarch64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.95-aarch64-unknown-linux-gnu.tar.gz": 8534,
+        "cargo-nextest-0.9.95-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.95-i686-pc-windows-msvc.zip": 6,
+        "cargo-nextest-0.9.95-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.95-universal-apple-darwin.sha256": 4,
+        "cargo-nextest-0.9.95-universal-apple-darwin.tar.gz": 19061,
+        "cargo-nextest-0.9.95-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.95-x86_64-pc-windows-msvc.tar.gz": 36672,
+        "cargo-nextest-0.9.95-x86_64-pc-windows-msvc.zip": 3536,
+        "cargo-nextest-0.9.95-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.95-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.95-x86_64-unknown-freebsd.tar.gz": 405,
+        "cargo-nextest-0.9.95-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.95-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.95-x86_64-unknown-illumos.tar.gz": 73,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-gnu.b2": 23,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-gnu.tar.gz": 191849,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-musl.sha256": 2,
+        "cargo-nextest-0.9.95-x86_64-unknown-linux-musl.tar.gz": 1669
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.95-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.95-rc.1-aarch64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.95-rc.1-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-aarch64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-aarch64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.1-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.95-rc.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-rc.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.1-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.95-rc.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-universal-apple-darwin.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.95-rc.1-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.95-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.95-rc.2-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-aarch64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-aarch64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.2-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.2-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-universal-apple-darwin.tar.gz": 5,
+        "cargo-nextest-0.9.95-rc.2-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-x86_64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-gnu.tar.gz": 11,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.95-rc.2-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.96",
+      "assets": {
+        "cargo-nextest-0.9.96-aarch64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.96-aarch64-pc-windows-msvc.sha256": 1,
+        "cargo-nextest-0.9.96-aarch64-pc-windows-msvc.tar.gz": 50,
+        "cargo-nextest-0.9.96-aarch64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.96-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.96-aarch64-unknown-linux-gnu.sha256": 4,
+        "cargo-nextest-0.9.96-aarch64-unknown-linux-gnu.tar.gz": 7155,
+        "cargo-nextest-0.9.96-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.96-i686-pc-windows-msvc.sha256": 1,
+        "cargo-nextest-0.9.96-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.96-i686-pc-windows-msvc.zip": 11,
+        "cargo-nextest-0.9.96-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.96-universal-apple-darwin.sha256": 5,
+        "cargo-nextest-0.9.96-universal-apple-darwin.tar.gz": 23797,
+        "cargo-nextest-0.9.96-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.96-x86_64-pc-windows-msvc.sha256": 4,
+        "cargo-nextest-0.9.96-x86_64-pc-windows-msvc.tar.gz": 36299,
+        "cargo-nextest-0.9.96-x86_64-pc-windows-msvc.zip": 4230,
+        "cargo-nextest-0.9.96-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-freebsd.sha256": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-freebsd.tar.gz": 568,
+        "cargo-nextest-0.9.96-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-illumos.sha256": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-illumos.tar.gz": 490,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-gnu.b2": 13,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-gnu.tar.gz": 181130,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-musl.sha256": 9,
+        "cargo-nextest-0.9.96-x86_64-unknown-linux-musl.tar.gz": 2800
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.97",
+      "assets": {
+        "cargo-nextest-0.9.97-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-aarch64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.97-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.97-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.97-aarch64-unknown-linux-gnu.sha256": 1,
+        "cargo-nextest-0.9.97-aarch64-unknown-linux-gnu.tar.gz": 5226,
+        "cargo-nextest-0.9.97-i686-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.97-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-i686-pc-windows-msvc.tar.gz": 6,
+        "cargo-nextest-0.9.97-i686-pc-windows-msvc.zip": 5,
+        "cargo-nextest-0.9.97-universal-apple-darwin.b2": 2,
+        "cargo-nextest-0.9.97-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.97-universal-apple-darwin.tar.gz": 11713,
+        "cargo-nextest-0.9.97-x86_64-pc-windows-msvc.b2": 2,
+        "cargo-nextest-0.9.97-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.97-x86_64-pc-windows-msvc.tar.gz": 20703,
+        "cargo-nextest-0.9.97-x86_64-pc-windows-msvc.zip": 2472,
+        "cargo-nextest-0.9.97-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.97-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.97-x86_64-unknown-freebsd.tar.gz": 255,
+        "cargo-nextest-0.9.97-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.97-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.97-x86_64-unknown-illumos.tar.gz": 446,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-gnu.b2": 15,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-gnu.tar.gz": 91932,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-musl.sha256": 8,
+        "cargo-nextest-0.9.97-x86_64-unknown-linux-musl.tar.gz": 1432
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.97-b.1",
+      "assets": {
+        "cargo-nextest-0.9.97-b.1-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.1-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-aarch64-pc-windows-msvc.tar.gz": 4,
+        "cargo-nextest-0.9.97-b.1-aarch64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.97-b.1-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.97-b.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.97-b.1-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.97-b.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-universal-apple-darwin.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-x86_64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.97-b.1-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.97-b.2",
+      "assets": {
+        "cargo-nextest-0.9.97-b.2-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.2-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-aarch64-pc-windows-msvc.tar.gz": 3,
+        "cargo-nextest-0.9.97-b.2-aarch64-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.97-b.2-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.97-b.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-aarch64-unknown-linux-gnu.tar.gz": 67,
+        "cargo-nextest-0.9.97-b.2-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.2-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.2-i686-pc-windows-msvc.zip": 3,
+        "cargo-nextest-0.9.97-b.2-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.97-b.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-universal-apple-darwin.tar.gz": 13,
+        "cargo-nextest-0.9.97-b.2-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.97-b.2-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-x86_64-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.97-b.2-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-illumos.tar.gz": 2,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-gnu.b2": 19,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-gnu.tar.gz": 1479,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.97-b.2-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.97-rc.1",
+      "assets": {
+        "cargo-nextest-0.9.97-rc.1-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.97-rc.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-aarch64-unknown-linux-gnu.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.1-universal-apple-darwin.b2": 0,
+        "cargo-nextest-0.9.97-rc.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-universal-apple-darwin.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-freebsd.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-illumos.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-gnu.b2": 3,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-gnu.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-musl.b2": 2,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.97-rc.1-x86_64-unknown-linux-musl.tar.gz": 1
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.97-rc.2",
+      "assets": {
+        "cargo-nextest-0.9.97-rc.2-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.97-rc.2-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.97-rc.2-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.97-rc.2-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-universal-apple-darwin.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-illumos.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-gnu.b2": 8,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-gnu.tar.gz": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.97-rc.2-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.98",
+      "assets": {
+        "cargo-nextest-0.9.98-aarch64-pc-windows-msvc.b2": 0,
+        "cargo-nextest-0.9.98-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.98-aarch64-pc-windows-msvc.tar.gz": 13,
+        "cargo-nextest-0.9.98-aarch64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.98-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.98-aarch64-unknown-linux-gnu.sha256": 2,
+        "cargo-nextest-0.9.98-aarch64-unknown-linux-gnu.tar.gz": 17326,
+        "cargo-nextest-0.9.98-i686-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.98-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.98-i686-pc-windows-msvc.tar.gz": 5,
+        "cargo-nextest-0.9.98-i686-pc-windows-msvc.zip": 7,
+        "cargo-nextest-0.9.98-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.98-universal-apple-darwin.sha256": 2,
+        "cargo-nextest-0.9.98-universal-apple-darwin.tar.gz": 16202,
+        "cargo-nextest-0.9.98-x86_64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.98-x86_64-pc-windows-msvc.sha256": 2,
+        "cargo-nextest-0.9.98-x86_64-pc-windows-msvc.tar.gz": 30587,
+        "cargo-nextest-0.9.98-x86_64-pc-windows-msvc.zip": 2453,
+        "cargo-nextest-0.9.98-x86_64-unknown-freebsd.b2": 1,
+        "cargo-nextest-0.9.98-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.98-x86_64-unknown-freebsd.tar.gz": 571,
+        "cargo-nextest-0.9.98-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.98-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.98-x86_64-unknown-illumos.tar.gz": 3537,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-gnu.b2": 18,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-gnu.tar.gz": 246973,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-musl.sha256": 19,
+        "cargo-nextest-0.9.98-x86_64-unknown-linux-musl.tar.gz": 1559
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.98-b.1",
+      "assets": {
+        "cargo-nextest-0.9.98-b.1-aarch64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.98-b.1-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-aarch64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.98-b.1-aarch64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.98-b.1-aarch64-unknown-linux-gnu.b2": 1,
+        "cargo-nextest-0.9.98-b.1-aarch64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-aarch64-unknown-linux-gnu.tar.gz": 2,
+        "cargo-nextest-0.9.98-b.1-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.98-b.1-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-i686-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.98-b.1-i686-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.98-b.1-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.98-b.1-universal-apple-darwin.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-universal-apple-darwin.tar.gz": 7,
+        "cargo-nextest-0.9.98-b.1-x86_64-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.98-b.1-x86_64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-x86_64-pc-windows-msvc.tar.gz": 2,
+        "cargo-nextest-0.9.98-b.1-x86_64-pc-windows-msvc.zip": 2,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-freebsd.b2": 2,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-freebsd.tar.gz": 2,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-illumos.b2": 1,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-illumos.tar.gz": 4,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-gnu.b2": 4,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-gnu.tar.gz": 8,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-musl.sha256": 0,
+        "cargo-nextest-0.9.98-b.1-x86_64-unknown-linux-musl.tar.gz": 2
+      }
+    },
+    {
+      "tag": "cargo-nextest-0.9.99",
+      "assets": {
+        "cargo-nextest-0.9.99-aarch64-pc-windows-msvc.b2": 3,
+        "cargo-nextest-0.9.99-aarch64-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.99-aarch64-pc-windows-msvc.tar.gz": 17,
+        "cargo-nextest-0.9.99-aarch64-pc-windows-msvc.zip": 4,
+        "cargo-nextest-0.9.99-aarch64-unknown-linux-gnu.b2": 2,
+        "cargo-nextest-0.9.99-aarch64-unknown-linux-gnu.sha256": 42,
+        "cargo-nextest-0.9.99-aarch64-unknown-linux-gnu.tar.gz": 19559,
+        "cargo-nextest-0.9.99-i686-pc-windows-msvc.b2": 1,
+        "cargo-nextest-0.9.99-i686-pc-windows-msvc.sha256": 0,
+        "cargo-nextest-0.9.99-i686-pc-windows-msvc.tar.gz": 7,
+        "cargo-nextest-0.9.99-i686-pc-windows-msvc.zip": 8,
+        "cargo-nextest-0.9.99-universal-apple-darwin.b2": 1,
+        "cargo-nextest-0.9.99-universal-apple-darwin.sha256": 81,
+        "cargo-nextest-0.9.99-universal-apple-darwin.tar.gz": 47856,
+        "cargo-nextest-0.9.99-x86_64-pc-windows-msvc.b2": 4,
+        "cargo-nextest-0.9.99-x86_64-pc-windows-msvc.sha256": 3,
+        "cargo-nextest-0.9.99-x86_64-pc-windows-msvc.tar.gz": 60142,
+        "cargo-nextest-0.9.99-x86_64-pc-windows-msvc.zip": 7597,
+        "cargo-nextest-0.9.99-x86_64-unknown-freebsd.b2": 3,
+        "cargo-nextest-0.9.99-x86_64-unknown-freebsd.sha256": 0,
+        "cargo-nextest-0.9.99-x86_64-unknown-freebsd.tar.gz": 710,
+        "cargo-nextest-0.9.99-x86_64-unknown-illumos.b2": 2,
+        "cargo-nextest-0.9.99-x86_64-unknown-illumos.sha256": 0,
+        "cargo-nextest-0.9.99-x86_64-unknown-illumos.tar.gz": 128,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-gnu.b2": 5,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-gnu.sha256": 0,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-gnu.tar.gz": 335101,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-musl.b2": 1,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-musl.sha256": 191,
+        "cargo-nextest-0.9.99-x86_64-unknown-linux-musl.tar.gz": 3143
+      }
+    }
+  ]
+}

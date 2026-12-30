@@ -3,17 +3,22 @@
 
 //! CLI argument parsing and command dispatch.
 
-use crate::{commands, config, db, query};
+use crate::{
+    aggregate::WeeklyStats,
+    charts, commands, config,
+    data::DownloadData,
+    query::{self, Source, Table},
+};
 use anyhow::{Context, Result};
 use camino::Utf8PathBuf;
-use clap::Parser;
+use clap::{Args, Parser};
 
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
-pub struct Args {
-    /// Path to the SQLite database file
-    #[arg(short, long, default_value = "download-stats.db", global = true)]
-    database: Utf8PathBuf,
+pub struct App {
+    /// Path to the directory that statistics are stored in
+    #[arg(short, long, default_value = "data", global = true)]
+    data_dir: Utf8PathBuf,
 
     /// Path to the configuration file
     #[arg(short, long, default_value = "config.toml", global = true)]
@@ -34,10 +39,6 @@ enum Command {
         /// Skip crates.io statistics collection
         #[arg(long)]
         skip_crates: bool,
-
-        /// Skip weekly aggregation computation
-        #[arg(long)]
-        skip_aggregation: bool,
     },
 
     /// Generate charts from collected statistics
@@ -68,16 +69,16 @@ enum QueryType {
         #[arg(short = 'n', long, default_value = "12")]
         limit: usize,
 
-        /// Source to query: 'github', 'crates', or 'all'
-        #[arg(short, long, default_value = "all")]
-        source: String,
+        /// Source to query
+        #[arg(short, long, value_enum, default_value_t = Source::All)]
+        source: Source,
     },
 
     /// Show total downloads
     Total {
-        /// Source to query: 'github', 'crates', or 'all'
-        #[arg(short, long, default_value = "all")]
-        source: String,
+        /// Source to query
+        #[arg(short, long, value_enum, default_value_t = Source::All)]
+        source: Source,
     },
 
     /// Show latest statistics
@@ -87,74 +88,59 @@ enum QueryType {
 #[derive(Parser, Debug)]
 enum ExportType {
     /// Export to CSV format
-    Csv {
-        /// Output file path
-        #[arg(short, long)]
-        output: Utf8PathBuf,
-
-        /// What to export: 'weekly', 'daily', 'all'
-        #[arg(short = 't', long, default_value = "weekly")]
-        table: String,
-    },
+    Csv(ExportArgs),
 
     /// Export to JSON format
-    Json {
-        /// Output file path
-        #[arg(short, long)]
-        output: Utf8PathBuf,
+    Json(ExportArgs),
+}
 
-        /// What to export: 'weekly', 'daily', 'all'
-        #[arg(short = 't', long, default_value = "weekly")]
-        table: String,
-    },
+#[derive(Args, Debug)]
+struct ExportArgs {
+    /// Output file path
+    #[arg(short, long)]
+    output: Utf8PathBuf,
+
+    /// What to export
+    #[arg(short = 't', long, value_enum, default_value_t = Table::Weekly)]
+    table: Table,
 }
 
 /// Parse arguments and dispatch to the appropriate command.
 pub async fn dispatch() -> Result<()> {
-    let args = Args::parse();
+    let args = App::parse();
 
     match args.command {
         Command::Collect {
             skip_github,
             skip_crates,
-            skip_aggregation,
         } => {
             let config =
                 config::Config::load(&args.config).context("failed to load configuration")?;
-            commands::run_collect(
-                &args.database,
-                &config,
-                skip_github,
-                skip_crates,
-                skip_aggregation,
-            )
-            .await?;
+            commands::run_collect(&args.data_dir, &config, skip_github, skip_crates).await?;
         }
         Command::Charts { output } => {
-            commands::run_charts(&args.database, &output)?;
+            let data = DownloadData::load(&args.data_dir)?;
+            charts::generate_all_charts(&data, &output)?;
         }
         Command::Query { query_type } => {
-            let conn = db::init_db(&args.database).context("failed to open database")?;
-            let query_kind = match query_type {
-                QueryType::Weekly { limit, source } => query::QueryKind::Weekly { limit, source },
-                QueryType::Total { source } => query::QueryKind::Total { source },
-                QueryType::Latest => query::QueryKind::Latest,
-            };
-            query::run_query(&conn, query_kind)?;
+            let data = DownloadData::load(&args.data_dir)?;
+            let weekly = WeeklyStats::new(&data);
+            match query_type {
+                QueryType::Weekly { limit, source } => query::query_weekly(&weekly, limit, source),
+                QueryType::Total { source } => query::query_total(&weekly, source),
+                QueryType::Latest => query::query_latest(&data, &weekly)?,
+            }
         }
         Command::Export { export_type } => {
-            let conn = db::init_db(&args.database).context("failed to open database")?;
-            let export_kind = match export_type {
-                ExportType::Csv { output, table } => query::ExportKind::Csv {
-                    output: output.to_string(),
-                    table,
-                },
-                ExportType::Json { output, table } => query::ExportKind::Json {
-                    output: output.to_string(),
-                    table,
-                },
-            };
-            query::run_export(&conn, export_kind)?;
+            let data = DownloadData::load(&args.data_dir)?;
+            match export_type {
+                ExportType::Csv(ExportArgs { output, table }) => {
+                    query::export_csv(&data, &output, table)?
+                }
+                ExportType::Json(ExportArgs { output, table }) => {
+                    query::export_json(&data, &output, table)?
+                }
+            }
         }
     }
 

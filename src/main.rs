@@ -3,10 +3,22 @@
 
 //! Download statistics collector for nextest releases and crates.
 
-use anyhow::Result;
-use download_stats_collector::dispatch;
+mod aggregate;
+mod canvas;
+mod charts;
+mod commands;
+mod config;
+mod crates_io;
+mod data;
+mod dispatch;
+mod format;
+mod github;
+mod http;
+mod query;
 
-#[tokio::main]
+use anyhow::Result;
+
+#[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
     dispatch::dispatch().await
 }

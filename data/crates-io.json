@@ -1,0 +1,3016 @@
+[
+  {
+    "name": "cargo-nextest",
+    "totals": [
+      {
+        "date": "2025-11-19",
+        "all_time": 7908414,
+        "recent": 1052922
+      },
+      {
+        "date": "2025-11-20",
+        "all_time": 7925249,
+        "recent": 1058123
+      },
+      {
+        "date": "2026-01-24",
+        "all_time": 8611001,
+        "recent": 950520
+      },
+      {
+        "date": "2026-02-03",
+        "all_time": 8714503,
+        "recent": 936810
+      },
+      {
+        "date": "2026-02-09",
+        "all_time": 8786572,
+        "recent": 958259
+      },
+      {
+        "date": "2026-02-16",
+        "all_time": 8891637,
+        "recent": 1000147
+      },
+      {
+        "date": "2026-02-23",
+        "all_time": 8977044,
+        "recent": 979082
+      },
+      {
+        "date": "2026-03-02",
+        "all_time": 9076079,
+        "recent": 986665
+      },
+      {
+        "date": "2026-03-09",
+        "all_time": 9195463,
+        "recent": 1012309
+      },
+      {
+        "date": "2026-03-16",
+        "all_time": 9317326,
+        "recent": 1062922
+      },
+      {
+        "date": "2026-03-23",
+        "all_time": 9453530,
+        "recent": 1137449
+      },
+      {
+        "date": "2026-03-30",
+        "all_time": 9539906,
+        "recent": 1180003
+      },
+      {
+        "date": "2026-04-06",
+        "all_time": 9635549,
+        "recent": 1214140
+      },
+      {
+        "date": "2026-04-13",
+        "all_time": 9712128,
+        "recent": 1218040
+      },
+      {
+        "date": "2026-04-20",
+        "all_time": 9795368,
+        "recent": 1238252
+      },
+      {
+        "date": "2026-04-27",
+        "all_time": 9890905,
+        "recent": 1257806
+      },
+      {
+        "date": "2026-05-04",
+        "all_time": 9981121,
+        "recent": 1268262
+      },
+      {
+        "date": "2026-05-11",
+        "all_time": 10078355,
+        "recent": 1268922
+      },
+      {
+        "date": "2026-05-18",
+        "all_time": 10205260,
+        "recent": 1292684
+      },
+      {
+        "date": "2026-05-25",
+        "all_time": 10389065,
+        "recent": 1393320
+      },
+      {
+        "date": "2026-06-01",
+        "all_time": 10558118,
+        "recent": 1458030
+      },
+      {
+        "date": "2026-06-08",
+        "all_time": 10692115,
+        "recent": 1463068
+      },
+      {
+        "date": "2026-06-15",
+        "all_time": 10813549,
+        "recent": 1469923
+      },
+      {
+        "date": "2026-06-22",
+        "all_time": 10934357,
+        "recent": 1457956
+      },
+      {
+        "date": "2026-06-29",
+        "all_time": 11063546,
+        "recent": 1504295
+      },
+      {
+        "date": "2026-07-06",
+        "all_time": 11181673,
+        "recent": 1533166
+      },
+      {
+        "date": "2026-07-13",
+        "all_time": 11305760,
+        "recent": 1573708
+      },
+      {
+        "date": "2026-07-20",
+        "all_time": 11442695,
+        "recent": 1627675
+      },
+      {
+        "date": "2026-07-27",
+        "all_time": 11580093,
+        "recent": 1666136
+      },
+      {
+        "date": "2026-08-03",
+        "all_time": 11719527,
+        "recent": 1715581
+      },
+      {
+        "date": "2026-08-10",
+        "all_time": 11845963,
+        "recent": 1733069
+      },
+      {
+        "date": "2026-08-17",
+        "all_time": 11978518,
+        "recent": 1713321
+      },
+      {
+        "date": "2026-08-24",
+        "all_time": 12112119,
+        "recent": 1686105
+      },
+      {
+        "date": "2026-08-31",
+        "all_time": 12287910,
+        "recent": 1686434
+      },
+      {
+        "date": "2026-09-07",
+        "all_time": 12463699,
+        "recent": 1728053
+      },
+      {
+        "date": "2026-09-14",
+        "all_time": 12723536,
+        "recent": 1866796
+      },
+      {
+        "date": "2026-09-21",
+        "all_time": 12851955,
+        "recent": 1876297
+      },
+      {
+        "date": "2026-09-28",
+        "all_time": 12965091,
+        "recent": 1858555
+      },
+      {
+        "date": "2026-10-05",
+        "all_time": 13078975,
+        "recent": 1861723
+      },
+      {
+        "date": "2026-10-12",
+        "all_time": 13210189,
+        "recent": 1865137
+      },
+      {
+        "date": "2026-10-19",
+        "all_time": 13325099,
+        "recent": 1835834
+      },
+      {
+        "date": "2026-10-26",
+        "all_time": 13452279,
+        "recent": 1829374
+      },
+      {
+        "date": "2026-11-02",
+        "all_time": 13593086,
+        "recent": 1830858
+      },
+      {
+        "date": "2026-11-09",
+        "all_time": 13746634,
+        "recent": 1861795
+      },
+      {
+        "date": "2026-11-16",
+        "all_time": 13898986,
+        "recent": 1880053
+      },
+      {
+        "date": "2026-11-23",
+        "all_time": 14068258,
+        "recent": 1912229
+      },
+      {
+        "date": "2026-11-30",
+        "all_time": 14290131,
+        "recent": 1956269
+      },
+      {
+        "date": "2026-12-07",
+        "all_time": 14507056,
+        "recent": 1974730
+      },
+      {
+        "date": "2026-12-14",
+        "all_time": 14685451,
+        "recent": 1919175
+      },
+      {
+        "date": "2026-12-21",
+        "all_time": 14832944,
+        "recent": 1951483
+      },
+      {
+        "date": "2026-12-28",
+        "all_time": 14961877,
+        "recent": 1969526
+      }
+    ],
+    "daily": [
+      {
+        "date": "2025-08-22",
+        "other": 11652,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-23",
+        "other": 4204,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-24",
+        "other": 4548,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-25",
+        "other": 13683,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-26",
+        "other": 16011,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-27",
+        "other": 14482,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-28",
+        "other": 13284,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-29",
+        "other": 15625,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-30",
+        "other": 4452,
+        "versions": {}
+      },
+      {
+        "date": "2025-08-31",
+        "other": 7087,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-01",
+        "other": 8462,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-02",
+        "other": 14038,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-03",
+        "other": 14388,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-04",
+        "other": 13268,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-05",
+        "other": 11815,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-06",
+        "other": 3028,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-07",
+        "other": 3944,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-08",
+        "other": 14277,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-09",
+        "other": 14073,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-10",
+        "other": 14074,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-11",
+        "other": 15203,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-12",
+        "other": 12305,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-13",
+        "other": 3836,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-14",
+        "other": 2782,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-15",
+        "other": 15574,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-16",
+        "other": 16892,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-17",
+        "other": 14866,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-18",
+        "other": 14728,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-19",
+        "other": 13522,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-20",
+        "other": 8810,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-21",
+        "other": 6854,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-22",
+        "other": 14520,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-23",
+        "other": 14467,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-24",
+        "other": 16042,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-25",
+        "other": 15876,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-26",
+        "other": 11704,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-27",
+        "other": 3229,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-28",
+        "other": 3024,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-29",
+        "other": 14837,
+        "versions": {}
+      },
+      {
+        "date": "2025-09-30",
+        "other": 15551,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-01",
+        "other": 19413,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-02",
+        "other": 17629,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-03",
+        "other": 16728,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-04",
+        "other": 5060,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-05",
+        "other": 4139,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-06",
+        "other": 18107,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-07",
+        "other": 16313,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-08",
+        "other": 17929,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-09",
+        "other": 17462,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-10",
+        "other": 15337,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-11",
+        "other": 7955,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-12",
+        "other": 5843,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-13",
+        "other": 12438,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-14",
+        "other": 18553,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-15",
+        "other": 18352,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-16",
+        "other": 19389,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-17",
+        "other": 17792,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-18",
+        "other": 6947,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-19",
+        "other": 4823,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-20",
+        "other": 15877,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-21",
+        "other": 16825,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-22",
+        "other": 20757,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-23",
+        "other": 19017,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-24",
+        "other": 17623,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-25",
+        "other": 5886,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-26",
+        "other": 5222,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-27",
+        "other": 18074,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-28",
+        "other": 21214,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-29",
+        "other": 18976,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-30",
+        "other": 13480,
+        "versions": {}
+      },
+      {
+        "date": "2025-10-31",
+        "other": 9959,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-01",
+        "other": 3692,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-02",
+        "other": 2775,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-03",
+        "other": 10182,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-04",
+        "other": 10292,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-05",
+        "other": 11138,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-06",
+        "other": 11122,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-07",
+        "other": 11182,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-08",
+        "other": 3576,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-09",
+        "other": 2279,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-10",
+        "other": 12441,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-11",
+        "other": 11497,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-12",
+        "other": 15291,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-13",
+        "other": 10324,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-14",
+        "other": 10462,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-15",
+        "other": 5269,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-16",
+        "other": 2566,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-17",
+        "other": 11212,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-18",
+        "other": 13504,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-19",
+        "other": 16841,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-20",
+        "other": 14026,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-21",
+        "other": 11341,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-22",
+        "other": 9286,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-23",
+        "other": 10564,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-24",
+        "other": 21243,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-25",
+        "other": 24082,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-26",
+        "other": 15886,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-27",
+        "other": 14163,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-28",
+        "other": 10538,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-29",
+        "other": 7297,
+        "versions": {}
+      },
+      {
+        "date": "2025-11-30",
+        "other": 6961,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-01",
+        "other": 17762,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-02",
+        "other": 18924,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-03",
+        "other": 15129,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-04",
+        "other": 17033,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-05",
+        "other": 18457,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-06",
+        "other": 9204,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-07",
+        "other": 8043,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-08",
+        "other": 9965,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-09",
+        "other": 17800,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-10",
+        "other": 14984,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-11",
+        "other": 10426,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-12",
+        "other": 10393,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-13",
+        "other": 2369,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-14",
+        "other": 2487,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-15",
+        "other": 13661,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-16",
+        "other": 17077,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-17",
+        "other": 12403,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-18",
+        "other": 11347,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-19",
+        "other": 10778,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-20",
+        "other": 3018,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-21",
+        "other": 3322,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-22",
+        "other": 10074,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-23",
+        "other": 10926,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-24",
+        "other": 7558,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-25",
+        "other": 3890,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-26",
+        "other": 5919,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-27",
+        "other": 2882,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-28",
+        "other": 3764,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-29",
+        "other": 10286,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-30",
+        "other": 9575,
+        "versions": {}
+      },
+      {
+        "date": "2025-12-31",
+        "other": 7650,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-01",
+        "other": 4650,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-02",
+        "other": 11291,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-03",
+        "other": 4641,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-04",
+        "other": 3191,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-05",
+        "other": 14166,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-06",
+        "other": 16467,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-07",
+        "other": 13828,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-08",
+        "other": 16276,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-09",
+        "other": 10121,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-10",
+        "other": 3830,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-11",
+        "other": 2817,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-12",
+        "other": 12515,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-13",
+        "other": 13637,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-14",
+        "other": 15070,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-15",
+        "other": 11940,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-16",
+        "other": 10592,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-17",
+        "other": 3545,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-18",
+        "other": 3174,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-19",
+        "other": 7926,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-20",
+        "other": 12725,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-21",
+        "other": 11519,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-22",
+        "other": 12699,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-23",
+        "other": 11847,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-24",
+        "other": 3122,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-25",
+        "other": 4947,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-26",
+        "other": 15374,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-27",
+        "other": 17055,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-28",
+        "other": 15104,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-29",
+        "other": 14171,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-30",
+        "other": 11254,
+        "versions": {}
+      },
+      {
+        "date": "2026-01-31",
+        "other": 4963,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-01",
+        "other": 6897,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-02",
+        "other": 13737,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-03",
+        "other": 14796,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-04",
+        "other": 16412,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-05",
+        "other": 17247,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-06",
+        "other": 14312,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-07",
+        "other": 6179,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-08",
+        "other": 6547,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-09",
+        "other": 16931,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-10",
+        "other": 19514,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-11",
+        "other": 18310,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-12",
+        "other": 18486,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-13",
+        "other": 18289,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-14",
+        "other": 9686,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-15",
+        "other": 9023,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-16",
+        "other": 13310,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-17",
+        "other": 17996,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-18",
+        "other": 17447,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-19",
+        "other": 14355,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-20",
+        "other": 12130,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-21",
+        "other": 5302,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-22",
+        "other": 5776,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-23",
+        "other": 14729,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-24",
+        "other": 14608,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-25",
+        "other": 16528,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-26",
+        "other": 17720,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-27",
+        "other": 14479,
+        "versions": {}
+      },
+      {
+        "date": "2026-02-28",
+        "other": 9141,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-01",
+        "other": 11905,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-02",
+        "other": 16286,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-03",
+        "other": 19603,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-04",
+        "other": 20674,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-05",
+        "other": 20883,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-06",
+        "other": 19067,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-07",
+        "other": 14245,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-08",
+        "other": 10809,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-09",
+        "other": 20729,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-10",
+        "other": 23883,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-11",
+        "other": 19110,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-12",
+        "other": 22570,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-13",
+        "other": 16988,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-14",
+        "other": 8500,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-15",
+        "other": 9943,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-16",
+        "other": 17607,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-17",
+        "other": 19903,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-18",
+        "other": 25353,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-19",
+        "other": 23842,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-20",
+        "other": 22975,
+        "versions": {
+          "2148511": 70
+        }
+      },
+      {
+        "date": "2026-03-21",
+        "other": 4124,
+        "versions": {
+          "2148511": 10491
+        }
+      },
+      {
+        "date": "2026-03-22",
+        "other": 4299,
+        "versions": {
+          "2148511": 7734
+        }
+      },
+      {
+        "date": "2026-03-23",
+        "other": 5877,
+        "versions": {
+          "2148511": 14048
+        }
+      },
+      {
+        "date": "2026-03-24",
+        "other": 4548,
+        "versions": {
+          "2148511": 9456
+        }
+      },
+      {
+        "date": "2026-03-25",
+        "other": 13771,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-26",
+        "other": 14312,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-27",
+        "other": 11706,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-28",
+        "other": 7082,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-29",
+        "other": 5620,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-30",
+        "other": 16249,
+        "versions": {}
+      },
+      {
+        "date": "2026-03-31",
+        "other": 14149,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-01",
+        "other": 16149,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-02",
+        "other": 14943,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-03",
+        "other": 14427,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-04",
+        "other": 10976,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-05",
+        "other": 9304,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-06",
+        "other": 10534,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-07",
+        "other": 13056,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-08",
+        "other": 12505,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-09",
+        "other": 14167,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-10",
+        "other": 12471,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-11",
+        "other": 8161,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-12",
+        "other": 6039,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-13",
+        "other": 14711,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-14",
+        "other": 15508,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-15",
+        "other": 14506,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-16",
+        "other": 15105,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-17",
+        "other": 13240,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-18",
+        "other": 6376,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-19",
+        "other": 5726,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-20",
+        "other": 15216,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-21",
+        "other": 12842,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-22",
+        "other": 13797,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-23",
+        "other": 18852,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-24",
+        "other": 17173,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-25",
+        "other": 9814,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-26",
+        "other": 8716,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-27",
+        "other": 15409,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-28",
+        "other": 15216,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-29",
+        "other": 16843,
+        "versions": {}
+      },
+      {
+        "date": "2026-04-30",
+        "other": 17218,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-01",
+        "other": 11838,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-02",
+        "other": 7790,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-03",
+        "other": 6768,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-04",
+        "other": 13064,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-05",
+        "other": 16508,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-06",
+        "other": 13226,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-07",
+        "other": 16102,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-08",
+        "other": 18159,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-09",
+        "other": 10784,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-10",
+        "other": 10282,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-11",
+        "other": 20210,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-12",
+        "other": 20229,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-13",
+        "other": 19967,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-14",
+        "other": 17645,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-15",
+        "other": 23595,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-16",
+        "other": 10907,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-17",
+        "other": 11906,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-18",
+        "other": 34480,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-19",
+        "other": 33842,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-20",
+        "other": 35113,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-21",
+        "other": 26040,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-22",
+        "other": 22905,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-23",
+        "other": 14909,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-24",
+        "other": 19329,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-25",
+        "other": 19392,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-26",
+        "other": 23163,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-27",
+        "other": 40635,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-28",
+        "other": 35120,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-29",
+        "other": 27536,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-30",
+        "other": 11032,
+        "versions": {}
+      },
+      {
+        "date": "2026-05-31",
+        "other": 12576,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-01",
+        "other": 21349,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-02",
+        "other": 27281,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-03",
+        "other": 23882,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-04",
+        "other": 23868,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-05",
+        "other": 17529,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-06",
+        "other": 8171,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-07",
+        "other": 12693,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-08",
+        "other": 23837,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-09",
+        "other": 24253,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-10",
+        "other": 20681,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-11",
+        "other": 19146,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-12",
+        "other": 18733,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-13",
+        "other": 8010,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-14",
+        "other": 8216,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-15",
+        "other": 22880,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-16",
+        "other": 23498,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-17",
+        "other": 20951,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-18",
+        "other": 19062,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-19",
+        "other": 16889,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-20",
+        "other": 8890,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-21",
+        "other": 8455,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-22",
+        "other": 21644,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-23",
+        "other": 23052,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-24",
+        "other": 21929,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-25",
+        "other": 20339,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-26",
+        "other": 19675,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-27",
+        "other": 11296,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-28",
+        "other": 11591,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-29",
+        "other": 23461,
+        "versions": {}
+      },
+      {
+        "date": "2026-06-30",
+        "other": 22617,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-01",
+        "other": 21329,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-02",
+        "other": 18834,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-03",
+        "other": 14246,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-04",
+        "other": 8915,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-05",
+        "other": 8472,
+        "versions": {
+          "2721267": 445
+        }
+      },
+      {
+        "date": "2026-07-06",
+        "other": 6459,
+        "versions": {
+          "2721267": 11572
+        }
+      },
+      {
+        "date": "2026-07-07",
+        "other": 6355,
+        "versions": {
+          "2721267": 14106
+        }
+      },
+      {
+        "date": "2026-07-08",
+        "other": 7164,
+        "versions": {
+          "2721267": 13108
+        }
+      },
+      {
+        "date": "2026-07-09",
+        "other": 10126,
+        "versions": {
+          "2721267": 11982
+        }
+      },
+      {
+        "date": "2026-07-10",
+        "other": 9468,
+        "versions": {
+          "2721267": 13088
+        }
+      },
+      {
+        "date": "2026-07-11",
+        "other": 4783,
+        "versions": {
+          "2721267": 7818
+        }
+      },
+      {
+        "date": "2026-07-12",
+        "other": 2559,
+        "versions": {
+          "2721267": 7903
+        }
+      },
+      {
+        "date": "2026-07-13",
+        "other": 8299,
+        "versions": {
+          "2721267": 11977
+        }
+      },
+      {
+        "date": "2026-07-14",
+        "other": 7396,
+        "versions": {
+          "2721267": 12152
+        }
+      },
+      {
+        "date": "2026-07-15",
+        "other": 20140,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-16",
+        "other": 23950,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-17",
+        "other": 21509,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-18",
+        "other": 12546,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-19",
+        "other": 19008,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-20",
+        "other": 21488,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-21",
+        "other": 25609,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-22",
+        "other": 22969,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-23",
+        "other": 22763,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-24",
+        "other": 21391,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-25",
+        "other": 12217,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-26",
+        "other": 11003,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-27",
+        "other": 20484,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-28",
+        "other": 22830,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-29",
+        "other": 24748,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-30",
+        "other": 21202,
+        "versions": {}
+      },
+      {
+        "date": "2026-07-31",
+        "other": 22208,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-01",
+        "other": 15132,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-02",
+        "other": 12870,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-03",
+        "other": 20966,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-04",
+        "other": 22226,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-05",
+        "other": 26016,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-06",
+        "other": 20486,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-07",
+        "other": 17493,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-08",
+        "other": 9364,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-09",
+        "other": 9933,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-10",
+        "other": 17947,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-11",
+        "other": 21409,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-12",
+        "other": 20754,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-13",
+        "other": 20061,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-14",
+        "other": 24177,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-15",
+        "other": 14747,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-16",
+        "other": 13500,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-17",
+        "other": 19350,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-18",
+        "other": 21522,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-19",
+        "other": 20882,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-20",
+        "other": 19483,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-21",
+        "other": 27148,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-22",
+        "other": 10211,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-23",
+        "other": 15033,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-24",
+        "other": 21730,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-25",
+        "other": 22634,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-26",
+        "other": 22598,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-27",
+        "other": 29714,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-28",
+        "other": 46490,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-29",
+        "other": 13917,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-30",
+        "other": 14774,
+        "versions": {}
+      },
+      {
+        "date": "2026-08-31",
+        "other": 21153,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-01",
+        "other": 29833,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-02",
+        "other": 26744,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-03",
+        "other": 22640,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-04",
+        "other": 22110,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-05",
+        "other": 19834,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-06",
+        "other": 27444,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-07",
+        "other": 41447,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-08",
+        "other": 39007,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-09",
+        "other": 23939,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-10",
+        "other": 38430,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-11",
+        "other": 29557,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-12",
+        "other": 41542,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-13",
+        "other": 43858,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-14",
+        "other": 36805,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-15",
+        "other": 20410,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-16",
+        "other": 17976,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-17",
+        "other": 21155,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-18",
+        "other": 19791,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-19",
+        "other": 9054,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-20",
+        "other": 12366,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-21",
+        "other": 17341,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-22",
+        "other": 18073,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-23",
+        "other": 18216,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-24",
+        "other": 21226,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-25",
+        "other": 17773,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-26",
+        "other": 10220,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-27",
+        "other": 10323,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-28",
+        "other": 17537,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-29",
+        "other": 16055,
+        "versions": {}
+      },
+      {
+        "date": "2026-09-30",
+        "other": 18057,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-01",
+        "other": 18703,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-02",
+        "other": 21752,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-03",
+        "other": 11270,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-04",
+        "other": 10475,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-05",
+        "other": 19028,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-06",
+        "other": 16605,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-07",
+        "other": 18083,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-08",
+        "other": 25538,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-09",
+        "other": 25333,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-10",
+        "other": 13720,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-11",
+        "other": 13442,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-12",
+        "other": 15797,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-13",
+        "other": 18212,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-14",
+        "other": 17763,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-15",
+        "other": 17561,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-16",
+        "other": 19087,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-17",
+        "other": 13401,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-18",
+        "other": 12123,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-19",
+        "other": 21729,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-20",
+        "other": 20244,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-21",
+        "other": 22754,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-22",
+        "other": 22041,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-23",
+        "other": 21507,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-24",
+        "other": 12040,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-25",
+        "other": 10526,
+        "versions": {}
+      },
+      {
+        "date": "2026-10-26",
+        "other": 17003,
+        "versions": {
+          "3616242": 2246
+        }
+      },
+      {
+        "date": "2026-10-27",
+        "other": 9877,
+        "versions": {
+          "3616242": 8708
+        }
+      },
+      {
+        "date": "2026-10-28",
+        "other": 11480,
+        "versions": {
+          "3616242": 9160
+        }
+      },
+      {
+        "date": "2026-10-29",
+        "other": 14358,
+        "versions": {
+          "3616242": 9520
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "other": 13032,
+        "versions": {
+          "3616242": 8788
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "other": 9005,
+        "versions": {
+          "3616242": 5548
+        }
+      },
+      {
+        "date": "2026-11-01",
+        "other": 10791,
+        "versions": {
+          "3616242": 7711
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "other": 10870,
+        "versions": {
+          "3616242": 9646
+        }
+      },
+      {
+        "date": "2026-11-03",
+        "other": 12027,
+        "versions": {
+          "3616242": 2095,
+          "3691458": 12226
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "other": 14434,
+        "versions": {
+          "3616242": 1574,
+          "3691458": 9997
+        }
+      },
+      {
+        "date": "2026-11-05",
+        "other": 13294,
+        "versions": {
+          "3616242": 910,
+          "3691458": 7985
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "other": 11297,
+        "versions": {
+          "3616242": 1777,
+          "3691458": 7504
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "other": 6560,
+        "versions": {
+          "3616242": 1414,
+          "3691458": 5733
+        }
+      },
+      {
+        "date": "2026-11-08",
+        "other": 8617,
+        "versions": {
+          "3616242": 1572,
+          "3691458": 9869
+        }
+      },
+      {
+        "date": "2026-11-09",
+        "other": 10118,
+        "versions": {
+          "3616242": 1409,
+          "3691458": 15800
+        }
+      },
+      {
+        "date": "2026-11-10",
+        "other": 8957,
+        "versions": {
+          "3616242": 809,
+          "3691458": 13894
+        }
+      },
+      {
+        "date": "2026-11-11",
+        "other": 8644,
+        "versions": {
+          "3616242": 1344,
+          "3691458": 13589
+        }
+      },
+      {
+        "date": "2026-11-12",
+        "other": 12487,
+        "versions": {
+          "3616242": 909,
+          "3691458": 13502
+        }
+      },
+      {
+        "date": "2026-11-13",
+        "other": 11552,
+        "versions": {
+          "3616242": 699,
+          "3691458": 11342,
+          "3814510": 20,
+          "3815135": 630
+        }
+      },
+      {
+        "date": "2026-11-14",
+        "other": 8520,
+        "versions": {
+          "3616242": 685,
+          "3691458": 1461,
+          "3814510": 5,
+          "3815135": 6152
+        }
+      },
+      {
+        "date": "2026-11-15",
+        "other": 6182,
+        "versions": {
+          "3616242": 941,
+          "3691458": 1019,
+          "3815135": 5315
+        }
+      },
+      {
+        "date": "2026-11-16",
+        "other": 11327,
+        "versions": {
+          "3616242": 1378,
+          "3691458": 1637,
+          "3814510": 1,
+          "3815135": 9080
+        }
+      },
+      {
+        "date": "2026-11-17",
+        "other": 12349,
+        "versions": {
+          "3616242": 1334,
+          "3691458": 1579,
+          "3815135": 9289
+        }
+      },
+      {
+        "date": "2026-11-18",
+        "other": 11566,
+        "versions": {
+          "3616242": 904,
+          "3691458": 2096,
+          "3815135": 12987
+        }
+      },
+      {
+        "date": "2026-11-19",
+        "other": 15923,
+        "versions": {
+          "3616242": 1002,
+          "3691458": 1470,
+          "3815135": 11708
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "other": 11844,
+        "versions": {
+          "3616242": 1101,
+          "3691458": 1961,
+          "3815135": 12283
+        }
+      },
+      {
+        "date": "2026-11-21",
+        "other": 8490,
+        "versions": {
+          "3616242": 606,
+          "3691458": 1391,
+          "3815135": 8756
+        }
+      },
+      {
+        "date": "2026-11-22",
+        "other": 6458,
+        "versions": {
+          "3616242": 511,
+          "3691458": 1760,
+          "3815135": 7166
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "other": 15385,
+        "versions": {
+          "3616242": 1011,
+          "3691458": 1954,
+          "3814510": 1,
+          "3815135": 12715
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "other": 30978,
+        "versions": {
+          "3616242": 499,
+          "3691458": 2042,
+          "3814510": 4,
+          "3815135": 11259
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "other": 23774,
+        "versions": {
+          "3616242": 549,
+          "3691458": 1234,
+          "3815135": 12078
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "other": 21157,
+        "versions": {
+          "3616242": 521,
+          "3691458": 1606,
+          "3815135": 10775
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "other": 16919,
+        "versions": {
+          "3616242": 406,
+          "3691458": 1004,
+          "3815135": 9569
+        }
+      },
+      {
+        "date": "2026-11-28",
+        "other": 15548,
+        "versions": {
+          "3616242": 379,
+          "3691458": 678,
+          "3815135": 8189
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "other": 12084,
+        "versions": {
+          "3616242": 330,
+          "3691458": 822,
+          "3815135": 7954
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "other": 17572,
+        "versions": {
+          "3616242": 519,
+          "3691458": 1067,
+          "3814510": 1,
+          "3815135": 12960
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "other": 20704,
+        "versions": {
+          "3616242": 683,
+          "3691458": 1443,
+          "3815135": 10224
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "other": 15338,
+        "versions": {
+          "3616242": 319,
+          "3691458": 1327,
+          "3815135": 9565
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "other": 14873,
+        "versions": {
+          "3616242": 318,
+          "3691458": 1163,
+          "3815135": 8870
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "other": 25301,
+        "versions": {
+          "3616242": 302,
+          "3691458": 1160,
+          "3815135": 10291
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "other": 17194,
+        "versions": {
+          "3616242": 336,
+          "3691458": 915,
+          "3815135": 6782
+        }
+      },
+      {
+        "date": "2026-12-06",
+        "other": 30657,
+        "versions": {
+          "3616242": 319,
+          "3691458": 747,
+          "3815135": 7710
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "other": 14293,
+        "versions": {
+          "3616242": 653,
+          "3691458": 1286,
+          "3815135": 9565
+        }
+      },
+      {
+        "date": "2026-12-08",
+        "other": 17167,
+        "versions": {
+          "3616242": 624,
+          "3691458": 1222,
+          "3815135": 9933
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "other": 19658,
+        "versions": {
+          "3616242": 664,
+          "3691458": 996,
+          "3815135": 9672
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "other": 19389,
+        "versions": {
+          "3616242": 890,
+          "3691458": 1181,
+          "3814510": 1,
+          "3815135": 12579
+        }
+      },
+      {
+        "date": "2026-12-11",
+        "other": 11404,
+        "versions": {
+          "3616242": 811,
+          "3691458": 1019,
+          "3815135": 10511
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "other": 6148,
+        "versions": {
+          "3616242": 421,
+          "3691458": 723,
+          "3815135": 9269
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "other": 5823,
+        "versions": {
+          "3616242": 390,
+          "3691458": 665,
+          "3815135": 8885
+        }
+      },
+      {
+        "date": "2026-12-14",
+        "other": 8907,
+        "versions": {
+          "3616242": 697,
+          "3691458": 833,
+          "3815135": 11366,
+          "4206695": 671
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "other": 11806,
+        "versions": {
+          "3616242": 710,
+          "3691458": 1037,
+          "3815135": 5793,
+          "4206695": 7914
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "other": 14791,
+        "versions": {
+          "3616242": 571,
+          "3691458": 1271,
+          "3815135": 6814,
+          "4206695": 8193
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "other": 10937,
+        "versions": {
+          "3616242": 525,
+          "3691458": 1235,
+          "3815135": 4384,
+          "4206695": 7431
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "other": 8650,
+        "versions": {
+          "3616242": 499,
+          "3691458": 1355,
+          "3815135": 2703,
+          "4206695": 7642
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "other": 6532,
+        "versions": {
+          "3616242": 232,
+          "3691458": 660,
+          "3815135": 2303,
+          "4206695": 4737
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "other": 4660,
+        "versions": {
+          "3616242": 235,
+          "3691458": 861,
+          "3815135": 1611,
+          "4206695": 5056
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "other": 6995,
+        "versions": {
+          "3616242": 495,
+          "3691458": 982,
+          "3815135": 2711,
+          "4206695": 7850
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "other": 8103,
+        "versions": {
+          "3616242": 456,
+          "3691458": 822,
+          "3815135": 4514,
+          "4206695": 8339
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "other": 7353,
+        "versions": {
+          "3616242": 592,
+          "3691458": 711,
+          "3815135": 4078,
+          "4206695": 8227
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "other": 5268,
+        "versions": {
+          "3616242": 511,
+          "3691458": 837,
+          "3815135": 3090,
+          "4206695": 9023
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "other": 4795,
+        "versions": {
+          "3616242": 393,
+          "3691458": 1110,
+          "3815135": 3145,
+          "4206695": 7205
+        }
+      },
+      {
+        "date": "2026-12-26",
+        "other": 5220,
+        "versions": {
+          "3616242": 351,
+          "3691458": 1107,
+          "3815135": 2033,
+          "4206695": 8042
+        }
+      },
+      {
+        "date": "2026-12-27",
+        "other": 3806,
+        "versions": {
+          "3616242": 294,
+          "3691458": 692,
+          "3815135": 2462,
+          "4206695": 7294
+        }
+      },
+      {
+        "date": "2026-12-28",
+        "other": 1913,
+        "versions": {
+          "3616242": 127,
+          "3691458": 248,
+          "3815135": 719,
+          "4206695": 2773
+        }
+      }
+    ]
+  }
+]

@@ -3,12 +3,17 @@
 
 //! Chart generation for download statistics visualization.
 
-use crate::canvas::{Canvas, HEIGHT, Point, Typeface, WIDTH};
+use crate::{
+    aggregate::WeeklyStats,
+    canvas::{Canvas, HEIGHT, Point, Typeface, WIDTH},
+    data::{DownloadData, GithubSnapshot, ReleaseDownloads},
+    format::{format_compact, format_number},
+};
 use anyhow::{Context, Result};
 use camino::Utf8Path;
 use chrono::{Datelike, Days, Months, NaiveDate};
 use plotters::style::{Color, RGBColor, text_anchor::HPos};
-use rusqlite::Connection;
+use std::collections::{BTreeMap, BTreeSet};
 
 // Colors: based on the nexte.st theme, which uses a deep teal with a muted rose accent.
 const TEXT_PRIMARY: RGBColor = RGBColor(0, 68, 85); // The site's primary color, #045.
@@ -40,18 +45,19 @@ const LINE_WIDTH: f64 = 3.0;
 const WASH_OPACITY: f64 = 0.08;
 const BAND_OPACITY: f64 = 0.22;
 
-/// Generate all charts from the database.
-pub fn generate_all_charts(conn: &Connection, output_dir: &Utf8Path) -> Result<()> {
-    std::fs::create_dir_all(output_dir.as_std_path())
+/// Generate all charts from the collected data.
+pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result<()> {
+    std::fs::create_dir_all(output_dir)
         .with_context(|| format!("failed to create output directory at {}", output_dir))?;
 
     println!("\nGenerating charts...");
+    let weekly = WeeklyStats::new(data);
 
-    generate_weekly_trends(conn, &output_dir.join("weekly-trends.png"))?;
-    generate_cumulative_github(conn, &output_dir.join("cumulative-total.png"))?;
-    generate_github_by_version(conn, &output_dir.join("github-by-version.png"))?;
-    generate_source_comparison(conn, &output_dir.join("source-comparison.png"))?;
-    generate_downloads_badge(conn, &output_dir.join("downloads-badge.svg"))?;
+    generate_weekly_trends(&weekly, &output_dir.join("weekly-trends.png"))?;
+    generate_cumulative_total(data, &output_dir.join("cumulative-total.png"))?;
+    generate_github_by_version(data, &weekly, &output_dir.join("github-by-version.png"))?;
+    generate_source_comparison(&weekly, &output_dir.join("source-comparison.png"))?;
+    generate_downloads_badge(data, &output_dir.join("downloads-badge.svg"))?;
 
     println!("  Charts saved to {}.", output_dir);
     Ok(())
@@ -63,7 +69,7 @@ struct Plot<'a, 'b> {
     canvas: &'a Canvas<'b>,
     min_date: NaiveDate,
     max_date: NaiveDate,
-    max_downloads: i64,
+    max_downloads: u64,
 }
 
 impl<'a, 'b> Plot<'a, 'b> {
@@ -80,7 +86,7 @@ impl<'a, 'b> Plot<'a, 'b> {
         title: &str,
         subtitle: &str,
         (min_date, max_date): (NaiveDate, NaiveDate),
-        max_downloads: i64,
+        max_downloads: u64,
     ) -> Result<Self> {
         let plot = Self {
             canvas,
@@ -123,7 +129,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             self.canvas
                 .line(&[(Self::LEFT, y), (Self::RIGHT, y)], color, 1.0)?;
             self.canvas.text(
-                &format_compact(downloads as u64),
+                &format_compact(downloads),
                 (Self::MARGIN, y + 6.0),
                 HPos::Left,
                 Typeface::Inter,
@@ -161,8 +167,8 @@ impl<'a, 'b> Plot<'a, 'b> {
     /// Fills the area between two lines, which must have the same dates.
     fn draw_band(
         &self,
-        lower: &[(NaiveDate, i64)],
-        upper: &[(NaiveDate, i64)],
+        lower: &[(NaiveDate, u64)],
+        upper: &[(NaiveDate, u64)],
         color: RGBColor,
         opacity: f64,
     ) -> Result<()> {
@@ -172,12 +178,12 @@ impl<'a, 'b> Plot<'a, 'b> {
     }
 
     /// Fills the area under a line.
-    fn draw_wash(&self, series: &[(NaiveDate, i64)], color: RGBColor) -> Result<()> {
+    fn draw_area(&self, series: &[(NaiveDate, u64)], color: RGBColor, opacity: f64) -> Result<()> {
         let baseline: Vec<_> = series.iter().map(|(date, _)| (*date, 0)).collect();
-        self.draw_band(&baseline, series, color, WASH_OPACITY)
+        self.draw_band(&baseline, series, color, opacity)
     }
 
-    fn draw_line(&self, series: &[(NaiveDate, i64)], color: RGBColor) -> Result<()> {
+    fn draw_line(&self, series: &[(NaiveDate, u64)], color: RGBColor) -> Result<()> {
         self.canvas.line(&self.points(series), color, LINE_WIDTH)
     }
 
@@ -185,7 +191,7 @@ impl<'a, 'b> Plot<'a, 'b> {
     fn draw_labeled_line(
         &self,
         name: &str,
-        series: &[(NaiveDate, i64)],
+        series: &[(NaiveDate, u64)],
         color: RGBColor,
     ) -> Result<()> {
         self.draw_line(series, color)?;
@@ -197,7 +203,7 @@ impl<'a, 'b> Plot<'a, 'b> {
     }
 
     /// Draws a name and value to the right of the chart, at the height of `position`.
-    fn draw_end_label(&self, name: &str, downloads: i64, position: i64) -> Result<()> {
+    fn draw_end_label(&self, name: &str, downloads: u64, position: u64) -> Result<()> {
         let x = Self::RIGHT + 22.0;
         let y = self.y(position);
         self.canvas.text(
@@ -209,7 +215,7 @@ impl<'a, 'b> Plot<'a, 'b> {
             TEXT_SECONDARY,
         )?;
         self.canvas.text(
-            &format_compact(downloads as u64),
+            &format_compact(downloads),
             (x, y + 22.0),
             HPos::Left,
             Typeface::FigtreeLight,
@@ -219,7 +225,7 @@ impl<'a, 'b> Plot<'a, 'b> {
     }
 
     /// Draws a legend with a value for each entry, in a row between the subtitle and the chart.
-    fn draw_legend(&self, entries: &[(String, i64, RGBColor)]) -> Result<()> {
+    fn draw_legend(&self, entries: &[(String, u64, RGBColor)]) -> Result<()> {
         const ENTRY_WIDTH: f64 = 210.0;
         const BASELINE: f64 = 170.0;
 
@@ -237,7 +243,7 @@ impl<'a, 'b> Plot<'a, 'b> {
                 TEXT_SECONDARY,
             )?;
             self.canvas.text(
-                &format_compact(*downloads as u64),
+                &format_compact(*downloads),
                 (left + 160.0, BASELINE),
                 HPos::Right,
                 Typeface::Inter,
@@ -248,7 +254,7 @@ impl<'a, 'b> Plot<'a, 'b> {
         Ok(())
     }
 
-    fn points(&self, series: &[(NaiveDate, i64)]) -> Vec<Point> {
+    fn points(&self, series: &[(NaiveDate, u64)]) -> Vec<Point> {
         series
             .iter()
             .map(|(date, downloads)| (self.x(*date), self.y(*downloads)))
@@ -262,38 +268,17 @@ impl<'a, 'b> Plot<'a, 'b> {
         Self::LEFT + (Self::RIGHT - Self::LEFT) * days as f64 / total_days as f64
     }
 
-    fn y(&self, downloads: i64) -> f64 {
+    fn y(&self, downloads: u64) -> f64 {
         Self::BOTTOM - (Self::BOTTOM - Self::TOP) * downloads as f64 / self.max_downloads as f64
     }
 }
 
 /// Generate weekly download trends chart (line chart).
-fn generate_weekly_trends(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    let mut stmt = conn.prepare(
-        "SELECT week_start, SUM(downloads) as total
-         FROM weekly_stats
-         WHERE source = 'crates'
-         GROUP BY week_start
-         ORDER BY week_start ASC",
-    )?;
-
-    let data: Vec<(NaiveDate, i64)> = stmt
-        .query_map([], |row| {
-            let date_str: String = row.get(0)?;
-            let downloads: i64 = row.get(1)?;
-            let date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-                .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-            Ok((date, downloads))
-        })?
-        .collect::<Result<Vec<_>, _>>()?;
-
-    if data.is_empty() {
+fn generate_weekly_trends(weekly: &WeeklyStats, output_path: &Utf8Path) -> Result<()> {
+    let series = Vec::from_iter(weekly.crates_io_totals());
+    let (Some(&(min_date, _)), Some(&(max_date, latest))) = (series.first(), series.last()) else {
         return Ok(());
-    }
-
-    let (min_date, _) = *data.first().unwrap();
-    let (max_date, latest) = *data.last().unwrap();
-    let max_downloads = data.iter().map(|(_, d)| *d).max().unwrap();
+    };
 
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
@@ -301,87 +286,42 @@ fn generate_weekly_trends(conn: &Connection, output_path: &Utf8Path) -> Result<(
             "cargo-nextest weekly downloads: crates.io",
             &weekly_subtitle(latest, max_date),
             (min_date, max_date),
-            max_downloads,
+            max_value(&series),
         )?;
-        plot.draw_wash(&data, CRATES_COLOR)?;
-        plot.draw_labeled_line("crates.io", &data, CRATES_COLOR)
+        plot.draw_area(&series, CRATES_COLOR, WASH_OPACITY)?;
+        plot.draw_labeled_line("crates.io", &series, CRATES_COLOR)
     })?;
     println!("  • weekly-trends.png");
     Ok(())
 }
 
-/// Generate cumulative GitHub downloads chart.
-fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    use std::collections::{HashMap, HashSet};
+/// Generate cumulative downloads chart for all sources (stacked area).
+fn generate_cumulative_total(data: &DownloadData, output_path: &Utf8Path) -> Result<()> {
+    let github_data = data.github_cumulative();
+    let crates_data = data.crates_io_cumulative();
+    let dates: BTreeSet<NaiveDate> = github_data
+        .keys()
+        .chain(crates_data.keys())
+        .copied()
+        .collect();
 
-    let mut dates_set: HashSet<NaiveDate> = HashSet::new();
-
-    let mut github_stmt = conn.prepare(
-        "SELECT date, SUM(download_count) as total
-         FROM github_snapshots
-         GROUP BY date
-         ORDER BY date ASC",
-    )?;
-
-    let github_data: HashMap<NaiveDate, i64> = github_stmt
-        .query_map([], |row| {
-            let date_str: String = row.get(0)?;
-            let downloads: i64 = row.get(1)?;
-            let date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-                .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-            Ok((date, downloads))
-        })?
-        .collect::<Result<HashMap<_, _>, _>>()?;
-
-    dates_set.extend(github_data.keys());
-
-    let mut crates_stmt = conn.prepare(
-        "SELECT date, SUM(total_downloads) as total
-         FROM crates_metadata
-         GROUP BY date
-         ORDER BY date ASC",
-    )?;
-
-    let crates_data: HashMap<NaiveDate, i64> = crates_stmt
-        .query_map([], |row| {
-            let date_str: String = row.get(0)?;
-            let downloads: i64 = row.get(1)?;
-            let date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-                .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-            Ok((date, downloads))
-        })?
-        .collect::<Result<HashMap<_, _>, _>>()?;
-
-    dates_set.extend(crates_data.keys());
-
-    if dates_set.is_empty() {
-        return Ok(());
-    }
-
-    let mut dates: Vec<NaiveDate> = dates_set.into_iter().collect();
-    dates.sort();
-
-    let min_date = *dates.first().unwrap();
-    let max_date = *dates.last().unwrap();
-
-    let github_series: Vec<(NaiveDate, i64)> = dates
+    let github_series: Vec<(NaiveDate, u64)> = dates
         .iter()
         .map(|d| (*d, github_data.get(d).copied().unwrap_or(0)))
         .collect();
 
-    let stacked_series: Vec<(NaiveDate, i64)> = dates
+    let stacked_series: Vec<(NaiveDate, u64)> = github_series
         .iter()
-        .map(|d| {
-            let github = github_data.get(d).copied().unwrap_or(0);
-            let crates = crates_data.get(d).copied().unwrap_or(0);
-            (*d, github + crates)
-        })
+        .map(|(d, github)| (*d, github + crates_data.get(d).copied().unwrap_or(0)))
         .collect();
-    let max_total = stacked_series.iter().map(|(_, d)| *d).max().unwrap();
 
-    let baseline: Vec<(NaiveDate, i64)> = dates.iter().map(|d| (*d, 0)).collect();
-    let (_, latest_github) = *github_series.last().unwrap();
-    let (_, latest_total) = *stacked_series.last().unwrap();
+    let (Some(&(_, latest_github)), Some(&(min_date, _)), Some(&(max_date, latest_total))) = (
+        github_series.last(),
+        stacked_series.first(),
+        stacked_series.last(),
+    ) else {
+        return Ok(());
+    };
 
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
@@ -389,9 +329,9 @@ fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Resu
             "cargo-nextest cumulative downloads: all sources",
             &cumulative_subtitle(latest_total, max_date),
             (min_date, max_date),
-            max_total,
+            max_value(&stacked_series),
         )?;
-        plot.draw_band(&baseline, &github_series, GITHUB_COLOR, BAND_OPACITY)?;
+        plot.draw_area(&github_series, GITHUB_COLOR, BAND_OPACITY)?;
         plot.draw_band(&github_series, &stacked_series, CRATES_COLOR, BAND_OPACITY)?;
         plot.draw_line(&stacked_series, CRATES_COLOR)?;
         plot.draw_line(&github_series, GITHUB_COLOR)?;
@@ -408,93 +348,42 @@ fn generate_cumulative_github(conn: &Connection, output_path: &Utf8Path) -> Resu
     Ok(())
 }
 
-/// Version info for chart categorization.
-#[derive(Debug, Clone)]
-struct VersionInfo {
-    tag: String,
-    version: semver::Version,
-}
-
 /// Generate weekly GitHub downloads by version chart (stacked area).
-fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    use std::collections::{BTreeMap, HashMap};
-
-    let mut tag_stmt = conn.prepare(
-        "SELECT release_tag, SUM(download_count) as total
-         FROM github_snapshots
-         WHERE date = (SELECT MAX(date) FROM github_snapshots)
-           AND release_tag LIKE 'cargo-nextest-%'
-         GROUP BY release_tag
-         ORDER BY release_tag DESC",
-    )?;
-
-    let all_tags: Vec<(String, i64)> = tag_stmt
-        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
-        .collect::<Result<Vec<_>, _>>()?;
-
-    if all_tags.is_empty() {
+fn generate_github_by_version(
+    data: &DownloadData,
+    weekly: &WeeklyStats,
+    output_path: &Utf8Path,
+) -> Result<()> {
+    let Some(latest_snapshot) = data.github.last() else {
         return Ok(());
-    }
+    };
 
-    let mut versions: Vec<(VersionInfo, i64)> = all_tags
-        .into_iter()
-        .filter_map(|(tag, downloads)| {
-            tag.strip_prefix("cargo-nextest-")
-                .and_then(|v| semver::Version::parse(v).ok())
-                .map(|version| (VersionInfo { tag, version }, downloads))
-        })
+    let versions: BTreeMap<semver::Version, &ReleaseDownloads> = latest_snapshot
+        .releases
+        .iter()
+        .filter_map(|release| Some((release.version()?, release)))
         .collect();
-
-    versions.sort_by(|a, b| b.0.version.cmp(&a.0.version));
 
     // Filter out versions with trivial downloads (<10k or <0.5% of max), keep the most recent ones.
-    let max_downloads = versions.iter().map(|(_, d)| *d).max().unwrap_or(0);
-    let threshold = (max_downloads as f64 * 0.005).max(10_000.0) as i64;
-
-    let top_versions: Vec<VersionInfo> = versions
-        .into_iter()
-        .filter(|(_, downloads)| *downloads >= threshold)
-        .take(VERSION_COLORS.len())
-        .map(|(info, _)| info)
-        .collect();
-
-    let mut stmt = conn.prepare(
-        "SELECT week_start, identifier, downloads
-         FROM weekly_stats
-         WHERE source = 'github'",
-    )?;
-    let rows = stmt.query_map([], |row| {
-        let date_str: String = row.get(0)?;
-        let tag: String = row.get(1)?;
-        let downloads: i64 = row.get(2)?;
-        let date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-            .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-        Ok((date, tag, downloads))
-    })?;
-
-    let mut downloads_by_week: BTreeMap<NaiveDate, HashMap<String, i64>> = BTreeMap::new();
-    for row in rows {
-        let (week_start, tag, downloads) = row?;
-        downloads_by_week
-            .entry(week_start)
-            .or_default()
-            .insert(tag, downloads);
-    }
+    let max_downloads = versions
+        .values()
+        .map(|release| release.total())
+        .max()
+        .unwrap_or(0);
+    let threshold = (max_downloads as f64 * 0.005).max(10_000.0) as u64;
+    let top_versions = versions
+        .iter()
+        .rev()
+        .filter(|(_, release)| release.total() >= threshold);
 
     // Only the most recent versions have their own colors, so older weeks would be all gray.
-    let skipped_weeks = downloads_by_week.len().saturating_sub(VERSION_CHART_WEEKS);
-    let weeks: Vec<(NaiveDate, HashMap<String, i64>)> =
-        downloads_by_week.into_iter().skip(skipped_weeks).collect();
-
-    let totals: Vec<(NaiveDate, i64)> = weeks
-        .iter()
-        .map(|(week_start, downloads)| (*week_start, downloads.values().sum()))
-        .collect();
+    let skipped_weeks = weekly.github.len().saturating_sub(VERSION_CHART_WEEKS);
+    let weeks: Vec<&BTreeMap<String, u64>> = weekly.github.values().skip(skipped_weeks).collect();
+    let totals = Vec::from_iter(weekly.github_totals().into_iter().skip(skipped_weeks));
     let (Some(&(min_date, _)), Some(&(max_date, latest_total))) = (totals.first(), totals.last())
     else {
         return Ok(());
     };
-    let max_downloads = totals.iter().map(|(_, d)| *d).max().unwrap();
 
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
@@ -502,19 +391,19 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
             "cargo-nextest weekly downloads by version: GitHub releases",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
-            max_downloads,
+            max_value(&totals),
         )?;
 
         // Draw the bands from top to bottom, starting with the newest version. Whatever is left
         // at the end belongs to all the other versions.
         let mut legend = Vec::new();
         let mut upper = totals;
-        for (info, color) in top_versions.iter().zip(VERSION_COLORS) {
-            let version_downloads: Vec<i64> = weeks
+        for ((version, release), color) in top_versions.zip(VERSION_COLORS) {
+            let version_downloads: Vec<u64> = weeks
                 .iter()
-                .map(|(_, downloads)| downloads.get(&info.tag).copied().unwrap_or(0))
+                .map(|downloads| downloads.get(&release.tag).copied().unwrap_or(0))
                 .collect();
-            let lower: Vec<(NaiveDate, i64)> = upper
+            let lower: Vec<(NaiveDate, u64)> = upper
                 .iter()
                 .zip(&version_downloads)
                 .map(|((date, total), downloads)| (*date, total - downloads))
@@ -531,12 +420,11 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
             plot.draw_line(&upper[start..], color)?;
 
             let latest = version_downloads.last().copied().unwrap_or(0);
-            legend.push((info.version.to_string(), latest, color));
+            legend.push((version.to_string(), latest, color));
             upper = lower;
         }
 
-        let baseline: Vec<(NaiveDate, i64)> = upper.iter().map(|(date, _)| (*date, 0)).collect();
-        plot.draw_band(&baseline, &upper, OTHER_VERSIONS_COLOR, BAND_OPACITY)?;
+        plot.draw_area(&upper, OTHER_VERSIONS_COLOR, BAND_OPACITY)?;
         plot.draw_line(&upper, OTHER_VERSIONS_COLOR)?;
         let latest_other = upper.last().map_or(0, |(_, downloads)| *downloads);
         legend.push(("Other".to_string(), latest_other, OTHER_VERSIONS_COLOR));
@@ -548,60 +436,15 @@ fn generate_github_by_version(conn: &Connection, output_path: &Utf8Path) -> Resu
 }
 
 /// Generate source comparison chart (GitHub vs crates.io).
-fn generate_source_comparison(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    let mut stmt = conn.prepare(
-        "SELECT week_start, source, SUM(downloads) as total
-         FROM weekly_stats
-         GROUP BY week_start, source
-         ORDER BY week_start ASC, source ASC",
-    )?;
-
-    let mut crates_data: Vec<(NaiveDate, i64)> = Vec::new();
-    let mut github_data: Vec<(NaiveDate, i64)> = Vec::new();
-
-    let rows = stmt.query_map([], |row| {
-        let date_str: String = row.get(0)?;
-        let source: String = row.get(1)?;
-        let downloads: i64 = row.get(2)?;
-        let date = NaiveDate::parse_from_str(&date_str, "%Y-%m-%d")
-            .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-        Ok((date, source, downloads))
-    })?;
-
-    for row in rows {
-        let (date, source, downloads) = row?;
-        match source.as_str() {
-            "crates" => crates_data.push((date, downloads)),
-            "github" => github_data.push((date, downloads)),
-            _ => {}
-        }
-    }
-
-    if crates_data.is_empty() && github_data.is_empty() {
+fn generate_source_comparison(weekly: &WeeklyStats, output_path: &Utf8Path) -> Result<()> {
+    let combined = weekly.combined_totals();
+    let (Some((&min_date, _)), Some((&max_date, &latest_total))) =
+        (combined.first_key_value(), combined.last_key_value())
+    else {
         return Ok(());
-    }
-
-    let all_dates: Vec<_> = crates_data
-        .iter()
-        .chain(github_data.iter())
-        .map(|(d, _)| *d)
-        .collect();
-    let min_date = *all_dates.iter().min().unwrap();
-    let max_date = *all_dates.iter().max().unwrap();
-
-    let max_downloads = crates_data
-        .iter()
-        .chain(github_data.iter())
-        .map(|(_, d)| *d)
-        .max()
-        .unwrap();
-
-    let latest_total = crates_data
-        .iter()
-        .chain(github_data.iter())
-        .filter(|(date, _)| *date == max_date)
-        .map(|(_, downloads)| *downloads)
-        .sum();
+    };
+    let crates_series = Vec::from_iter(weekly.crates_io_totals());
+    let github_series = Vec::from_iter(weekly.github_totals());
 
     Canvas::render(output_path, |canvas| {
         let plot = Plot::new(
@@ -609,39 +452,26 @@ fn generate_source_comparison(conn: &Connection, output_path: &Utf8Path) -> Resu
             "cargo-nextest weekly downloads by source",
             &weekly_subtitle(latest_total, max_date),
             (min_date, max_date),
-            max_downloads,
+            max_value(&crates_series).max(max_value(&github_series)),
         )?;
-        plot.draw_labeled_line("crates.io", &crates_data, CRATES_COLOR)?;
-        plot.draw_labeled_line("GitHub", &github_data, GITHUB_COLOR)
+        plot.draw_labeled_line("crates.io", &crates_series, CRATES_COLOR)?;
+        plot.draw_labeled_line("GitHub", &github_series, GITHUB_COLOR)
     })?;
     println!("  • source-comparison.png");
     Ok(())
 }
 
 /// Generate a downloads badge SVG showing total downloads across all sources.
-fn generate_downloads_badge(conn: &Connection, output_path: &Utf8Path) -> Result<()> {
-    let github_total: i64 = conn
-        .query_row(
-            "SELECT COALESCE(SUM(download_count), 0)
-             FROM github_snapshots
-             WHERE date = (SELECT MAX(date) FROM github_snapshots)",
-            [],
-            |row| row.get(0),
-        )
-        .unwrap_or(0);
-
-    let crates_total: i64 = conn
-        .query_row(
-            "SELECT COALESCE(SUM(total_downloads), 0)
-             FROM crates_metadata
-             WHERE date = (SELECT MAX(date) FROM crates_metadata)",
-            [],
-            |row| row.get(0),
-        )
-        .unwrap_or(0);
-
-    let total = (github_total + crates_total) as u64;
-    let total_str = format_number(total);
+fn generate_downloads_badge(data: &DownloadData, output_path: &Utf8Path) -> Result<()> {
+    let github_total = data
+        .github
+        .last()
+        .map_or(0, GithubSnapshot::total_downloads);
+    let crates_io_total = data
+        .crates_io_cumulative()
+        .last_key_value()
+        .map_or(0, |(_, downloads)| *downloads);
+    let total_str = format_number(github_total + crates_io_total);
 
     let label = "downloads";
     let label_width = 75;
@@ -675,31 +505,36 @@ fn generate_downloads_badge(conn: &Connection, output_path: &Utf8Path) -> Result
         value_x_shadow = value_x + 1,
     );
 
-    std::fs::write(output_path.as_std_path(), svg)
+    std::fs::write(output_path, svg)
         .with_context(|| format!("failed to write badge to {}", output_path))?;
 
     println!("  • downloads-badge.svg ({} total)", total_str);
     Ok(())
 }
 
-fn weekly_subtitle(downloads: i64, week_start: NaiveDate) -> String {
+/// Returns the largest value in a series, or 0 if it's empty.
+fn max_value(series: &[(NaiveDate, u64)]) -> u64 {
+    series.iter().map(|(_, value)| *value).max().unwrap_or(0)
+}
+
+fn weekly_subtitle(downloads: u64, week_start: NaiveDate) -> String {
     format!(
         "{} downloads in the week of {}",
-        format_compact(downloads as u64),
+        format_compact(downloads),
         week_start.format("%B %-d, %Y")
     )
 }
 
-fn cumulative_subtitle(downloads: i64, date: NaiveDate) -> String {
+fn cumulative_subtitle(downloads: u64, date: NaiveDate) -> String {
     format!(
         "{} downloads as of {}",
-        format_compact(downloads as u64),
+        format_compact(downloads),
         date.format("%B %-d, %Y")
     )
 }
 
 /// Returns a round number that divides the range from 0 to `max` into at most five parts.
-fn tick_step(max: i64) -> i64 {
+fn tick_step(max: u64) -> u64 {
     let mut power = 1;
     loop {
         for multiple in [1, 2, 5] {
@@ -712,73 +547,9 @@ fn tick_step(max: i64) -> i64 {
     }
 }
 
-/// Format a number with up to three significant digits, such as `3.56M`.
-fn format_compact(n: u64) -> String {
-    // These limits are where rounding would otherwise produce `1000` or `1000K`.
-    let (value, suffix) = if n < 1_000 {
-        return n.to_string();
-    } else if n < 999_500 {
-        (n as f64 / 1e3, "K")
-    } else {
-        (n as f64 / 1e6, "M")
-    };
-
-    let decimals = if value < 9.995 {
-        2
-    } else if value < 99.95 {
-        1
-    } else {
-        0
-    };
-    let number = format!("{value:.decimals$}");
-    let number = if number.contains('.') {
-        number.trim_end_matches('0').trim_end_matches('.')
-    } else {
-        &number
-    };
-    format!("{number}{suffix}")
-}
-
-/// Format a number with thousands separators.
-fn format_number(n: u64) -> String {
-    let s = n.to_string();
-    let mut result = String::new();
-    let mut count = 0;
-
-    for c in s.chars().rev() {
-        if count > 0 && count % 3 == 0 {
-            result.push(',');
-        }
-        result.push(c);
-        count += 1;
-    }
-
-    result.chars().rev().collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_format_compact() {
-        let cases = [
-            (0, "0"),
-            (999, "999"),
-            (1_000, "1K"),
-            (128_906, "129K"),
-            (200_000, "200K"),
-            (999_499, "999K"),
-            (999_500, "1M"),
-            (3_561_548, "3.56M"),
-            (9_995_000, "10M"),
-            (62_050_211, "62.1M"),
-            (100_000_000, "100M"),
-        ];
-        for (n, expected) in cases {
-            assert_eq!(format_compact(n), expected, "formatted {n}");
-        }
-    }
 
     #[test]
     fn test_tick_step() {

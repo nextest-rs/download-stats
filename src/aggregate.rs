@@ -3,152 +3,138 @@
 
 //! Weekly aggregation of download statistics.
 //!
-//! Weeks run from Monday to Sunday. We only store weeks that we have complete data for,
+//! Weeks run from Monday to Sunday. We only include weeks that we have complete data for,
 //! because a partial week looks like a sudden drop in downloads.
 
-use crate::db;
-use anyhow::{Context, Result};
-use chrono::{Datelike, Days, NaiveDate};
-use rusqlite::Connection;
+use crate::data::{CrateDownloads, DownloadData, GithubSnapshot};
+use chrono::{Days, NaiveDate, Weekday};
+use iddqd::IdOrdMap;
 use std::collections::{BTreeMap, HashMap};
 
-/// Compute all weekly aggregates, replacing the existing ones.
-pub fn compute_all_weekly(conn: &Connection) -> Result<()> {
-    let tx = conn
-        .unchecked_transaction()
-        .context("failed to start transaction")?;
-    compute_crates_weekly(&tx).context("failed to compute crates.io weekly aggregates")?;
-    compute_github_weekly(&tx).context("failed to compute GitHub weekly aggregates")?;
-    tx.commit().context("failed to commit weekly aggregates")?;
-    Ok(())
+/// Weekly downloads, by the Monday that each week starts on.
+#[derive(Debug)]
+pub struct WeeklyStats {
+    /// Downloads by crate name.
+    pub crates_io: BTreeMap<NaiveDate, BTreeMap<String, u64>>,
+    /// Downloads by release tag.
+    pub github: BTreeMap<NaiveDate, BTreeMap<String, u64>>,
 }
 
-/// Compute weekly aggregates for crates.io downloads.
-///
-/// This sums up daily downloads into weekly buckets.
-fn compute_crates_weekly(conn: &Connection) -> Result<()> {
-    db::delete_weekly_stats(conn, "crates")?;
-
-    // The day of the most recent collection wasn't over when we collected, so our data for a
-    // crate covers the days up to that one, but not the day itself.
-    let mut coverage_stmt = conn.prepare(
-        "SELECT crate_name, MIN(d.date), (
-             SELECT MAX(m.date) FROM crates_metadata m WHERE m.crate_name = d.crate_name
-         )
-         FROM crates_downloads d
-         GROUP BY crate_name",
-    )?;
-    let coverages = coverage_stmt
-        .query_map([], |row| {
-            Ok((
-                row.get::<_, String>(0)?,
-                row.get::<_, String>(1)?,
-                row.get::<_, String>(2)?,
-            ))
-        })?
-        .collect::<Result<Vec<_>, _>>()
-        .context("failed to read the dates covered by crates.io data")?;
-
-    let mut downloads_stmt = conn.prepare(
-        "SELECT date, SUM(downloads)
-         FROM crates_downloads
-         WHERE crate_name = ?1
-         GROUP BY date",
-    )?;
-
-    for (crate_name, start, end) in coverages {
-        let coverage = Coverage {
-            start: parse_date(&start)?,
-            end: parse_date(&end)?,
-        };
-
-        let mut weekly_downloads: BTreeMap<NaiveDate, u64> = BTreeMap::new();
-        let rows = downloads_stmt.query_map([&crate_name], |row| {
-            Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
-        })?;
-        for row in rows {
-            let (date, downloads) = row?;
-            let week_start = get_week_start(parse_date(&date)?);
-            *weekly_downloads.entry(week_start).or_insert(0) += downloads as u64;
+impl WeeklyStats {
+    /// Computes weekly downloads from the collected data.
+    pub fn new(data: &DownloadData) -> Self {
+        let mut crates_io: BTreeMap<NaiveDate, BTreeMap<String, u64>> = BTreeMap::new();
+        for crate_downloads in &data.crates_io.crates {
+            for (week_start, downloads) in crate_weekly(crate_downloads) {
+                crates_io
+                    .entry(week_start)
+                    .or_default()
+                    .insert(crate_downloads.name.clone(), downloads);
+            }
         }
 
-        for (week_start, downloads) in weekly_downloads {
-            if coverage.contains_week(week_start) {
-                db::insert_weekly_stat(conn, week_start, "crates", &crate_name, downloads)?;
-            }
+        Self {
+            crates_io,
+            github: github_weekly(&data.github),
         }
     }
 
-    Ok(())
+    /// Returns the weekly downloads of all crates combined.
+    pub fn crates_io_totals(&self) -> BTreeMap<NaiveDate, u64> {
+        weekly_totals(&self.crates_io)
+    }
+
+    /// Returns the weekly downloads of all GitHub releases combined.
+    pub fn github_totals(&self) -> BTreeMap<NaiveDate, u64> {
+        weekly_totals(&self.github)
+    }
+
+    /// Returns the weekly downloads of all crates and GitHub releases combined.
+    pub fn combined_totals(&self) -> BTreeMap<NaiveDate, u64> {
+        let mut totals = self.github_totals();
+        for (week_start, downloads) in self.crates_io_totals() {
+            *totals.entry(week_start).or_insert(0) += downloads;
+        }
+        totals
+    }
 }
 
-/// Compute weekly aggregates for GitHub release downloads, separately for each release.
+fn weekly_totals(
+    downloads: &BTreeMap<NaiveDate, BTreeMap<String, u64>>,
+) -> BTreeMap<NaiveDate, u64> {
+    downloads
+        .iter()
+        .map(|(week_start, downloads)| (*week_start, downloads.values().sum()))
+        .collect()
+}
+
+/// Sums up a crate's daily downloads into weeks.
+fn crate_weekly(downloads: &CrateDownloads) -> BTreeMap<NaiveDate, u64> {
+    let (Some(first_day), Some(last_totals)) = (downloads.daily.first(), downloads.totals.last())
+    else {
+        return BTreeMap::new();
+    };
+    // The day of the most recent collection wasn't over when we collected, so our data covers
+    // the days up to that one, but not the day itself.
+    let coverage = Coverage {
+        start: first_day.date,
+        end: last_totals.date,
+    };
+
+    let mut weekly = BTreeMap::new();
+    for day in &downloads.daily {
+        *weekly
+            .entry(day.date.week(Weekday::Mon).first_day())
+            .or_insert(0) += day.total();
+    }
+    weekly.retain(|week_start, _| coverage.contains_week(*week_start));
+    weekly
+}
+
+/// Computes the weekly downloads of each GitHub release.
 ///
 /// GitHub only provides cumulative counts, so we compute the increase between snapshots and
 /// spread it evenly over the days between them. For example, the increase between snapshots
 /// on two consecutive Mondays belongs entirely to the week that starts on the first Monday.
 /// If no snapshots were taken for several weeks, each of those weeks gets the average.
-fn compute_github_weekly(conn: &Connection) -> Result<()> {
-    db::delete_weekly_stats(conn, "github")?;
-
-    let mut dates_stmt =
-        conn.prepare("SELECT DISTINCT date FROM github_snapshots ORDER BY date")?;
-    let mut snapshot_dates = Vec::new();
-    for date in dates_stmt.query_map([], |row| row.get::<_, String>(0))? {
-        snapshot_dates.push(parse_date(&date?)?);
-    }
-
-    let (Some(&first_date), Some(&last_date)) = (snapshot_dates.first(), snapshot_dates.last())
-    else {
-        return Ok(());
+fn github_weekly(
+    snapshots: &IdOrdMap<GithubSnapshot>,
+) -> BTreeMap<NaiveDate, BTreeMap<String, u64>> {
+    let (Some(first), Some(last)) = (snapshots.first(), snapshots.last()) else {
+        return BTreeMap::new();
     };
     let coverage = Coverage {
-        start: first_date,
-        end: last_date,
+        start: first.date,
+        end: last.date,
     };
-    let previous_dates: HashMap<NaiveDate, NaiveDate> = snapshot_dates
-        .windows(2)
-        .map(|pair| (pair[1], pair[0]))
-        .collect();
 
-    let mut stmt = conn.prepare(
-        "SELECT date, release_tag, asset_name, download_count
-         FROM github_snapshots
-         ORDER BY release_tag, asset_name, date",
-    )?;
-    let rows = stmt.query_map([], |row| {
-        Ok((
-            row.get::<_, String>(0)?,
-            row.get::<_, String>(1)?,
-            row.get::<_, String>(2)?,
-            row.get::<_, i64>(3)?,
-        ))
-    })?;
-
-    let mut last_seen: HashMap<(String, String), (NaiveDate, i64)> = HashMap::new();
+    let mut last_seen: HashMap<(&str, &str), (NaiveDate, u64)> = HashMap::new();
     // The keys are the release tag, and the dates of the earlier and later snapshots.
-    let mut increases: BTreeMap<(String, NaiveDate, NaiveDate), u64> = BTreeMap::new();
+    let mut increases: BTreeMap<(&str, NaiveDate, NaiveDate), u64> = BTreeMap::new();
+    let mut previous_date = None;
 
-    for row in rows {
-        let (date, release_tag, asset_name, download_count) = row?;
-        let date = parse_date(&date)?;
+    for snapshot in snapshots {
+        let date = snapshot.date;
+        for release in &snapshot.releases {
+            for (asset_name, &download_count) in &release.assets {
+                let previous = last_seen.insert((&release.tag, asset_name), (date, download_count));
 
-        let previous = last_seen.insert((release_tag.clone(), asset_name), (date, download_count));
+                // An asset that we haven't seen before was published after the previous
+                // snapshot, so all of its downloads happened since then. The exception is the
+                // very first snapshot, where we can't tell when the downloads happened.
+                let previous = previous.or_else(|| previous_date.map(|date| (date, 0)));
 
-        // An asset that we haven't seen before was published after the previous snapshot, so
-        // all of its downloads happened since then. The exception is the very first snapshot,
-        // where we can't tell when the downloads happened.
-        let previous = previous.or_else(|| previous_dates.get(&date).map(|&date| (date, 0)));
-
-        if let Some((previous_date, previous_count)) = previous {
-            let increase = (download_count - previous_count).max(0) as u64;
-            *increases
-                .entry((release_tag, previous_date, date))
-                .or_insert(0) += increase;
+                if let Some((previous_date, previous_count)) = previous {
+                    *increases
+                        .entry((&release.tag, previous_date, date))
+                        .or_insert(0) += download_count.saturating_sub(previous_count);
+                }
+            }
         }
+        previous_date = Some(date);
     }
 
-    let mut weekly_downloads: BTreeMap<(NaiveDate, String), u64> = BTreeMap::new();
+    let mut weekly: BTreeMap<NaiveDate, BTreeMap<String, u64>> = BTreeMap::new();
     for ((release_tag, start, end), increase) in increases {
         let total_days = (end - start).num_days() as u64;
         let mut assigned = 0;
@@ -156,20 +142,16 @@ fn compute_github_weekly(conn: &Connection) -> Result<()> {
             // Dividing the running total, rather than each day's share, means that no
             // downloads are lost to rounding.
             let assigned_through_day = increase * day / total_days;
-            *weekly_downloads
-                .entry((get_week_start(date), release_tag.clone()))
+            *weekly
+                .entry(date.week(Weekday::Mon).first_day())
+                .or_default()
+                .entry(release_tag.to_string())
                 .or_insert(0) += assigned_through_day - assigned;
             assigned = assigned_through_day;
         }
     }
-
-    for ((week_start, release_tag), downloads) in weekly_downloads {
-        if coverage.contains_week(week_start) {
-            db::insert_weekly_stat(conn, week_start, "github", &release_tag, downloads)?;
-        }
-    }
-
-    Ok(())
+    weekly.retain(|week_start, _| coverage.contains_week(*week_start));
+    weekly
 }
 
 /// The days that we have complete data for.
@@ -187,116 +169,89 @@ impl Coverage {
     }
 }
 
-/// Get the Monday of the week containing the given date.
-fn get_week_start(date: NaiveDate) -> NaiveDate {
-    date - Days::new(date.weekday().num_days_from_monday().into())
-}
-
-/// Parse a date stored in the database.
-fn parse_date(date: &str) -> Result<NaiveDate> {
-    NaiveDate::parse_from_str(date, "%Y-%m-%d")
-        .with_context(|| format!("failed to parse date '{date}'"))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::Weekday;
+    use crate::data::{CrateTotals, CratesIoData, DailyDownloads, ReleaseDownloads};
+    use iddqd::id_ord_map;
 
     fn date(s: &str) -> NaiveDate {
-        parse_date(s).expect("test date is valid")
+        s.parse().expect("test date is valid")
     }
 
-    fn weekly_stats(conn: &Connection, source: &str) -> Vec<(String, u64)> {
-        conn.prepare(
-            "SELECT week_start, SUM(downloads) FROM weekly_stats
-             WHERE source = ?1
-             GROUP BY week_start
-             ORDER BY week_start",
-        )
-        .expect("query is valid")
-        .query_map([source], |row| Ok((row.get(0)?, row.get(1)?)))
-        .expect("query succeeded")
-        .collect::<Result<_, _>>()
-        .expect("rows are valid")
-    }
-
-    fn expected_stats<const N: usize>(stats: [(&str, u64); N]) -> Vec<(String, u64)> {
-        stats
-            .map(|(week_start, downloads)| (week_start.to_string(), downloads))
-            .to_vec()
-    }
-
-    // --- Weeks ---
-
-    #[test]
-    fn test_get_week_start() {
-        // 2025-11-19 is a Wednesday
-        let date = NaiveDate::from_ymd_opt(2025, 11, 19).unwrap();
-        let week_start = get_week_start(date);
-
-        // Should return Monday of that week (2025-11-17)
-        assert_eq!(week_start, NaiveDate::from_ymd_opt(2025, 11, 17).unwrap());
-        assert_eq!(week_start.weekday(), Weekday::Mon);
-    }
-
-    #[test]
-    fn test_get_week_start_already_monday() {
-        // 2025-11-17 is a Monday
-        let date = NaiveDate::from_ymd_opt(2025, 11, 17).unwrap();
-        let week_start = get_week_start(date);
-
-        // Should return itself
-        assert_eq!(week_start, date);
+    fn expected_totals<const N: usize>(totals: [(&str, u64); N]) -> BTreeMap<NaiveDate, u64> {
+        totals
+            .map(|(week_start, downloads)| (date(week_start), downloads))
+            .into()
     }
 
     // --- GitHub ---
 
-    /// Computes GitHub weekly stats from `(date, asset name, cumulative count)` snapshots.
-    fn github_weekly(snapshots: &[(&str, &str, u64)]) -> Vec<(String, u64)> {
-        let conn = db::init_db(":memory:".into()).expect("created database");
-        for (day, asset, count) in snapshots {
-            db::insert_github_snapshot(&conn, date(day), "cargo-nextest-0.9.1", asset, *count)
-                .expect("inserted snapshot");
+    /// Computes weekly stats from `(date, release tag, asset name, cumulative count)` snapshots.
+    fn github_stats(snapshots: &[(&str, &str, &str, u64)]) -> WeeklyStats {
+        let mut data = DownloadData::default();
+        for (day, release_tag, asset, count) in snapshots {
+            data.github
+                .entry(date(day))
+                .or_insert_with(|| GithubSnapshot {
+                    date: date(day),
+                    releases: IdOrdMap::new(),
+                })
+                .releases
+                .entry(release_tag)
+                .or_insert_with(|| ReleaseDownloads {
+                    tag: release_tag.to_string(),
+                    assets: BTreeMap::new(),
+                })
+                .assets
+                .insert(asset.to_string(), *count);
         }
-        compute_all_weekly(&conn).expect("computed weekly stats");
-        weekly_stats(&conn, "github")
+        WeeklyStats::new(&data)
+    }
+
+    /// Computes weekly totals from `(date, asset name, cumulative count)` snapshots of a release.
+    fn github_weekly_totals(snapshots: &[(&str, &str, u64)]) -> BTreeMap<NaiveDate, u64> {
+        let snapshots: Vec<_> = snapshots
+            .iter()
+            .map(|(day, asset, count)| (*day, "cargo-nextest-0.9.1", *asset, *count))
+            .collect();
+        github_stats(&snapshots).github_totals()
     }
 
     #[test]
     fn test_github_no_snapshots() {
-        assert_eq!(github_weekly(&[]), expected_stats([]));
+        assert_eq!(github_weekly_totals(&[]), expected_totals([]));
     }
 
     #[test]
     fn test_github_single_snapshot() {
         assert_eq!(
-            github_weekly(&[("2026-12-07", "a", 100)]),
-            expected_stats([])
+            github_weekly_totals(&[("2026-12-07", "a", 100)]),
+            expected_totals([])
         );
     }
 
     #[test]
     fn test_github_monday_snapshots_count_towards_previous_week() {
         assert_eq!(
-            github_weekly(&[
+            github_weekly_totals(&[
                 ("2026-12-07", "a", 100),
                 ("2026-12-14", "a", 150),
                 ("2026-12-21", "a", 220),
             ]),
-            expected_stats([("2026-12-07", 50), ("2026-12-14", 70)]),
+            expected_totals([("2026-12-07", 50), ("2026-12-14", 70)]),
         );
     }
 
     #[test]
     fn test_github_new_asset_counts_from_zero() {
         assert_eq!(
-            github_weekly(&[
+            github_weekly_totals(&[
                 ("2026-12-07", "a", 100),
                 ("2026-12-14", "a", 150),
                 ("2026-12-14", "b", 30),
             ]),
-            expected_stats([("2026-12-07", 80)]),
+            expected_totals([("2026-12-07", 80)]),
         );
     }
 
@@ -304,8 +259,8 @@ mod tests {
     fn test_github_gap_is_averaged_without_losing_downloads() {
         // 100 doesn't divide evenly into three weeks.
         assert_eq!(
-            github_weekly(&[("2026-12-07", "a", 0), ("2026-12-28", "a", 100)]),
-            expected_stats([("2026-12-07", 33), ("2026-12-14", 33), ("2026-12-21", 34),]),
+            github_weekly_totals(&[("2026-12-07", "a", 0), ("2026-12-28", "a", 100)]),
+            expected_totals([("2026-12-07", 33), ("2026-12-14", 33), ("2026-12-21", 34),]),
         );
     }
 
@@ -314,81 +269,74 @@ mod tests {
         // The snapshots run from a Wednesday to a Wednesday two weeks later, so only the
         // week in the middle is complete.
         assert_eq!(
-            github_weekly(&[("2026-12-02", "a", 0), ("2026-12-16", "a", 140)]),
-            expected_stats([("2026-12-07", 70)]),
+            github_weekly_totals(&[("2026-12-02", "a", 0), ("2026-12-16", "a", 140)]),
+            expected_totals([("2026-12-07", 70)]),
         );
     }
 
     #[test]
     fn test_github_decreasing_count_is_ignored() {
         assert_eq!(
-            github_weekly(&[
+            github_weekly_totals(&[
                 ("2026-12-07", "a", 100),
                 ("2026-12-07", "b", 100),
                 ("2026-12-14", "a", 40),
                 ("2026-12-14", "b", 110),
             ]),
-            expected_stats([("2026-12-07", 10)]),
+            expected_totals([("2026-12-07", 10)]),
         );
     }
 
     #[test]
-    fn test_github_releases_are_stored_separately() {
-        let conn = db::init_db(":memory:".into()).expect("created database");
-        for (day, release_tag, count) in [
-            ("2026-12-07", "cargo-nextest-0.9.1", 100),
-            ("2026-12-14", "cargo-nextest-0.9.1", 150),
-            ("2026-12-14", "cargo-nextest-0.9.2", 30),
-        ] {
-            db::insert_github_snapshot(&conn, date(day), release_tag, "a", count)
-                .expect("inserted snapshot");
-        }
-        compute_all_weekly(&conn).expect("computed weekly stats");
-
-        let stats: Vec<(String, String, u64)> = conn
-            .prepare(
-                "SELECT week_start, identifier, downloads FROM weekly_stats
-                 WHERE source = 'github'
-                 ORDER BY week_start, identifier",
-            )
-            .expect("query is valid")
-            .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))
-            .expect("query succeeded")
-            .collect::<Result<_, _>>()
-            .expect("rows are valid");
-        let expected = [("cargo-nextest-0.9.1", 50), ("cargo-nextest-0.9.2", 30)]
-            .map(|(tag, downloads)| ("2026-12-07".to_string(), tag.to_string(), downloads));
-        assert_eq!(stats, expected);
+    fn test_github_releases_are_counted_separately() {
+        let stats = github_stats(&[
+            ("2026-12-07", "cargo-nextest-0.9.1", "a", 100),
+            ("2026-12-14", "cargo-nextest-0.9.1", "a", 150),
+            ("2026-12-14", "cargo-nextest-0.9.2", "a", 30),
+        ]);
+        let expected = BTreeMap::from([(
+            date("2026-12-07"),
+            BTreeMap::from([
+                ("cargo-nextest-0.9.1".to_string(), 50),
+                ("cargo-nextest-0.9.2".to_string(), 30),
+            ]),
+        )]);
+        assert_eq!(stats.github, expected);
     }
 
     // --- crates.io ---
 
     #[test]
-    fn test_crates_partial_weeks_are_omitted_and_removed() {
-        let conn = db::init_db(":memory:".into()).expect("created database");
-
+    fn test_crates_partial_weeks_are_omitted() {
         // The data starts on a Saturday, and was collected on the Monday 16 days later.
-        let records: Vec<_> = date("2026-12-05")
-            .iter_days()
-            .take(17)
-            .map(|date| db::CratesDownload {
-                date,
-                version: None,
-                downloads: 10,
-            })
-            .collect();
-        db::replace_crates_downloads(&conn, "cargo-nextest", &records).expect("inserted downloads");
-        db::insert_crates_metadata(&conn, date("2026-12-21"), "cargo-nextest", 1000, 170)
-            .expect("inserted metadata");
-
-        // Earlier versions of this tool stored partial weeks, so they must be removed.
-        db::insert_weekly_stat(&conn, date("2026-12-21"), "crates", "cargo-nextest", 10)
-            .expect("inserted partial week");
-
-        compute_all_weekly(&conn).expect("computed weekly stats");
+        let downloads = CrateDownloads {
+            name: "cargo-nextest".to_string(),
+            totals: id_ord_map! {
+                CrateTotals {
+                    date: date("2026-12-21"),
+                    all_time: 1000,
+                    recent: 170,
+                },
+            },
+            daily: date("2026-12-05")
+                .iter_days()
+                .take(17)
+                .map(|date| DailyDownloads {
+                    date,
+                    other: 6,
+                    versions: BTreeMap::from([(1, 4)]),
+                })
+                .collect(),
+        };
+        let data = DownloadData {
+            crates_io: CratesIoData {
+                crates: id_ord_map! { downloads },
+            },
+            ..DownloadData::default()
+        };
         assert_eq!(
-            weekly_stats(&conn, "crates"),
-            expected_stats([("2026-12-07", 70), ("2026-12-14", 70)]),
+            WeeklyStats::new(&data).crates_io_totals(),
+            expected_totals([("2026-12-07", 70), ("2026-12-14", 70)]),
         );
     }
 }

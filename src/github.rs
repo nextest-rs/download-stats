@@ -3,7 +3,12 @@
 
 //! GitHub API client for fetching release download statistics.
 
-use anyhow::{Context, Result};
+use crate::http::fetch_json;
+use anyhow::Result;
+use reqwest::{
+    Client,
+    header::{ACCEPT, USER_AGENT},
+};
 use serde::Deserialize;
 
 const GITHUB_API_BASE: &str = "https://api.github.com";
@@ -24,15 +29,12 @@ pub struct Asset {
 ///
 /// This ensures we capture download stats for all releases, not just recent ones.
 /// Old releases can continue getting downloads and we need to track that.
-pub async fn fetch_releases(owner: &str, repo: &str) -> Result<Vec<Release>> {
-    let client = reqwest::Client::new();
+pub async fn fetch_releases(client: &Client, owner: &str, repo: &str) -> Result<Vec<Release>> {
     let mut all_releases = Vec::new();
     let mut page = 1;
     let per_page = 100;
 
-    let auth_header = std::env::var("GITHUB_TOKEN")
-        .map(|token| format!("Bearer {}", token))
-        .unwrap_or_default();
+    let token = std::env::var("GITHUB_TOKEN").ok();
 
     loop {
         let url = format!(
@@ -40,30 +42,15 @@ pub async fn fetch_releases(owner: &str, repo: &str) -> Result<Vec<Release>> {
             GITHUB_API_BASE, owner, repo, per_page, page
         );
 
-        let response = client
+        let mut request = client
             .get(&url)
-            .header("User-Agent", "nextest-download-stats-collector")
-            .header("Accept", "application/vnd.github.v3+json")
-            .header("Authorization", &auth_header)
-            .send()
-            .await
-            .with_context(|| format!("failed to fetch releases page {} from GitHub", page))?;
-
-        if !response.status().is_success() {
-            let status = response.status();
-            let body = response.text().await.unwrap_or_default();
-            anyhow::bail!(
-                "GitHub API request failed with status {} on page {}: {}",
-                status,
-                page,
-                body
-            );
+            .header(USER_AGENT, "nextest-download-stats-collector")
+            .header(ACCEPT, "application/vnd.github.v3+json");
+        if let Some(token) = &token {
+            request = request.bearer_auth(token);
         }
-
-        let releases: Vec<Release> = response
-            .json()
-            .await
-            .with_context(|| format!("failed to parse GitHub API response for page {}", page))?;
+        let releases: Vec<Release> =
+            fetch_json(request, &format!("GitHub releases page {page}")).await?;
 
         let is_last_page = releases.len() < per_page;
         all_releases.extend(releases);
@@ -84,7 +71,9 @@ mod tests {
 
     #[tokio::test]
     async fn test_fetch_releases() {
-        let releases = fetch_releases("nextest-rs", "nextest").await.unwrap();
+        let releases = fetch_releases(&Client::new(), "nextest-rs", "nextest")
+            .await
+            .unwrap();
         assert!(!releases.is_empty(), "should have at least one release");
 
         let has_assets = releases.iter().any(|r| !r.assets.is_empty());

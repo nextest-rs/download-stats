@@ -9,6 +9,7 @@ use camino::Utf8Path;
 use harfrust::{Buffer, Font, ShapeOptions, ShaperFont};
 use image::{RgbImage, imageops};
 use plotters::{coord::Shift, prelude::*, style::text_anchor::HPos};
+use std::sync::LazyLock;
 
 pub const WIDTH: f64 = 1600.0;
 pub const HEIGHT: f64 = 900.0;
@@ -22,6 +23,16 @@ const GLOW_COLOR: [f64; 3] = [0.0, 110.0, 140.0];
 const GLOW_OPACITY: f64 = 0.12;
 const GLOW_RADIUS_X: f64 = WIDTH * 0.75;
 const GLOW_RADIUS_Y: f64 = 380.0;
+
+// Every chart starts with the same background, and filling it in takes longer than anything else.
+static BACKGROUND: LazyLock<RgbImage> = LazyLock::new(|| {
+    RgbImage::from_fn(WIDTH as u32 * SCALE, HEIGHT as u32 * SCALE, |x, y| {
+        background_color(
+            f64::from(x) / f64::from(SCALE),
+            f64::from(y) / f64::from(SCALE),
+        )
+    })
+});
 
 /// A position in pixels, from the top left of the final image.
 pub type Point = (f64, f64);
@@ -37,18 +48,12 @@ impl Canvas<'_> {
     where
         F: FnOnce(&Canvas<'_>) -> Result<()>,
     {
-        let width = WIDTH as u32 * SCALE;
-        let height = HEIGHT as u32 * SCALE;
-        let mut pixels = RgbImage::from_fn(width, height, |x, y| {
-            background_color(
-                f64::from(x) / f64::from(SCALE),
-                f64::from(y) / f64::from(SCALE),
-            )
-        });
+        let mut pixels = BACKGROUND.clone();
+        let size = pixels.dimensions();
 
         {
             let canvas = Canvas {
-                area: BitMapBackend::with_buffer(&mut pixels, (width, height)).into_drawing_area(),
+                area: BitMapBackend::with_buffer(&mut pixels, size).into_drawing_area(),
             };
             draw(&canvas)?;
             canvas.area.present()?;
