@@ -5,7 +5,7 @@
 
 use crate::{
     aggregate::WeeklyStats,
-    canvas::{Background, Canvas, HEIGHT, Point, Typeface, WIDTH},
+    canvas::{Background, Canvas, Point, Typeface},
     data::{DownloadData, GithubSnapshot, ReleaseDownloads},
     format::{format_compact, format_number},
 };
@@ -14,6 +14,9 @@ use camino::Utf8Path;
 use chrono::{Datelike, Days, Months, NaiveDate};
 use plotters::style::{Color, RGBColor, text_anchor::HPos};
 use std::collections::{BTreeMap, BTreeSet};
+
+const WIDTH: f64 = 1600.0;
+const HEIGHT: f64 = 900.0;
 
 // About four months.
 const VERSION_CHART_WEEKS: usize = 18;
@@ -50,7 +53,7 @@ impl Theme {
         let green = RGBColor(73, 164, 120);
         Self {
             file_suffix: "",
-            background: Background::new(RGBColor(255, 255, 255), 0.12),
+            background: Background::new(WIDTH, HEIGHT, RGBColor(255, 255, 255), 0.12),
             text_primary: RGBColor(0, 68, 85), // The site's primary color, #045.
             text_secondary: RGBColor(79, 106, 115),
             grid: RGBColor(220, 230, 233),
@@ -70,8 +73,8 @@ impl Theme {
         let green = RGBColor(70, 131, 56);
         Self {
             file_suffix: "-dark",
-            background: Background::new(RGBColor(11, 12, 15), 0.3), // The site's dark background.
-            text_primary: RGBColor(114, 184, 202),                  // The site's teal in dark mode.
+            background: Background::new(WIDTH, HEIGHT, RGBColor(11, 12, 15), 0.3), // The site's dark background.
+            text_primary: RGBColor(114, 184, 202), // The site's teal in dark mode.
             text_secondary: RGBColor(143, 163, 170),
             grid: RGBColor(33, 41, 45),
             axis: RGBColor(74, 91, 97),
@@ -97,6 +100,7 @@ pub fn generate_all_charts(data: &DownloadData, output_dir: &Utf8Path) -> Result
         generate_github_by_version(&theme, data, &weekly, output_dir)?;
         generate_source_comparison(&theme, &weekly, output_dir)?;
     }
+    generate_social_card(&weekly, output_dir)?;
     generate_downloads_badge(data, &output_dir.join("downloads-badge.svg"))?;
 
     println!("  Charts saved to {}.", output_dir);
@@ -239,7 +243,8 @@ impl<'a, 'b> Plot<'a, 'b> {
     ) -> Result<()> {
         self.draw_line(series, color)?;
         if let Some(&(date, downloads)) = series.last() {
-            self.canvas.dot((self.x(date), self.y(downloads)), color)?;
+            self.canvas
+                .dot((self.x(date), self.y(downloads)), color, 5.0)?;
             self.draw_end_label(name, downloads, downloads)?;
         }
         Ok(())
@@ -527,6 +532,75 @@ fn generate_source_comparison(
         plot.draw_labeled_line("GitHub binaries", &github_series, theme.github)
     })?;
     println!("  • {file_name}");
+    Ok(())
+}
+
+/// Generate the background of the social media card for the download statistics page.
+///
+/// The site draws the title and description on top of this image. The size and colors match the
+/// other cards on the site.
+fn generate_social_card(weekly: &WeeklyStats, output_dir: &Utf8Path) -> Result<()> {
+    const CARD_WIDTH: f64 = 2400.0;
+    const CARD_HEIGHT: f64 = 1260.0;
+    // The space above this is for the number of downloads, so that the line never crosses it.
+    const TOP: f64 = 420.0;
+    const RIGHT: f64 = CARD_WIDTH - 128.0;
+
+    let background_color = RGBColor(0, 68, 85);
+    let line_color = RGBColor(114, 184, 202);
+    let dot_color = RGBColor(199, 107, 123);
+    let secondary_text_color = RGBColor(179, 199, 204);
+
+    // We have crates.io data from before we started collecting GitHub data. Leave it out, or the
+    // total would jump on the first week with both.
+    let combined = weekly.combined_totals();
+    let Some((&first_github_week, _)) = weekly.github.first_key_value() else {
+        return Ok(());
+    };
+    let totals: Vec<u64> = combined
+        .range(first_github_week..)
+        .map(|(_, downloads)| *downloads)
+        .collect();
+    let (Some(&latest), Some(&max)) = (totals.last(), totals.iter().max()) else {
+        return Ok(());
+    };
+
+    let step = RIGHT / (totals.len() - 1).max(1) as f64;
+    let mut points: Vec<Point> = totals
+        .iter()
+        .enumerate()
+        .map(|(week, downloads)| {
+            let height = (CARD_HEIGHT - TOP) * *downloads as f64 / max.max(1) as f64;
+            (step * week as f64, CARD_HEIGHT - height)
+        })
+        .collect();
+    let end = points[points.len() - 1];
+
+    let background = Background::new(CARD_WIDTH, CARD_HEIGHT, background_color, 0.0);
+    Canvas::render(&background, &output_dir.join("social-card.png"), |canvas| {
+        canvas.line(&points, line_color, 8.0)?;
+        points.extend([(end.0, CARD_HEIGHT), (0.0, CARD_HEIGHT)]);
+        canvas.fill(&points, line_color.mix(BAND_OPACITY))?;
+        canvas.dot(end, dot_color, 16.0)?;
+
+        canvas.text(
+            &format_compact(latest),
+            (RIGHT, 250.0),
+            HPos::Right,
+            Typeface::FigtreeLight,
+            170.0,
+            RGBColor(255, 255, 255),
+        )?;
+        canvas.text(
+            "downloads/week",
+            (RIGHT, 325.0),
+            HPos::Right,
+            Typeface::Inter,
+            52.0,
+            secondary_text_color,
+        )
+    })?;
+    println!("  • social-card.png");
     Ok(())
 }
 

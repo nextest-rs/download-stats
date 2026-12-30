@@ -10,16 +10,12 @@ use harfrust::{Buffer, Font, ShapeOptions, ShaperFont};
 use image::{RgbImage, imageops};
 use plotters::{coord::Shift, prelude::*, style::text_anchor::HPos};
 
-pub const WIDTH: f64 = 1600.0;
-pub const HEIGHT: f64 = 900.0;
-
 // Plotters doesn't antialias thick lines, so we draw everything at a larger size and then
 // scale the image down.
 const SCALE: u32 = 3;
 
 // The top of the page has a soft teal glow, like the nexte.st home page.
 const GLOW_COLOR: [f64; 3] = [0.0, 110.0, 140.0];
-const GLOW_RADIUS_X: f64 = WIDTH * 0.75;
 const GLOW_RADIUS_Y: f64 = 380.0;
 
 /// A position in pixels, from the top left of the final image.
@@ -38,18 +34,18 @@ impl Canvas<'_> {
         F: FnOnce(&Canvas<'_>) -> Result<()>,
     {
         let mut pixels = background.pixels.clone();
-        let size = pixels.dimensions();
+        let (width, height) = pixels.dimensions();
 
         {
             let canvas = Canvas {
                 background: background.color,
-                area: BitMapBackend::with_buffer(&mut pixels, size).into_drawing_area(),
+                area: BitMapBackend::with_buffer(&mut pixels, (width, height)).into_drawing_area(),
             };
             draw(&canvas)?;
             canvas.area.present()?;
         }
 
-        imageops::thumbnail(&pixels, WIDTH as u32, HEIGHT as u32)
+        imageops::thumbnail(&pixels, width / SCALE, height / SCALE)
             .save(output_path)
             .with_context(|| format!("failed to write chart to {output_path}"))
     }
@@ -72,12 +68,15 @@ impl Canvas<'_> {
     }
 
     /// Draws a dot with a ring in the background color, which separates it from the line that it's on.
-    pub fn dot(&self, center: Point, color: RGBColor) -> Result<()> {
+    pub fn dot(&self, center: Point, color: RGBColor, radius: f64) -> Result<()> {
         let center = scale_point(center);
+        self.area.draw(&Circle::new(
+            center,
+            scale(radius * 1.6),
+            self.background.filled(),
+        ))?;
         self.area
-            .draw(&Circle::new(center, scale(8.0), self.background.filled()))?;
-        self.area
-            .draw(&Circle::new(center, scale(5.0), color.filled()))?;
+            .draw(&Circle::new(center, scale(radius), color.filled()))?;
         Ok(())
     }
 
@@ -155,11 +154,13 @@ pub struct Background {
 }
 
 impl Background {
-    pub fn new(color: RGBColor, glow_opacity: f64) -> Self {
-        let pixels = RgbImage::from_fn(WIDTH as u32 * SCALE, HEIGHT as u32 * SCALE, |x, y| {
+    /// Creates a background for images of the given size.
+    pub fn new(width: f64, height: f64, color: RGBColor, glow_opacity: f64) -> Self {
+        let glow_radius_x = width * 0.75;
+        let pixels = RgbImage::from_fn(width as u32 * SCALE, height as u32 * SCALE, |x, y| {
             let x = f64::from(x) / f64::from(SCALE);
             let y = f64::from(y) / f64::from(SCALE);
-            let distance = ((x - WIDTH / 2.0) / GLOW_RADIUS_X).hypot(y / GLOW_RADIUS_Y);
+            let distance = ((x - width / 2.0) / glow_radius_x).hypot(y / GLOW_RADIUS_Y);
             let opacity = glow_opacity * (1.0 - distance).max(0.0);
             let blend = |base: u8, glow: f64| {
                 let base = f64::from(base);
